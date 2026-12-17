@@ -1,0 +1,30 @@
+{
+  "CustomerHost": {
+    "CustomerHost.pcwex": {
+      "sha256": "2dadddf7cabab0577150ae11b299026dd699c648a048c4ce41cbe9108b3fc91d",
+      "crc32": 4137057127
+    },
+    "NG_Core.pcwlx": {
+      "sha256": "a8ba0f3fde30b8fe3ba24c99e14bb3ddc0812f215018b104d517977540048108",
+      "crc32": 2305686349
+    },
+    "NG_HMI.pcwlx": {
+      "sha256": "c3582f44666599f0ef0ea87d4700982e366d7c96f7c555591a4221697dcd6b18",
+      "crc32": 462385235
+    }
+  },
+  "NativeGateway": {
+    "NativeGateway.pcwex": {
+      "sha256": "60e281648ccc013899075984ac781e9996abbbc1f80177a17eaad28de755e8ac",
+      "crc32": 3675762572
+    },
+    "NG_Core.pcwlx": {
+      "sha256": "a8ba0f3fde30b8fe3ba24c99e14bb3ddc0812f215018b104d517977540048108",
+      "crc32": 2305686349
+    },
+    "NG_HMI.pcwlx": {
+      "sha256": "c3582f44666599f0ef0ea87d4700982e366d7c96f7c555591a4221697dcd6b18",
+      "crc32": 462385235
+    }
+  }
+}

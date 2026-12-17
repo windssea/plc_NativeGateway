@@ -1,5 +1,21 @@
 # NativeGateway
 
+## AXC F 2152 通用双库 2.2.9
+
+使用同一套 NG_Core 和 NG_HMI 接入采集与配置页面。请按工程起点选择示例。
+
+| 场景 | 操作手册 | 工程 |
+| --- | --- | --- |
+| 新建工程，HMI 直接显示 Agent | [空工程指南](docs/guide-229/01-空项目接入Agent并启用HMI.html) | [AgentStarter 与两份库](docs/guide-229/AXCF2152-AgentStarter-2.2.9.zip) |
+| 保留客户的定时写入程序与首页 | [已有工程指南](docs/guide-229/02-日志工程接入Agent并启用HMI.html) | [日志基线、接入示例与库](projects/libraries/AXCF2152-2.2.9/) |
+
+下载 HTML 后可在浏览器离线阅读。客户样例默认关闭采集和维护。配置网关身份、独占存储、连接参数与权限后再启用。测试机的免登录维护策略仅供开发测试。
+
+[库版本与接入说明](projects/libraries/AXCF2152-2.2.9/README.md) · [可复制的空项目工作单](docs/guide-229/empty/) · [已有工程工作单](docs/guide-229/logger/)
+
+在仓库根目录执行 `python projects/libraries/AXCF2152-2.2.9/verify.py` 检查交付文件与库依赖，执行 `python tools/verify_project_catalog.py` 检查工程目录和手册同步。涉及旧版本对照或现场采样的专项脚本还需要相应的本地归档。MCP 服务单独安装。
+
+
 跨项目协作入口：[六项目开发分工与全链路联调手册](../PLCnext-Hub-Backend/docs/architecture/six-project-integration-guide.md)。
 
 > **当前主线（2026-10-28）：native-0.8.0已成为唯一正式入口。** 已完成同版本Hub自动授时、真实采集上传、普通断连与整机软件重启恢复、完整30分钟采集；当前boot84/配置19/250GOOD，0.5仅回退。正式文件和hash见[工程入口](projects/README.md)，实证见[发布验证](docs/主线0.8发布与同版本验证-20261028.md)，阶段后续见[MAINLINE/8](docs/三方主线开发与联调计划.md)。P06继续后置，全部阶段尚未完成。

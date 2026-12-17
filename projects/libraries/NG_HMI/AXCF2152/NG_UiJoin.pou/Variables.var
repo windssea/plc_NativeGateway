@@ -1,0 +1,17 @@
+VAR_INPUT
+    A : NG_UiLabel;
+    B : NG_UiLabel;
+    C : NG_UiLabel;
+    D : NG_UiLabel;
+    E : NG_UiLabel;
+    F : NG_UiLabel;
+    G : NG_UiLabel;
+    H : NG_UiLabel;
+END_VAR
+VAR
+    Buffer : NG_UiLabel;
+    Parts : ARRAY[1..8] OF NG_UiLabel;
+    Chunk : NG_UiLabel;
+    Remaining : INT;
+    i : INT;
+END_VAR

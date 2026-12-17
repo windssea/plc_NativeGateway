@@ -1,0 +1,22 @@
+VAR_INPUT
+    Text : NG_Text;
+    MaxChars : INT;
+END_VAR
+VAR_OUTPUT
+    Value : NG_UiLabel;
+END_VAR
+VAR
+    Convert : BUF_TO_WSTRING;
+    Buf : ARRAY[0..513] OF BYTE;
+    Length : INT;
+    Pos : INT;
+    OutBytes : INT;
+    B0 : INT;
+    B1 : INT;
+    B2 : INT;
+    B3 : INT;
+    Cp : DINT;
+    Hi : DINT;
+    Lo : DINT;
+    HasNonAscii : BOOL;
+END_VAR

@@ -1,0 +1,10 @@
+﻿页面,控件或用途,HMI 名称或表达式,PLC 变量,类型,IsReadOnly,来源
+Gateway,NG_GatewayPanel,HMI,HMI,NG_Hmi,False,DataList
+Gateway,NG_GatewayPanel,GW_Nav,GW_Nav,INT,False,DataList
+Gateway,NG_GatewayPanel,GW_SaveDevice,GW_SaveDevice,BOOL,False,DataList
+Gateway,NG_GatewayPanel,GW_RemoveDevice,GW_RemoveDevice,BOOL,False,DataList
+Gateway,NG_GatewayPanel,GW_SavePoint,GW_SavePoint,BOOL,False,DataList
+Gateway,NG_GatewayPanel,GW_RemovePoint,GW_RemovePoint,BOOL,False,DataList
+Home,日志状态,CustomerStatus,CustomerStatus,CustomerLogStatus,True,DataList
+Home,目录设置,MainInstance.DirectoryDraft,Main.DirectoryDraft,STRING,False,Main 局部 EHMI，按实际程序实例名绑定
+Home,目录设置,MainInstance.DirectoryAction,Main.DirectoryAction,USINT,False,Main 局部 EHMI，按实际程序实例名绑定

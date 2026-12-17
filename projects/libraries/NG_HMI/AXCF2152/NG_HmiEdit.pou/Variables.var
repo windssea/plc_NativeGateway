@@ -1,0 +1,63 @@
+VAR_INPUT
+    Busy : BOOL;
+    StoreBusy : BOOL;
+    Managed : BOOL;
+    LocalRevision : ULINT;
+    NowMs : ULINT;
+END_VAR
+VAR_IN_OUT
+    Hmi : NG_Hmi;
+    Active : NG_Config;
+    Bootstrap : NG_Bootstrap;
+    States : ARRAY[1..50] OF NG_MeterState;
+    Samples : ARRAY[1..320] OF NG_Sample;
+END_VAR
+VAR_OUTPUT
+    Submit : BOOL;
+    SubmitBroker : BOOL;
+    SubmitMode : BOOL;
+    SubmitReset : BOOL;
+    ClearConfig : BOOL;
+    Draft : NG_Config;
+    NewBroker : NG_Bootstrap;
+    NewManaged : BOOL;
+END_VAR
+VAR
+    Change : NG_EditDevice;
+    EditPoints : ARRAY[1..32] OF NG_Point;
+    BlankPoint : NG_Point;
+    BlankDevice : NG_Device;
+    BaseVersion : ULINT;
+    BaseRevision : ULINT;
+    ModeTargetManaged : BOOL;
+    ModeReviewOpen : BOOL;
+    ResetReviewOpen : BOOL;
+    Initialized : BOOL;
+    Dirty : BOOL;
+    Awaiting : BOOL;
+    Reload : BOOL;
+    LoadDevice : BOOL;
+    LoadPoint : BOOL;
+    ValidBroker : BOOL;
+    RefreshAt : ULINT;
+    Nav : STRING[16];
+    d : INT;
+    p : INT;
+    i : INT;
+    row : INT;
+    a : INT;
+    b : INT;
+    idx : INT;
+    pages : INT;
+    point : NG_Point;
+    device : NG_Device;
+    rows : ARRAY[1..8] OF NG_UiLabel;
+    marker : STRING[3];
+    status : STRING[24];
+    value : STRING[64];
+    cmd : BOOL;
+    Utf8 : NG_Utf8Label;
+    DeviceLabel : NG_UiLabel;
+    PointLabel : NG_UiLabel;
+    UnitLabel : NG_UiLabel;
+END_VAR

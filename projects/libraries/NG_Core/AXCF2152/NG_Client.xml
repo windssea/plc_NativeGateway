@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="www.iec.ch/public/TC65SC65BWG7TF10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.0">
+  <FileHeader companyName="NativeGateway" productName="NG_Core_Client" productVersion="1.0" />
+  <ContentHeader name="NG_Core_Client" creationDateTime="2026-12-16T00:00:00" />
+  <Types>
+    <GlobalNamespace>
+      <Program name="NG_Client">
+        <Vars accessSpecifier="private">
+          <Variable name="Gateway">
+            <Type>
+              <TypeName>NG_Core</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="Bootstrap">
+            <Type>
+              <TypeName>NG_Bootstrap</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="RequestedConfig">
+            <Type>
+              <TypeName>NG_Config</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="RequestedBroker">
+            <Type>
+              <TypeName>NG_Bootstrap</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayReady">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayState">
+            <Type>
+              <TypeName>STRING[256]</TypeName>
+            </Type>
+          </Variable>
+        </Vars>
+        <MainBody>
+          <BodyContent xsi:type="ST">
+            <ST>// The clean sample is a compile fixture with no live gateway profile.
+Gateway(Enable:=FALSE, InitialBootstrap:=Bootstrap, AllowMaintenance:=FALSE,
+    RequestedConfig:=RequestedConfig, RequestedBroker:=RequestedBroker);
+GatewayReady:=Gateway.Ready;
+GatewayState:=Gateway.StateText;
+</ST>
+          </BodyContent>
+        </MainBody>
+      </Program>
+    </GlobalNamespace>
+  </Types>
+  <Instances />
+</Project>

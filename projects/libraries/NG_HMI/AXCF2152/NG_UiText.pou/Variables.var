@@ -1,0 +1,4 @@
+VAR_INPUT
+    Value : NG_Text;
+    English : BOOL;
+END_VAR

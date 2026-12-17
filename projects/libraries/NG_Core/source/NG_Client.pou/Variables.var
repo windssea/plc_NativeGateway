@@ -1,0 +1,8 @@
+VAR
+    Gateway : NG_Core;
+    Bootstrap : NG_Bootstrap;
+    RequestedConfig : NG_Config;
+    RequestedBroker : NG_Bootstrap;
+    GatewayReady : BOOL;
+    GatewayState : STRING[256];
+END_VAR
