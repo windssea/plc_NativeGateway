@@ -1,0 +1,15 @@
+{
+  "address": "192.168.0.10",
+  "change_note": "Isolated NG_Core offline IEC compile carrier",
+  "channel": "dev",
+  "controller_downloaded_by_registration": false,
+  "created_utc": "2026-12-16T11:14:00.932475+00:00",
+  "current_device_version_verified": false,
+  "gateway_id": "NG-HUB-1252-01",
+  "origin": "mcp_dev_build",
+  "project_sha256": "14800913d49c8e3704d64f0572de1817f049bb492df2bc125a908cf21f8bd203",
+  "schema": "plcnext-release/v1",
+  "source_input_sha256": "0617600db65971804664b28cca9420cbb343a49e9a9ca9b893632f59d7990949",
+  "target": "AXCF1252",
+  "version": "native-0.8.9-dev.0617600db6597180"
+}
