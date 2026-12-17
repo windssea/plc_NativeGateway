@@ -4,6 +4,10 @@ import json
 from pathlib import Path
 import re
 import zipfile
+if __package__:
+    from .verify_ng_guide import verify as verify_ng_guide
+else:
+    from verify_ng_guide import verify as verify_ng_guide
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,7 +54,7 @@ def verify():
         raise ValueError('A formal release must have an explicit formalArtifactId')
     if (ROOT / catalog['rootAlias']).read_bytes() != (ROOT / selected['path']).read_bytes():
         raise ValueError('Root project no longer matches the selected engineering archive')
-    return dict(archives=checked, rootAliasMatches=True, formalArtifactId=formal_id,
+    return dict(archives=checked, integrationGuide=verify_ng_guide(), rootAliasMatches=True, formalArtifactId=formal_id,
                 formalVerificationChecked=bool(formal_id), plcConnected=False, plcDownloaded=False)
 
 

@@ -1,0 +1,25 @@
+VAR
+    Logger : CustomerLogWriter;
+    Gateway : NG_Core;
+    Bootstrap : NG_Bootstrap;
+    UnusedConfig : NG_Config;
+    UnusedBroker : NG_Bootstrap;
+    LogEnabled : BOOL;
+    GatewayEnabled : BOOL;
+    LogUtcMs : ULINT;
+    DirectoryDraft : STRING := '/opt/plcnext/custom' { EHMI };
+    DirectoryAction : USINT { EHMI };
+    ActiveDirectoryStatus : STRING;
+    LastWriteSummary : STRING[180];
+    LogStatusSummary : STRING[180];
+    GatewayStatusSummary : STRING[180];
+    GatewayQueueSummary : STRING[180];
+    LogDirectoryRequestId : UDINT;
+    LogUseDefaultDirectory : BOOL;
+    LogRequestedDirectory : STRING;
+    DirectoryInitialized : BOOL;
+END_VAR
+
+VAR_EXTERNAL
+    CustomerStatus : NG_CustomerStatus;
+END_VAR

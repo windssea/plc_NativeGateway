@@ -1,0 +1,23 @@
+{
+  "CustomerHost.pcwex": "2dadddf7cabab0577150ae11b299026dd699c648a048c4ce41cbe9108b3fc91d",
+  "evidence/advanced.png": "15a2c70f4c930f37cdf766626637444782d131ecf908755c352bf307c8bf2dce",
+  "evidence/core.png": "967887d65811408e2e69086ff58ddb38028714b2a071b507b3ec20898ceb65d9",
+  "evidence/hmi.png": "696dc5441ffff601814aacfe87897d2975929aae699d776b67d6decd9ebbac3f",
+  "evidence/home-small.png": "722042b1a0733a7bb62c38676389fa0060e95b559731279451fefb222caf85d5",
+  "evidence/hub55.png": "da14da06d9abf717eb30e2f71d697e1fcaf6f5973a3a00ffa1a039641898779d",
+  "evidence/integration.json": "2390e93bbdfc460a8fa6a2725d50609f692d9d76ec8f2203c134a4ca7e268947",
+  "evidence/native-inputs.json": "bae4c67735b7eeabb538275f115f6e12a30fae8fed4bf5b418aad00fc4fe56bc",
+  "evidence/panel.png": "53ddd72d319d0b80dd7983d6f45b9d687a366267ce305c8a185c3ce660543477",
+  "evidence/reopened.png": "d69eb128b9334fdecc35c13b626f8ba553d0249073e15c5b3031c41f5e20b5d2",
+  "NativeLogger.pcwex": "58a2d9f5f271dd521a3da90489c2b34aeec629e776d1a89e5f57f24157a701ff",
+  "NG_Core.pcwlx": "a8ba0f3fde30b8fe3ba24c99e14bb3ddc0812f215018b104d517977540048108",
+  "NG_HMI.pcwlx": "c3582f44666599f0ef0ea87d4700982e366d7c96f7c555591a4221697dcd6b18",
+  "README.md": "a373c618df230efb8fd634e3d9fec07714ec55b6b61b8834d8417a56f3d764ee",
+  "suppliers/NG_Core.pcwlx": "a8ba0f3fde30b8fe3ba24c99e14bb3ddc0812f215018b104d517977540048108",
+  "suppliers/NG_HMI.pcwlx": "c3582f44666599f0ef0ea87d4700982e366d7c96f7c555591a4221697dcd6b18",
+  "suppliers/NGCoreSource.pcwex": "46e3541e9bfbd02320e94f55217ddf7fbf0c97d0e015fedd70dc8eea161ff96f",
+  "suppliers/SessionSupplier.pcwex": "e69b1ae8987ac1bc3e13ec8d9a3e571db1dcee1472436d17e551725fb3f20578",
+  "templates/PageSource.pcwex": "4336bce21432b357f02797f1833738dbd9c6142eb6efad81bf87c9b20154aebe",
+  "templates/ReferenceSeed.pcwex": "d49cfc4dbed94a49c609f4ca7270a2c85d98214a8e0750e28d6a2f3c0cebdf64",
+  "verify.py": "e324a22b221448357327a25da91892195999255cc91f34a9a5bea4b2255a7aaa"
+}

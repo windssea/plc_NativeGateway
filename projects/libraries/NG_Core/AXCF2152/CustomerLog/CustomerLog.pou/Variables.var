@@ -1,0 +1,80 @@
+VAR_INPUT
+    EnableLogging : BOOL;
+    MigrationFloorBytes : UDINT;
+    // Verified Unix UTC milliseconds for this scan, or zero when unavailable.
+    VerifiedUtcMs : ULINT;
+    FileTurnGranted : BOOL := TRUE;
+    DirectoryDraft : STRING;
+    DirectoryRequestId : UDINT;
+    UseDefaultDirectory : BOOL;
+END_VAR
+
+VAR_OUTPUT
+    ActiveDirectory : STRING;
+    DirectoryAckId : UDINT;
+    DirectoryResult : STRING;
+    LastDirectoryError : UINT;
+    LastFile : STRING;
+    LastWriteTimestamp : STRING;
+    LastWriteQuality : STRING;
+    LastWrittenSequence : ULINT;
+    MissedSamples : UDINT;
+    LastMissedSequence : ULINT;
+    LastMissedReason : STRING;
+    LastMissedError : UINT;
+    LogResult : STRING;
+    LastFileError : UINT;
+    Busy : BOOL;
+    WriterHalted : BOOL;
+END_VAR
+
+VAR RETAIN
+    SavedDirectoryMode : USINT;
+    SessionNumber : ULINT;
+    TotalBytesReserved : UDINT;
+END_VAR
+
+VAR
+    MonotonicUs : ULINT;
+    NextLogDueUs : ULINT;
+    ElapsedSlots : ULINT;
+    LogDue : BOOL;
+    StartDirectoryCheck : BOOL;
+    OpenLog : FILE_OPEN;
+    SeekEnd : FILE_SEEK;
+    TellEnd : FILE_TELL;
+    EncodeLine : STRING_TO_BUF;
+    WriteLog : FILE_WRITE;
+    CloseLog : FILE_CLOSE;
+    Buffer : ARRAY [1..161] OF BYTE;
+    RecordLine : STRING[160];
+    Timestamp : STRING;
+    CaptureTimestamp : STRING;
+    CaptureQuality : STRING;
+    UtcText : STRING;
+    Quality : STRING;
+    DateKey : STRING;
+    FileSuffix : STRING;
+    TargetFile : STRING;
+    PendingDirectory : STRING;
+    PendingMode : USINT;
+    PendingRequest : UDINT;
+    FileHandle : UINT;
+    Sequence : ULINT;
+    PendingSequence : ULINT;
+    QueuedSequence : ULINT;
+    QueuedFile : STRING;
+    QueuedLine : STRING[160];
+    Stage : USINT;
+    Initialized : BOOL;
+    TestingDirectory : BOOL;
+    PendingLog : BOOL;
+    OperationSucceeded : BOOL;
+    LineWritten : BOOL;
+    OperationResult : STRING;
+    OperationError : UINT;
+END_VAR
+
+VAR CONSTANT
+    LogPeriodUs : ULINT := ULINT#10000000;
+END_VAR

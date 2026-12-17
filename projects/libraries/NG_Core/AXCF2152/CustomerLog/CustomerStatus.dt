@@ -1,0 +1,9 @@
+TYPE
+    NG_CustomerStatus : STRUCT
+        ActiveDirectory : STRING;
+        LastWriteSummary : STRING[180];
+        LogStatusSummary : STRING[180];
+        GatewayStatusSummary : STRING[180];
+        GatewayQueueSummary : STRING[180];
+    END_STRUCT;
+END_TYPE

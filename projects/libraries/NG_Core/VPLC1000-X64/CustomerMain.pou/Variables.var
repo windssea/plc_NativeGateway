@@ -1,0 +1,6 @@
+VAR
+    ScanCount : ULINT;
+    Counter : UDINT;
+    Temperature : REAL;
+    HighTemperature : BOOL;
+END_VAR

@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="www.iec.ch/public/TC65SC65BWG7TF10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.0">
+  <FileHeader companyName="NativeGateway" productName="NG_VPLC1000_Coexistence" productVersion="1.0" />
+  <ContentHeader name="NG_VPLC1000_Coexistence" creationDateTime="2026-12-16T00:00:00" />
+  <Types>
+    <GlobalNamespace>
+      <Program name="CustomerMain">
+        <Vars accessSpecifier="private">
+          <Variable name="ScanCount">
+            <Type>
+              <TypeName>ULINT</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="Counter">
+            <Type>
+              <TypeName>UDINT</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="Temperature">
+            <Type>
+              <TypeName>REAL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="HighTemperature">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+        </Vars>
+        <MainBody>
+          <BodyContent xsi:type="ST">
+            <ST>ScanCount := ScanCount + ULINT#1;
+
+IF Counter &gt;= UDINT#10000 THEN
+    Counter := UDINT#1;
+ELSE
+    Counter := Counter + UDINT#1;
+END_IF;
+
+Temperature := REAL#20.0 + UDINT_TO_REAL(Counter MOD UDINT#60);
+HighTemperature := Temperature &gt;= REAL#65.0;
+</ST>
+          </BodyContent>
+        </MainBody>
+      </Program>
+      <Program name="NG_VplcTask">
+        <Vars accessSpecifier="private">
+          <Variable name="Gateway">
+            <Type>
+              <TypeName>NG_Core</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="Bootstrap">
+            <Type>
+              <TypeName>NG_Bootstrap</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="UnusedBroker">
+            <Type>
+              <TypeName>NG_Bootstrap</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="UnusedConfig">
+            <Type>
+              <TypeName>NG_Config</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="TimeBasisRef">
+            <Type>
+              <TypeName>NG_Id</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="DriftEvidence">
+            <Type>
+              <TypeName>NG_Text</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="EnableGateway">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="ProfileReady">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayReady">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayRunning">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayConnected">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayTimeValid">
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="GatewayState">
+            <Type>
+              <TypeName>NG_Text</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="PendingBatches">
+            <Type>
+              <TypeName>INT</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="PublishedBatches">
+            <Type>
+              <TypeName>UDINT</TypeName>
+            </Type>
+          </Variable>
+          <Variable name="StoredBatches">
+            <Type>
+              <TypeName>ULINT</TypeName>
+            </Type>
+          </Variable>
+        </Vars>
+        <MainBody>
+          <BodyContent xsi:type="ST">
+            <ST>// Enable only in the separately reviewed isolated test build.
+EnableGateway := FALSE;
+
+ProfileReady := (Bootstrap.GatewayId = 'NG-LAB-VPLC1000-01')
+    AND (LEN(Bootstrap.BrokerUri) &gt; 6)
+    AND (TimeBasisRef &lt;&gt; '') AND (DriftEvidence &lt;&gt; '');
+
+Gateway(
+    Enable := EnableGateway AND ProfileReady,
+    InitialBootstrap := Bootstrap,
+    StorageStem := '/opt/plcnext/custom/NG-LAB-VPLC1000-01',
+    TimeBasisRef := TimeBasisRef,
+    DriftEvidence := DriftEvidence,
+    AllowMaintenance := FALSE,
+    RequestedBroker := UnusedBroker,
+    RequestedConfig := UnusedConfig
+);
+
+GatewayReady := Gateway.Ready;
+GatewayRunning := Gateway.Running;
+GatewayConnected := Gateway.Connected;
+GatewayTimeValid := Gateway.TimeValid;
+GatewayState := Gateway.StateText;
+PendingBatches := Gateway.PendingBatches;
+PublishedBatches := Gateway.PublishedBatches;
+StoredBatches := Gateway.StoredBatches;
+</ST>
+          </BodyContent>
+        </MainBody>
+      </Program>
+    </GlobalNamespace>
+  </Types>
+  <Instances />
+</Project>

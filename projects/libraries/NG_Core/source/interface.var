@@ -1,0 +1,96 @@
+VAR_INPUT
+    Enable : BOOL;
+    // The bootstrap identity and file stem are fixed for the lifetime of an instance.
+    InitialBootstrap : NG_Bootstrap;
+    StorageStem : STRING[160];
+    SystemUtcMs : ULINT;
+    UseHubTime : BOOL := TRUE;
+    TimeBasisRef : NG_Id := 'site-hub-1';
+    DriftBoundPpm : LREAL := 1000;
+    DriftEvidence : NG_Text := 'DEV_OBSERVATION_b70f7e8fa827053d36f5267a';
+    AllowMaintenance : BOOL;
+    AllowReset : BOOL;
+    AllowIdentityChange : BOOL;
+    CommandId : ULINT;
+    Opcode : USINT;
+    ExpectedGeneration : ULINT;
+    ManagedRequest : BOOL;
+    ClearLocalOnSwitch : BOOL;
+END_VAR
+VAR_IN_OUT
+    RequestedConfig : NG_Config;
+    RequestedBroker : NG_Bootstrap;
+END_VAR
+VAR_OUTPUT
+    InterfaceVersion : UINT := 22;
+    Dropped : UDINT;
+    ReceivedConfigs : UDINT;
+    HasHubBaseline : BOOL;
+    TelemetryAllowed : BOOL;
+    StoreNeedsMigration : BOOL;
+    SyncAgeMs : ULINT;
+    TimeBasis : NG_Id;
+    AgentVersion : NG_Id;
+    SnapshotConfig : NG_Config;
+    SnapshotMeters : ARRAY[1..50] OF NG_MeterState;
+    SnapshotSamples : ARRAY[1..320] OF NG_Sample;
+    SnapshotBroker : NG_Bootstrap;
+    SnapshotValid : BOOL;
+    SnapshotDrainValid : BOOL;
+    SnapshotRestartLossUnknown : BOOL := TRUE;
+    SnapshotBootAccountingComplete : BOOL;
+    SnapshotIngressCount : UINT;
+    SnapshotOwnedCount : UDINT;
+    SnapshotNextSampleSeq : ULINT;
+    SnapshotSamplingGeneration : ULINT;
+    SnapshotKnownUnsentEventsTotal : ULINT;
+    SnapshotTimeInvalidEventsTotal : ULINT;
+    SnapshotCaptureOverflowEventsTotal : ULINT;
+    SnapshotUncertainDeliveryEventsTotal : ULINT;
+    SnapshotUndecidedLostEventsTotal : ULINT;
+    SnapshotAckBusy : BOOL;
+    SnapshotSequence : ULINT;
+    SnapshotBootId : NG_Id;
+    SnapshotActiveVersion : ULINT;
+    SnapshotDeviceCount : INT;
+    SnapshotPointCount : INT;
+    SnapshotSourceSweepEnabled : BOOL;
+    SnapshotStoredValid : BOOL;
+    SnapshotStoredVersion : ULINT;
+    SnapshotStoredMessageId : NG_Id;
+    SnapshotStoredEnabled : BOOL;
+    SnapshotGeneration : ULINT;
+    SnapshotLocalChanges : BOOL;
+    SnapshotHubVersion : ULINT;
+    FileBusy : BOOL;
+    // Exclusive physical file turn. FileBusy continues to cover the entire transaction.
+    FileTurnBusy : BOOL;
+    Ready : BOOL;
+    Running : BOOL;
+    Connected : BOOL;
+    TimeValid : BOOL;
+    // The validated Hub clock in Unix UTC milliseconds. Zero when unavailable.
+    VerifiedUtcMs : ULINT;
+    TimeState : USINT;
+    TimeUncertaintyMs : ULINT;
+    GatewayId : NG_Id;
+    ActiveVersion : ULINT;
+    ActiveMessageId : NG_Id;
+    StorageGeneration : ULINT;
+    LocalRevision : ULINT;
+    Managed : BOOL;
+    PendingBatches : INT;
+    StoredBatches : ULINT;
+    PublishedBatches : UDINT;
+    InvalidAcks : UDINT;
+    DeadBatches : INT;
+    CaptureFault : BOOL;
+    StartupFault : BOOL;
+    StorageFault : BOOL;
+    LinkFault : NG_Text;
+    StateText : NG_Text := 'STOPPED';
+    ConfigResult : NG_Text;
+    DiagnosticSummary : NG_Text;
+    CommandAckId : ULINT;
+    CommandResult : NG_Text;
+END_VAR
