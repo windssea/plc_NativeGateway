@@ -125,7 +125,7 @@ END_IF;''')
     return variables, code + fragment('outputs.st')
 
 
-def library_sources(files):
+def library_sources(files, registered_logs=False, profile=None):
     result = {
         name: data for name, data in files.items()
         if name.startswith(LOGIC)
@@ -270,6 +270,25 @@ StoreFinishing:=Store.Done OR (Store.Error AND (SaveReason<>0));''')
     code=replace_once(code,'VerifiedUtcMs:=NativeClock.UtcMs; END_IF;', 'VerifiedUtcMs:=NativeClock.UtcMs; ELSE VerifiedUtcMs:=ULINT#0; END_IF;')
     for name,value in [('SnapshotBootId','BootId'),('SnapshotStoredMessageId','Store.Active.Config.MessageId')]:
         code=replace_once(code,name+':='+value+';',f'IF {name}<>{value} THEN {name}:={value}; END_IF;')
+    if registered_logs:
+        if profile not in BASELINE:
+            raise ValueError('Explicit profile required')
+        anchor = 'Store(Save:=Save, Candidate:=Pending, FileStem:=LatchedStem, FileTurnGranted:=FileTurnGranted);'
+        code = replace_once(code, anchor, anchor.replace(':=FileTurnGranted)', ':=FileTurnGranted AND NOT ScBusy)'))
+        for part in (['Registered', 'Minute'] if registered_logs == 'minute01' else ['Registered']):
+            declarations = fragment('logs/' + part + '.var')
+            for section in ('VAR_INPUT', 'VAR_OUTPUT', 'VAR'):
+                marker = section + '\n'
+                fields = ('\n' + declarations).split('\n' + marker, 1)[1].split('END_VAR', 1)[0]
+                variables = replace_once('\n' + variables, '\n' + marker, '\n' + marker + fields)[1:]
+            logic = fragment('logs/' + part + '.st')
+            if profile == 'AXCF1252':
+                logic = logic.replace('NG-HUB-2152-01', 'NG-HUB-1252-01')
+                logic = logic.replace('LogActive:=Enable', 'LogActive:=FALSE AND Enable')
+            if part == 'Registered':
+                code = replace_once(code, 'FileTurnBusy:=Store.FileTurnBusy;', logic)
+            else:
+                code = replace_once(code, 'LogFileBusy:=ScBusy;', logic + 'LogFileBusy:=ScBusy;')
     # Keep the original product's wire field, with an identity unique to these inputs.
     digest = hashlib.sha256()
     inputs = dict(result, **{'core.var': variables.encode(), 'core.st': code.encode()})
@@ -375,12 +394,12 @@ def native_text(text):
     return text.replace('\n', '\r\n').encode('utf-8')
 
 
-def build(output, profile, supplier_base, vendor_library):
+def build(output, profile, supplier_base, vendor_library, registered_logs=False):
     path = ROOT / 'projects/releases' / profile / 'native-0.8.8/project.pcwex'
     if hashlib.sha256(path.read_bytes()).hexdigest() != BASELINE[profile]:
         raise ValueError('Frozen baseline hash mismatch')
     files = read_archive(path)
-    sources, version = library_sources(files)
+    sources, version = library_sources(files, registered_logs, profile)
     output.mkdir(parents=True, exist_ok=False)
     for name, data in sources.items():
         path = output / 'iec' / name.removeprefix(LOGIC)
