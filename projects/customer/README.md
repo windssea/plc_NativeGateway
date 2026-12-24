@@ -2,6 +2,7 @@
 
 ## 选择入口
 
+- AXC F 1252 双库使用 [2.2.12 CustomerHost](AXCF1252-2.2.12/CustomerHost.pcwex)。仅使用同目录两份原生库。按真实电表资料配置地址、站号和寄存器。不要接模拟负载。
 - AXC F 2152 双库使用 [2.2.12 CustomerHost](AXCF2152-2.2.12/CustomerHost.pcwex)，配套 NG_Core 和 NG_HMI。两份 Supplier 工程仅供维护者重新发行，不下载到控制器。
 
 - AXC F 1252 单工程使用 [Customer.pcwex](standalone/AXCF1252/Customer.pcwex)，保留 HMI 和认证设置。按实际电表资料配置 Modbus TCP 参数，不提供模拟电表。
@@ -27,13 +28,19 @@
 
 ## 双库 2.2.12 接入
 
-1. 在原始目录运行 python -B verify.py，核对 7 个归档的 SHA-256、依赖、签名引用和禁用开关。测试匹配发行文件中的签名字段，不替代厂商签章验证。
-2. 关闭 Engineer。把 CustomerHost.pcwex、NG_Core.pcwlx、NG_HMI.pcwlx 放入已安装 IIoT_Library.pcwlx 的同一个 Engineer 用户库目录（LibrariesPath）。如有同名旧库先单独备份，避免混用。通过“文件 → 打开项目”打开 CustomerHost。该布局实测 0 错误、0 警告。将依赖拆到不同目录可能导致 LIB0007，多放一份许可库或同时加载不同路径的同 ID 库可能导致 LIB0004。先关闭工程、统一目录和版本，再重开。
+1. 在原始目录运行 python -B verify.py，核对 12 个归档的 SHA-256、依赖、签名引用和禁用开关。测试匹配发行文件中的签名字段，不替代厂商签章验证。
+2. 关闭 Engineer。把 CustomerHost.pcwex、NG_Core.pcwlx、NG_HMI.pcwlx 放入已安装 IIoT_Library.pcwlx 的同一个 Engineer 用户库目录（LibrariesPath）。如有同名旧库先单独备份，避免混用。通过“文件 → 打开项目”打开 CustomerHost。2152 在该布局实测 0 错误、0 警告。将依赖拆到不同目录可能导致 LIB0007，多放一份许可库或同时加载不同路径的同 ID 库可能导致 LIB0004。先关闭工程、统一目录和版本，再重开。
 3. 在 Main 中为 AgentInitial 配置 GatewayId、ClientId、BrokerUri 和授权信息，按客户存储策略配置 AgentStorageStem。核对配置有效后才置 AgentEnable。LogEnabled 默认关闭，LogSimEnable 为 FALSE，三类模拟日志文件名为空。保持每扫调用一次 AgentCore，普通写入器与核心互锁。默认不授予维护或重置权限。不要把供应工程或历史 host-source 当作客户入口。
-4. 核心接口 22，桥接接口 21。内嵌版本 native-0.8.10-dev.6b5708045a0abf9c。sim02 字符串用于日志协议兼容，模板不启用模拟采集。签章库的 ReleaseMixedData.LibraryName 记录原生发行输出位置，Engineer 会自动写入绝对路径，客户无需创建该目录。工程内 XSD 的 file URI 是厂商 XML 架构注释，不用于引用库。所有实际 HintPath 均使用库变量或同目录文件名。
+4. 核心接口 22，桥接接口 21。2152 内嵌版本 native-0.8.10-dev.6b5708045a0abf9c，1252 为 native-0.8.10-dev.be67a36670d6fd0a。sim02 字符串用于日志协议兼容，模板不启用模拟采集。签章库的 ReleaseMixedData.LibraryName 记录原生发行输出位置，Engineer 会自动写入绝对路径，客户无需创建该目录。工程内 XSD 的 file URI 是厂商 XML 架构注释，不用于引用库。所有实际 HintPath 均使用库变量或同目录文件名。
+
+## 1252 资源与验收
+
+1252 使用 AXCF1252-2026-v1 配置，单 ESM1，CPU 亲和掩码为 1。MainInstance 运行于 Cyclic100，名称沿用模板，实际周期 20 ms，看门狗 500 ms。保留 HMI 和 AccessRights=2，部署时须核对认证协议 2。不可套用 2152 的第二个 ESM、库或设备身份。首次启动前核查持久化目录，未配置时保持 AgentEnable、LogEnabled 关闭。启用前在隔离环境测量任务最坏执行时间、内存余量和存储写入负载，并验证 HMI 登录、网关身份及电表实读。
+
+两个型号使用同名文件，切换前关闭 Engineer 并分离库目录。1252 的 HMI 发行元数据保留 Engineer 写入的构建位置，实际 Core 引用仅为 NG_Core.pcwlx。发行 HMI 时将输出与 Core 放在同一目录，否则 Engineer 可能生成跨目录引用。
 
 ## 维护与复验
 
-在安装 plcnext_mcp 的 Python 环境运行 tools/customer_stage_mcp.py 可重建离线单工程及未绑定的中间文件。双库通过该扩展的 project_customer_pair 依次生成 Core、Panel 和 Host，每一步都使用同一空起始目录。生成 Core 后在 Engineer 以 IEC 发行 NG_Core，生成 Panel 后以 IEC 和 HMI 发行 NG_HMI，再生成 Host。重发必须用新版本并重新测量标识、哈希、签名，不得改写已签库。
+在安装 plcnext_mcp 的 Python 环境运行 tools/customer_stage_mcp.py 可重建离线单工程及未绑定的中间文件。双库通过该扩展的 project_customer_pair 传入 model="1252" 或 model="2152"，依次生成 Core、Panel 和 Host，每一步都使用同一空起始目录。生成 Core 后在 Engineer 以 IEC 发行 NG_Core，生成 Panel 后以 IEC 和 HMI 发行 NG_HMI，再生成 Host。重发必须用新版本并重新测量标识、哈希、签名，不得改写已签库。
 
-跨目录复验时，将 PLCNEXT_LIBRARIES_DIRECTORY 设置为许可库所在绝对目录，配置 MCP 工作区与 Engineer 安装目录，再运行 python tools/customer_compile_mcp.py <客户工程路径>。扩展仅在该进程内为 2.2.12 增加两条精确的库指纹，原版 MCP 未登记时会拒绝。实测双库 Host 冷编译镜像 SHA-256 为 89e71b2b5b40983d34f5556932f7e0732cb7e8c307d920be29265143492971ab。冷编译只验证离线工程，未验证 PLC 运行或现场业务。
+跨目录复验时，将 PLCNEXT_LIBRARIES_DIRECTORY 设置为许可库所在绝对目录，配置 MCP 工作区与 Engineer 安装目录，再运行 python tools/customer_compile_mcp.py <客户工程路径>。扩展仅在该进程内为 2.2.12 按型号匹配两组精确库指纹，并校验控制器与库 ID 组合，原版 MCP 未登记时会拒绝。本次 1252 换目录冷编译镜像 SHA-256 为 fcae7adfa9f1ee714fa15e987408cadc10790027d0c5eadf2c055eafb4d90e03，2152 回归冷编译也通过。镜像哈希仅记录本次构建。冷编译只验证离线工程，未验证 PLC 运行或现场业务。

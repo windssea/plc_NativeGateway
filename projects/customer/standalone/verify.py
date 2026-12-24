@@ -24,6 +24,8 @@ def scan(data, path):
             for entry in z.infolist():
                 scan(z.read(entry),path+'/'+entry.filename)
     elif path.endswith('/@ReleaseMixedData@.xml'):
+        for output in (rb'D:\NG\1252\2.2.12\NG_Core.pcwlx',rb'D:\work\code\PLCnext-Engineer\tmp\Kit1252\NG_HMI.pcwlx'):
+            data=data.replace(b'<LibraryName>'+output+b'</LibraryName>',b'')
         scan(re.sub(rb'<LibraryName>[A-Z]:[\\\\/]NG[\\\\/]2[.]2[.]12[\\\\/]NG_(Core|HMI)[.]pcwlx</LibraryName>',b'',data),path+'.metadata')
     elif deny.search(path.encode()+b'\n'+data.replace(b'\0',b'')):
         raise ValueError(path)
