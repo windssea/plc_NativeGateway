@@ -344,7 +344,7 @@ def carrier(files, sources, profile):
     path = LOGIC + 'Main.pou/'
     files[path + 'Variables.var'] = b'VAR\n    Gateway : NG_Core;\n    Config : NG_Config;\n    Broker : NG_Bootstrap;\n    BuildMarker : STRING[80];\nEND_VAR\n'
     files[path + 'Code.st'] = f"""BuildMarker:='"agentVersion":"native-0.8.8"';
-Broker.GatewayId:='NG-HUB-{profile.removeprefix('AXCF')}-01';
+Broker.GatewayId:='';
 Gateway(Enable:=FALSE,InitialBootstrap:=Broker,RequestedConfig:=Config,RequestedBroker:=Broker);
 """.encode()
     root, ns = manifest(files)
@@ -385,7 +385,8 @@ def supplier(sources, base_path, vendor_library):
                                               for worksheet in ('NG_Types.dt', 'NG_CaptureTypes.dt')))
     base[LOGIC + 'NoName.dt'] = datatypes
     vendor = next(item for item in root.iter(ns + 'SolutionReference') if item.get('Include') == 'IIoT_Library')
-    vendor.find(ns + 'HintPath').text = str(vendor_library.resolve(strict=True))
+    vendor_library.resolve(strict=True)
+    vendor.find(ns + 'HintPath').text = r'$(LibrariesPath)\IIoT_Library.pcwlx'
     base[MANIFEST] = ET.tostring(root, encoding='utf-8', xml_declaration=True)
     return base
 

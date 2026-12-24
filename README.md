@@ -1,5 +1,7 @@
 # NativeGateway
 
+客户请从 [通用工程与依赖安装手册](projects/customer/README.md) 选择 AXC F 2152 双库 2.2.12 或两个型号的单工程。下列历史开发包、现场示例与运行记录不属于客户交付。
+
 ## AXC F 2152 日志接入
 
 [双库 2.2.10 开发包](projects/libraries/AXCF2152-2.2.10/README.md)提供默认关闭模拟采集的客户模板。[分钟日志实验](docs/verification/AXCF2152-minute01/README.md)要求写入器主动交接句柄，尚未纳入该发行包。
