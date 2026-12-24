@@ -1,5 +1,9 @@
 # NativeGateway
 
+## AXC F 2152 日志接入
+
+[双库 2.2.10 开发包](projects/libraries/AXCF2152-2.2.10/README.md)提供默认关闭模拟采集的客户模板。[分钟日志实验](docs/verification/AXCF2152-minute01/README.md)要求写入器主动交接句柄，尚未纳入该发行包。
+
 ## AXC F 2152 通用双库 2.2.9
 
 使用同一套 NG_Core 和 NG_HMI 接入采集与配置页面。请按工程起点选择示例。

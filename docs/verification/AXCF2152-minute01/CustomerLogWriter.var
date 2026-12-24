@@ -1,0 +1,94 @@
+VAR_INPUT
+    MinuteTick : BOOL;
+    MinuteKey : STRING;
+    MinuteRelease : BOOL;
+    SimKind : USINT {Id('05b4c504-dfed-59a3-866f-69686357224d')};
+    EnableLogging : BOOL {Id('c0f5395e-b3f5-4396-a97b-dd3f5c7200d7')};
+    MigrationFloorBytes : UDINT {Id('54f79ac6-0ef3-5e30-b9e3-3e5a1e96fc0e')};
+    // Verified Unix UTC milliseconds for this scan, or zero when unavailable.
+    VerifiedUtcMs : ULINT {Id('824b9a2e-0af4-5134-9cb7-a942cf2be73d')};
+    FileTurnGranted : BOOL := TRUE {Id('a1bdfb37-5af8-475a-8b65-d8cd4d5bec68')};
+    DirectoryDraft : STRING {Id('560a7d3d-5c66-4317-ac84-7dd7c98fd892')};
+    DirectoryRequestId : UDINT {Id('69d81ed2-cdb5-4343-ba56-544659d20a5d')};
+    UseDefaultDirectory : BOOL {Id('8728016d-e310-4b92-96fa-e7990a27faf2')};
+END_VAR
+
+VAR_OUTPUT
+    BorrowReady : BOOL;
+    BorrowHandle : UINT;
+    BorrowStart : DINT;
+    BorrowLength : DINT;
+    BorrowPath : STRING;
+    MinuteOpens : DINT;
+    ActiveDirectory : STRING {Id('fa4cfb37-f39e-48a8-bccd-1bc1dd925305')};
+    DirectoryAckId : UDINT {Id('dff54990-8343-4977-a702-bf453fc594a3')};
+    DirectoryResult : STRING {Id('54cd2888-af46-4a8c-95b4-2c0b8bf29f7f')};
+    LastDirectoryError : UINT {Id('0e16a353-41b3-599a-9253-e1a7648b4f22')};
+    LastFile : STRING {Id('bf882b74-f2d2-4eb4-a55d-08fcdc759328')};
+    LastWriteTimestamp : STRING {Id('6cf9d0da-edbf-4bf6-b571-bb1a2f6e7a78')};
+    LastWriteQuality : STRING {Id('69c424a6-cfe0-46f9-80a3-6416d302452a')};
+    LastWrittenSequence : ULINT {Id('73f1f1f2-752f-4d44-ae69-03b002055121')};
+    MissedSamples : UDINT {Id('d28a82c0-03b9-4427-9114-0e14202abae6')};
+    LastMissedSequence : ULINT {Id('9c7f99aa-0d81-530d-80a7-8538a87a8752')};
+    LastMissedReason : STRING {Id('d2929d88-5ce5-5805-949b-f28e9e628bda')};
+    LastMissedError : UINT {Id('651e685a-13f2-59f4-83f2-46ccc5edb68d')};
+    LogResult : STRING {Id('b0b1f93d-ab22-4110-af48-f066f5b0c1aa')};
+    LastFileError : UINT {Id('2e262bde-5e9d-4ff2-8f33-dee056ec0126')};
+    Busy : BOOL {Id('70ae32ed-8f59-4a3e-a97a-a2908f760864')};
+    WriterHalted : BOOL {Id('341f7e42-3cc3-4b31-beb1-c66d10c784d1')};
+END_VAR
+
+VAR RETAIN
+    SavedDirectoryMode : USINT {Id('1d3330ba-67d5-424a-9931-133f73f6e2fd')};
+    SessionNumber : ULINT {Id('8edf7861-a355-42ae-8295-b1e2fe068dac')};
+    TotalBytesReserved : UDINT {Id('10f992f8-8ac5-40f2-a5a1-78a220aff5a3')};
+END_VAR
+
+VAR
+    MonotonicUs : ULINT {Id('250d54ee-1fdc-5cd0-bc1e-d7ed7114927d')};
+    NextLogDueUs : ULINT {Id('35d3f944-0146-5aa3-9101-282c0ed12f1a')};
+    ElapsedSlots : ULINT {Id('28d821c3-979a-5140-bcc1-1628cf5626ba')};
+    LogDue : BOOL {Id('edb98512-1f4f-56bd-891c-d0bbbe99390d')};
+    StartDirectoryCheck : BOOL {Id('ce61704b-d0ef-5463-987a-f66467b143ec')};
+    OpenLog : FILE_OPEN {Id('5cfb95ea-ef79-4592-97ab-f00a818b1584')};
+    SeekEnd : FILE_SEEK {Id('a14d1201-6f94-4d1c-ad22-96b6b2044a9b')};
+    TellEnd : FILE_TELL {Id('b3e69b42-029f-4dbd-b4f1-06bacd5c7f5e')};
+    EncodeLine : STRING_TO_BUF {Id('c0589a10-89c5-4eb0-a288-6678271a6dc7')};
+    WriteLog : FILE_WRITE {Id('6ac2998b-86e2-44f2-b678-2044b0a4a1e3')};
+    CloseLog : FILE_CLOSE {Id('110f3c46-72ec-4ac9-9ec1-191390961d17')};
+    Buffer : ARRAY [1..161] OF BYTE {Id('db1445b8-85ba-4e8d-8b57-181322437bd3')};
+    RecordLine : STRING[160] {Id('eaa7a868-54cf-44df-9dad-ea9a283e4f74')};
+    Timestamp : STRING {Id('07e5226f-5556-4af7-82af-1954d2b03b9d')};
+    CaptureTimestamp : STRING {Id('15e8c8b1-d935-5359-be04-d40f774cdcc5')};
+    CaptureQuality : STRING {Id('1e8d902c-14ab-562b-a224-20ad684b7dc5')};
+    UtcText : STRING {Id('f341c483-f89c-5578-94b2-9de1b903d0d6')};
+    Quality : STRING {Id('3db06bf5-d660-4b6c-9dd1-e47e87c28146')};
+    DateKey : STRING {Id('2310b8db-fcaf-4992-bf1d-ae4fef2b0e7d')};
+    FileSuffix : STRING {Id('ea4715f9-e7f4-4f29-a71c-7219b53cc38e')};
+    TargetFile : STRING {Id('a1c07984-760f-4335-8eaf-cc831419b6f2')};
+    PendingDirectory : STRING {Id('090afd02-292e-4cf3-8178-2c7fbb4fa5a0')};
+    PendingMode : USINT {Id('940f2756-925a-4e39-8fd3-c59ccf1e5ef9')};
+    PendingRequest : UDINT {Id('961a39c0-2b91-48ed-993c-c43c8682ac4f')};
+    FileHandle : UINT {Id('240803dc-f735-4582-b7f4-07f5becc6c27')};
+    Sequence : ULINT {Id('9c241926-17bc-497e-b8e5-ea64b4bb8fce')};
+    PendingSequence : ULINT {Id('a35dbce2-ca67-48c6-bc00-39c8828290f1')};
+    QueuedSequence : ULINT {Id('4c81fd76-73d0-5fc9-a509-1eb7e26ce752')};
+    QueuedFile : STRING {Id('f816c0f9-d1e6-5050-8fdf-2cc86e4d4618')};
+    QueuedLine : STRING[160] {Id('16e22617-42ac-5cd2-8ed8-b8e7f481f542')};
+    PartNo : UINT {Id('780701a1-d022-5115-9f5e-7a616c581962')};
+    PartBase : STRING {Id('09990116-1fcb-50ca-a4d5-765001c2ff8b')};
+    BaseSize : DINT {Id('da4abf42-ae75-5e55-b4b3-9ca022fa94bc')};
+    CurrentSize : DINT {Id('da97ccec-bd48-542a-913a-c525169b59f5')};
+    Stage : USINT {Id('be21fdc6-9cb1-477a-8820-28e744cb3ea4')};
+    Initialized : BOOL {Id('66ee4329-95e6-4758-9bb9-6dd7da9410b8')};
+    TestingDirectory : BOOL {Id('a76f2362-1ca2-4ce9-93f6-41393f2abffd')};
+    PendingLog : BOOL {Id('fddc2052-0e50-4e9a-badb-176087818c40')};
+    OperationSucceeded : BOOL {Id('32bbd7f4-7d61-46b2-8fdb-8fb5efd3b7d4')};
+    LineWritten : BOOL {Id('6778acd1-d883-4dc0-ac7d-17176af26ff1')};
+    OperationResult : STRING {Id('5014a90d-37c2-48a5-882c-e29c0ff53c1b')};
+    OperationError : UINT {Id('85647cdd-5ff4-467f-87f8-ff247b166fbd')};
+END_VAR
+
+VAR CONSTANT
+    LogPeriodUs : ULINT := ULINT#10000000 {Id('5e3c26c2-3fd6-578b-8021-93f1ce6669f1')};
+END_VAR

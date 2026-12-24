@@ -1,0 +1,83 @@
+{ CustomGroupDefinition('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24', '默认值') }
+{ CustomGroupDefinition('971398c9-e054-4349-a1d9-e00a1840c9f4', '系统变量') }
+
+VAR_GLOBAL
+    HMI : NG_Hmi { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('55c56c9d-da8f-5e91-a258-7e59dae2ec05')};
+    GW_Load : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('155e2895-6216-50de-9318-689f22ae04fe')};
+    GW_LoadPoint : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('330a7ff1-67b9-518b-b7f5-adfd74883172')};
+    GW_SaveDevice : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('bfe2d62b-fb19-5eea-9185-f043f816c881')};
+    GW_SavePoint : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('228aa4bb-2087-5f0d-8e5f-1391de00a128')};
+    GW_RemoveDevice : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('259d1be8-ad1b-573f-acd2-9588ee6e8d84')};
+    GW_RemovePoint : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('df16139e-498f-56c9-9e87-ff32d1d98a0a')};
+    GW_Apply : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('e2288b2b-9caa-58fa-82be-caba7644f0e4')};
+    GW_SaveBroker : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('07422856-e29c-50bf-b0ec-acbc4e1b986c')};
+    GW_Nav : INT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('f6758bf3-f640-57fe-b5b2-bd88354cf596')};
+    CustomerStatus : NG_CustomerStatus { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('6c0801e2-b665-4bbd-8266-f86e6b8af107')};
+    PND_S1_PLC_RUN : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('4122487e-2722-42da-bef0-b7585dc4c8fe')}; (*Higher level PLC in RUN*)
+    PND_S1_VALID_DATA_CYCLE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('dd949061-cfdd-4e0f-8bbc-e434bc1e7b45')}; (*Connection to Profinet-Controller*)
+    PND_S1_OUTPUT_STATUS_GOOD : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('a6441a7b-c038-4c5e-af03-6aa681170394')}; (*IOP status of the higher-level control system*)
+    PND_S1_INPUT_STATUS_GOOD : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ef86607c-45a1-44f9-baea-70c0887ff599')}; (*IOC status of the higher-level control system*)
+    PND_S1_DATA_LENGTH : WORD { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('3ede7163-7b64-4f8b-bc4a-3bee5cb4e3b4')}; (*Process data length*)
+    PND_S1_OUTPUTS : PND_IO_512 { SystemVariable, Assignable(IsWritable := True), Origin('epd056'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('633e788b-ff5b-4787-9a2f-1c9ca6ce566f')}; (*Output process data*)
+    PND_S1_INPUTS : PND_IO_512 { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('295fe082-7c91-493b-ad42-b726f123f03d')}; (*Input process data*)
+    PND_IO_DRIVEN_BY_PLC : INT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ecc43031-ffd4-4854-85dc-09f77b03d203')};
+    AXIO_DIAG_STATUS_REG_HI : BYTE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('60bfa38a-c40c-49f8-8dc2-bed32ff5fa3a')};
+    AXIO_DIAG_STATUS_REG_LOW : BYTE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('f9553c64-7786-4b9c-b0b2-9c3523f3dade')};
+    AXIO_DIAG_PARAM_REG_HI : BYTE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ecea7687-dc9d-4bf0-8f5c-7e704ec121d5')};
+    AXIO_DIAG_PARAM_REG_LOW : BYTE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ea01ac67-1cd4-42c1-8270-05f22fde79b4')};
+    AXIO_DIAG_PARAM_2_REG_HI : BYTE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('770aafaf-502a-4fa9-90a9-d32975a3f197')};
+    AXIO_DIAG_PARAM_2_REG_LOW : BYTE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('13c76f62-63e3-457c-adda-e6f87df8b5f1')};
+    AXIO_DIAG_STATUS_REG_PF : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('15e5edd8-b27c-48d9-a968-eb04c8908e34')};
+    AXIO_DIAG_STATUS_REG_BUS : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('5e091bde-cfa0-43cf-843a-00316d00d560')};
+    AXIO_DIAG_STATUS_REG_RUN : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('f3fc1a9b-3d1c-4834-9aa2-18dd844f3384')};
+    AXIO_DIAG_STATUS_REG_ACT : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('24270862-8cc0-42bd-a262-2ee52289e0ea')};
+    AXIO_DIAG_STATUS_REG_RDY : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('4b9fb1e8-ed97-4581-a1f4-3694c466c03d')};
+    AXIO_DIAG_STATUS_REG_SYSFAIL : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('bf1412a7-a34d-4618-b8df-eaff61ca83f2')};
+    AXIO_DIAG_STATUS_REG_PW : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('fa637518-6832-4826-b9ac-6e59b3305512')};
+    IB_DIAG_STATUS_REG_HI : BYTE { SystemVariable, Assignable(IsWritable := True), Origin('epdib1'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ec6d6126-58be-4774-922b-e1574b81dd7e')};
+    IB_DIAG_STATUS_REG_LOW : BYTE { SystemVariable, Assignable(IsWritable := True), Origin('epdib2'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('9908379a-982c-4568-beec-25fc1c6fe3fd')};
+    IB_DIAG_STATUS_REG_SYSFAIL : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib3'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('f393c18a-bd26-4368-bee5-3d4762785e79')};
+    IB_DIAG_STATUS_REG_WARN : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib4'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('bf6674d7-bd1f-481f-9302-e0c11894dba8')};
+    IB_DIAG_STATUS_REG_QUAL : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib5'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('11e2ac9f-6e48-42cb-81ae-3e0ad1227ca8')};
+    IB_DIAG_STATUS_REG_USER : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib6'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('d83a916e-33c6-46ce-958c-a3e21ef637b1')};
+    IB_DIAG_STATUS_REG_PF : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib7'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('a0307079-a949-4b59-9424-0a1f16b9518b')};
+    IB_DIAG_STATUS_REG_BUS : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib8'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('3a944f99-36ed-4e73-be7d-72c7a2eea181')};
+    IB_DIAG_STATUS_REG_CTRL : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib9'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('8af6a442-a9d3-4348-9f92-1373f7ae802a')};
+    IB_DIAG_STATUS_REG_DTC : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib10'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('7cc8fa80-4123-44be-a598-2d6ac1494edb')};
+    IB_DIAG_STATUS_REG_RUN : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib11'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('a0475d8d-9c71-4c2c-9699-a64dfbbddeff')};
+    IB_DIAG_STATUS_REG_ACT : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib12'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('ddf09027-349b-4096-9b17-95b78099927a')};
+    IB_DIAG_STATUS_REG_RDY : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epdib13'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('19332480-6a92-48c7-931a-2d765d927606')};
+    IB_DIAG_PARAM_REG_HI : BYTE { SystemVariable, Assignable(IsWritable := True), Origin('epdib14'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('74e04d4f-e970-4664-80d5-4efec78a888f')};
+    IB_DIAG_PARAM_REG_LOW : BYTE { SystemVariable, Assignable(IsWritable := True), Origin('epdib15'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('f12f67b4-ea4d-40bd-8a0e-6226f4f9ae6e')};
+    IB_DIAG_PARAM_2_REG_HI : BYTE { SystemVariable, Assignable(IsWritable := True), Origin('epdib16'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('46d15d6b-e954-47c5-a493-bc9ac1f98d61')};
+    IB_DIAG_PARAM_2_REG_LOW : BYTE { SystemVariable, Assignable(IsWritable := True), Origin('epdib17'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('683fcaf1-11ff-4c1b-b2e1-70334187c0da')};
+    ESM_DATA : ESM_DAT { SystemVariable, Assignable(IsWritable := True), Origin('epd100'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('b9c41852-645d-474c-8bda-85d2982a7dae')};
+    RTC : RTC_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('c8f390b3-f72e-46bd-bb7a-cb29dec8a87d')};
+    DEVICE_STATE : DEVICE_STATE_2152_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('5575c44c-cfa7-41df-a850-dc496f53efb5')};
+    USER_PARTITION : PARTITION_INFO { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('bdba792b-1b6d-4399-a3a0-c0231c47a637')};
+    PNIO_SYSTEM_BF : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('992a3fc0-b226-44ad-aa29-7de7b9990306')};
+    PNIO_SYSTEM_SF : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('49038690-0d59-46b3-948f-9fd57f07140e')};
+    PNIO_DIAG_AVAILABLE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('6fc452f9-f6e3-4508-b078-3ea97535010b')};
+    PNIO_MAINTENANCE_DEMANDED : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('0072e01b-72e7-4d7e-b345-22de094e9045')};
+    PNIO_MAINTENANCE_REQUIRED : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('a0707852-de7f-4da8-86b8-73905643f2b7')};
+    PNIO_CONFIG_STATUS : WORD { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('8fa2ddbd-83f2-4bad-af8f-d78208772562')};
+    PNIO_CONFIG_STATUS_ACTIVE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('e0663e55-5495-484e-9fa6-f9eab378467d')};
+    PNIO_CONFIG_STATUS_READY : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('e1de8141-1fd9-4d52-9ea1-09d57b496997')};
+    PNIO_CONFIG_STATUS_CFG_FAULT : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('13085dc3-bee0-415d-aa75-a48e3c31249d')};
+    PNIO_FORCE_FAILSAFE : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epd145'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('0b282541-2153-4244-852e-9a08d37e7ed2')};
+    PNIO_FORCE_PRIMARY : BOOL { SystemVariable, Assignable(IsWritable := True), Origin('epd159'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('fc199303-32a3-483e-bee9-cf2ea32e1fa0')};
+    IP_ACTIVE_SOCKETS AT %MW1.30000 : UINT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('68106aa5-9121-44bb-8d08-478041a6a52b')};
+    TLS_ACTIVE_SOCKETS AT %MW1.30100 : UINT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('32d6fcf3-9613-4166-8c6b-11068f25150e')};
+    HMI_STATUS2 : HMI_STATUS_TYPE2 { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('a8352d1b-9fa8-4dbb-a528-fa9f10f4d9dd')};
+    HMI_CONTROL : HMI_CONTROL_TYPE { SystemVariable, Assignable(IsWritable := True), Origin('epd151'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('0bdbcb13-1627-429b-b6e5-0b69491f49f5')};
+    ALARM_PROGRAM_STATUS : ALARM_PROGRAMS_STATUS_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('c5ff9e49-ebaa-45e4-a4fe-8246bd7d3344')};
+    EIPD_INPUTS : EIPD_IO_ARRAY { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('2bc44311-a3e1-4b24-b9dc-39ff9ccd7c60')};
+    EIPD_OUTPUTS : EIPD_IO_ARRAY { SystemVariable, Assignable(IsWritable := True), Origin('epd153'), CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('1151a77f-ec0c-4655-9e2b-72dcc8449f09')};
+    EIPD_VALID_DATA_CYCLE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('469a81d6-7671-49ab-aa0b-06c11be15fb6')};
+    EIPD_PEER_IDLE : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('8d70bafc-ed35-45f9-ab28-5910dc74e516')};
+    EIPD_PEER_RUN : BOOL { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('1ea09655-c15b-4735-9d3d-cebf92dfc06e')};
+    EIPD_OUTPUTS_LENGTH : WORD { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('8df14740-7299-4038-81ad-23e2bd0a6d41')};
+    EIPD_INPUTS_LENGTH : WORD { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('7b876b2e-af33-4927-b709-bb8e0aa45201')};
+    PLC_CRC_PRJ AT %ML1.10000 : ULINT { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('c7bc0871-a6a8-4d71-983e-58accedc3755')};
+    PLC_STATE : PLC_STATE_TYPE { SystemVariable, CustomGroupReference('971398c9-e054-4349-a1d9-e00a1840c9f4') } {Id('1d4c3bce-a437-4826-b849-78b736859358')};
+END_VAR

@@ -1,0 +1,481 @@
+TYPE
+    NG_Quoted : STRING[520];
+    NG_Text : STRING[256];
+    NG_Id : STRING[64];
+    NG_Json : STRING[16380];
+    NG_Bytes : ARRAY[0..262143] OF BYTE;
+    NG_StorageBytes : ARRAY[0..524287] OF BYTE;
+    NG_ProcBytes : ARRAY[0..8191] OF BYTE;
+    NG_ProcText : STRING[8192];
+    NG_Token : STRUCT
+        Kind : INT; (* 1 object, 2 array, 3 string, 4 number, 5 bool, 6 null *)
+        Parent : INT;
+        NextToken : INT;
+        Key : STRING[64];
+        Text : STRING[256];
+        TextLength : INT; (* Decoded byte length, before display truncation. *)
+        Number : LREAL;
+        Start : DINT;
+        Count : DINT;
+    END_STRUCT;
+    NG_Document : STRUCT
+        Count : INT;
+        Tokens : ARRAY[0..8192] OF NG_Token;
+    END_STRUCT;
+    NG_Point : STRUCT
+        pointId : NG_Id;
+        name : STRING[128];
+        enabled : BOOL;
+        dataType : STRING[16];
+        pollIntervalMs : UDINT;
+        scale : LREAL;
+        offset : LREAL;
+        unit : STRING[32];
+        reportMode : STRING[24];
+        reportIntervalMs : UDINT;
+        deadband : LREAL;
+        staleAfterMs : UDINT;
+        area : STRING[24];
+        address : UINT;
+        byteOrder : STRING[4];
+    END_STRUCT;
+    NG_Device : STRUCT
+        deviceId : NG_Id;
+        name : STRING[128];
+        enabled : BOOL;
+        host : STRING[253];
+        port : UINT;
+        unitId : USINT;
+        connectTimeoutMs : UDINT;
+        requestTimeoutMs : UDINT;
+        retryCount : USINT;
+        maxReadRegisters : UINT;
+        hasMaxRegisterGap : BOOL;
+        maxRegisterGap : UINT;
+        PointCount : INT;
+        PointStart : INT;
+    END_STRUCT;
+    NG_Config : STRUCT
+        Version : ULINT;
+        MessageId : NG_Id;
+        enabled : BOOL;
+        batchIntervalMs : UDINT;
+        maxBatchPoints : UINT;
+        DeviceCount : INT;
+        Devices : ARRAY[1..50] OF NG_Device;
+        PointCount : INT;
+        Points : ARRAY[1..320] OF NG_Point;
+    END_STRUCT;
+    NG_Sample : STRUCT
+        Value : LREAL;
+        Quality : STRING[24];
+        Timestamp : ULINT;
+        LastGoodMs : ULINT;
+        NextPollMs : ULINT;
+        LastReportMs : ULINT;
+        ReportValue : LREAL;
+        ReportQuality : STRING[24];
+        Fresh : BOOL;
+    END_STRUCT;
+    NG_Bootstrap : STRUCT
+        GatewayId : NG_Id;
+        BrokerUri : STRING[200];
+        ClientId : STRING[128];
+        UserName : STRING[80];
+        Password : STRING[80];
+        UtcOffsetMinutes : INT;
+    END_STRUCT;
+    NG_Replay : STRUCT
+        MessageId : NG_Id;
+        Version : ULINT;
+        Digest : STRING[64];
+        IsPatch : BOOL;
+    END_STRUCT;
+    NG4_Device : STRUCT
+        deviceId : NG_Id;
+        name : STRING[128];
+        enabled : BOOL;
+        host : STRING[253];
+        port : UINT;
+        unitId : USINT;
+        connectTimeoutMs : UDINT;
+        requestTimeoutMs : UDINT;
+        retryCount : USINT;
+        PointCount : INT;
+        PointStart : INT;
+    END_STRUCT;
+    NG4_Config : STRUCT
+        Version : ULINT;
+        MessageId : NG_Id;
+        enabled : BOOL;
+        batchIntervalMs : UDINT;
+        maxBatchPoints : UINT;
+        DeviceCount : INT;
+        Devices : ARRAY[1..50] OF NG4_Device;
+        PointCount : INT;
+        Points : ARRAY[1..320] OF NG_Point;
+    END_STRUCT;
+    NG3_Durable : STRUCT
+        Generation : ULINT;
+        Managed : BOOL := TRUE;
+        BootCounter : ULINT;
+        Bootstrap : NG_Bootstrap;
+        Config : NG4_Config;
+        ReplayIndex : INT;
+        Requests : ARRAY[1..32] OF NG_Replay;
+    END_STRUCT;
+    NG3_File : STRUCT
+        Magic : DWORD;
+        FormatVersion : UDINT;
+        State : NG3_Durable;
+        Digest : STRING[64];
+    END_STRUCT;
+    NG4_Durable : STRUCT
+        HubConfig : NG4_Config;
+        HasHubBaseline : BOOL;
+        LocalChanges : BOOL;
+        LocalRevision : ULINT;
+        Generation : ULINT;
+        Managed : BOOL := TRUE;
+        BootCounter : ULINT;
+        Bootstrap : NG_Bootstrap;
+        Config : NG4_Config;
+        ReplayIndex : INT;
+        Requests : ARRAY[1..32] OF NG_Replay;
+    END_STRUCT;
+    NG4_File : STRUCT
+        Magic : DWORD;
+        FormatVersion : UDINT;
+        State : NG4_Durable;
+        Digest : STRING[64];
+    END_STRUCT;
+    NG_Durable : STRUCT
+        HubConfig : NG_Config;
+        HasHubBaseline : BOOL;
+        LocalChanges : BOOL;
+        LocalRevision : ULINT;
+        Generation : ULINT;
+        Managed : BOOL := TRUE;
+        BootCounter : ULINT;
+        Bootstrap : NG_Bootstrap;
+        Config : NG_Config;
+        ReplayIndex : INT;
+        Requests : ARRAY[1..32] OF NG_Replay;
+    END_STRUCT;
+    NG_File : STRUCT
+        Magic : DWORD;
+        FormatVersion : UDINT;
+        State : NG_Durable;
+        Digest : STRING[64];
+    END_STRUCT;
+    NG2_Durable : STRUCT
+        Generation : ULINT;
+        Bootstrap : NG_Bootstrap;
+        Config : NG4_Config;
+        ReplayIndex : INT;
+        Requests : ARRAY[1..32] OF NG_Replay;
+    END_STRUCT;
+    NG2_File : STRUCT
+        Magic : DWORD;
+        FormatVersion : UDINT;
+        State : NG2_Durable;
+        Digest : STRING[64];
+    END_STRUCT;
+    NG_Packet : STRUCT
+        MessageId : NG_Id;
+        Payload : NG_Json;
+        Length : UDINT;
+        LastSentMs : ULINT;
+        RetryAtMs : ULINT;
+        WasSent : BOOL;
+        Attempts : UDINT;
+        Dead : BOOL;
+        LastError : NG_Text;
+    END_STRUCT;
+END_TYPE
+
+TYPE
+    NG_MeterState : STRUCT
+        StateText : STRING[16];
+        LastError : STRING[24];
+        LastGoodTimestamp : ULINT;
+        Completed : UDINT;
+    END_STRUCT;
+END_TYPE
+
+(* Binary v1 records remain readable during the shared-point-pool migration. *)
+TYPE
+    NG1_Device : STRUCT
+        deviceId : NG_Id;
+        name : STRING[128];
+        enabled : BOOL;
+        host : STRING[253];
+        port : UINT;
+        unitId : USINT;
+        connectTimeoutMs : UDINT;
+        requestTimeoutMs : UDINT;
+        retryCount : USINT;
+        PointCount : INT;
+        Points : ARRAY[1..32] OF NG_Point;
+    END_STRUCT;
+    NG1_Config : STRUCT
+        Version : ULINT;
+        MessageId : NG_Id;
+        enabled : BOOL;
+        batchIntervalMs : UDINT;
+        maxBatchPoints : UINT;
+        DeviceCount : INT;
+        Devices : ARRAY[1..8] OF NG1_Device;
+    END_STRUCT;
+    NG1_Durable : STRUCT
+        Generation : ULINT;
+        Bootstrap : NG_Bootstrap;
+        Config : NG1_Config;
+        ReplayIndex : INT;
+        Requests : ARRAY[1..32] OF NG_Replay;
+    END_STRUCT;
+    NG1_File : STRUCT
+        Magic : DWORD;
+        FormatVersion : UDINT;
+        State : NG1_Durable;
+        Digest : STRING[64];
+    END_STRUCT;
+END_TYPE
+
+(* P01/P02: volatile only. Do not add these types to NG_Durable/NG_File.
+   All references are (slot,generation); generation exhaustion fails closed. *)
+TYPE
+    NG_CaptureEvent : STRUCT
+        SampleSeq : ULINT;
+        Value : LREAL;
+        CapturedUtcMs : ULINT; (* Flags bit 0 present, bit 1 trusted, bit 3 SYSTEM_RTC; never backfilled *)
+        CompletedMonoMs : ULINT;
+        NominalDueMonoMs : ULINT; (* absent for QUALITY_STATE, Flags bit 2 *)
+        ClockRevision : ULINT;
+        SamplingGeneration : ULINT;
+        ConfigGeneration : UDINT;
+        ConfigSlot : UINT;
+        PointIndex : UINT;
+        Quality : USINT; (* 1 UNKNOWN,2 GOOD,3 STALE,4 CONNECTION,5 TIMEOUT,6 PROTOCOL,7 DECODE *)
+        Kind : USINT; (* 1 PHYSICAL_RESULT,2 QUALITY_STATE *)
+        Flags : WORD;
+    END_STRUCT;
+    NG_CaptureConfig : STRUCT
+        Config : NG_Config;
+        PointDevices : ARRAY[1..320] OF USINT; (* derived cache, lifetime fenced by this config generation *)
+        GatewayId : NG_Id;
+        CaptureBootId : NG_Id;
+        Generation : UDINT;
+        References : UDINT;
+        Reserved : BOOL;
+    END_STRUCT;
+    NG_SourceCursor : STRUCT
+        Generation : ULINT;
+        ActivatedMonoMs : ULINT;
+        LastPhysicalMonoMs : ULINT;
+        NextDueMonoMs : ULINT;
+        LastPhysicalUtcMs : ULINT;
+        Quality : USINT;
+        Enabled : BOOL;
+        HasPhysical : BOOL;
+        HasPhysicalUtc : BOOL;
+    END_STRUCT;
+    NG_CaptureGap : STRUCT
+        SampleSeq : ULINT;
+        ConfigVersion : ULINT;
+        CompletedMonoMs : ULINT;
+        CapturedUtcMs : ULINT;
+        Flags : WORD;
+        Outcome : USINT; (* 2 known unsent,3 isolated,4 uncertain,5 undecided *)
+        GatewayId : NG_Id;
+        CaptureBootId : NG_Id;
+        DeviceId : NG_Id;
+        PointId : NG_Id;
+        Reason : USINT; (* 1 CAPTURE_OVERFLOW,2 VERSION_DISCARD,3 identity/sequence exhausted *)
+    END_STRUCT;
+    NG_ReportCursor : STRUCT
+        SamplingGeneration : ULINT;
+        ClockRevision : ULINT;
+        ConfigGeneration : UDINT;
+        LastSeq : ULINT;
+        NextDue : ULINT;
+        Value : LREAL;
+        Quality : USINT;
+        HasBaseline : BOOL;
+        TimePresent : BOOL;
+    END_STRUCT;
+    NG_BatchOwner : STRUCT
+        OrderSeq : ULINT;
+        CreatedMs : ULINT;
+        TerminalMs : ULINT;
+        Digest : STRING[64];
+        Count : UINT;
+        ConfigSlot : UINT;
+        Category : USINT; (* 1 history,2 new *)
+        State : USINT; (* 0 free,1 preparing,2 frozen,3 isolated *)
+    END_STRUCT;
+    NG_TerminalOwner : STRUCT
+        MessageId : NG_Id;
+        Digest : STRING[64];
+        BatchGeneration : UDINT;
+        Count : UINT;
+        Outcome : USINT; (* 1 uncertain,2 isolated; 3 reconciled STORED *)
+        FirstSeq : ULINT;
+        CreatedMs : ULINT;
+    END_STRUCT;
+    NG_AuditEvent : STRUCT
+        Event : NG_CaptureEvent;
+        Decision : USINT; (* 0 pending,1 filtered,2 admitted,3 known-unsent,4 undecided-lost *)
+        Reason : USINT;
+    END_STRUCT;
+    NG_Association : STRUCT
+        Ordinal : ULINT;
+        MessageId : NG_Id;
+        Digest : STRING[64];
+        SampleSeqs : ARRAY[1..64] OF ULINT;
+        Count : UINT;
+        ConfigSlot : UINT;
+        ConfigGeneration : UDINT;
+        BatchGeneration : UDINT;
+        Category : USINT;
+    END_STRUCT;
+    NG_DiagnosticSnapshot : STRUCT
+        Revision : ULINT;
+        BootId : NG_Id;
+        GatewayId : NG_Id;
+        CapturedMonoMs : ULINT;
+        ConfigVersion : ULINT;
+        Totals : ARRAY[1..16] OF ULINT; (* P0/2 dictionary order *)
+        DecisionPending : ULINT;
+        PendingEvents : ULINT;
+        DeadEvents : ULINT;
+        UncertainRetainedEvents : ULINT;
+        PendingBatches : UINT;
+        DeadBatches : UINT;
+        UsedBytes : UDINT;
+        AllocatedBytes : UDINT;
+        MaxBytes : UDINT := 4194304;
+        OldestPendingAgeMs : ULINT;
+        HasPendingAge : BOOL;
+        AccountingComplete : BOOL;
+        CounterOverflow : BOOL;
+        DetailTruncated : BOOL;
+        RestartLossUnknown : BOOL;
+        AuditDropped : ULINT;
+        AssociationDropped : ULINT;
+        EvidenceComplete : BOOL;
+        LastGap : NG_CaptureGap;
+        LastGapCountKnown : BOOL;
+        HmiSummary : STRING[256];
+    END_STRUCT;
+    NG_Buffer : STRUCT
+        PlatformTime : BOOL;
+        TimeValid : BOOL;
+        ClockRevision : ULINT;
+        Records : ARRAY[1..28800] OF NG_CaptureEvent; (* P03 admitted FIFO pool; actual quota, not 32768 nominal *)
+        FreeSlots : ARRAY[1..28800] OF UINT;
+        RecordGenerations : ARRAY[1..28800] OF UDINT;
+        RecordStates : ARRAY[1..28800] OF USINT;
+        Ingress : ARRAY[1..512] OF NG_CaptureEvent;
+        Configs : ARRAY[1..4] OF NG_CaptureConfig;
+        Cursors : ARRAY[1..320] OF NG_SourceCursor;
+        Gaps : ARRAY[1..64] OF NG_CaptureGap;
+        (* P04 reserves bounded event references and generation-fenced batch/tombstones. *)
+        BatchRefs : ARRAY[1..1024] OF UINT; (* (batchSlot-1)*64+valueIndex *)
+        BatchRefGenerations : ARRAY[1..1024] OF UDINT;
+        BatchGenerations : ARRAY[1..16] OF UDINT;
+        TombstoneGenerations : ARRAY[1..64] OF UDINT;
+        TombstoneIds : ARRAY[1..64] OF NG_Id;
+        ReportCursors : ARRAY[1..320] OF NG_ReportCursor;
+        BatchOwners : ARRAY[1..16] OF NG_BatchOwner;
+        TerminalOwners : ARRAY[1..64] OF NG_TerminalOwner;
+        TerminalRefs : ARRAY[1..4096] OF UINT;
+        TerminalRefGenerations : ARRAY[1..4096] OF UDINT;
+        QueueHead : ARRAY[1..2] OF UINT;
+        QueueTail : ARRAY[1..2] OF UINT;
+        FreeHead : UINT;
+        HighSlot : UINT;
+        OwnedCount : UDINT;
+        Watermark : ULINT;
+        LastAdmittedSeq : ULINT;
+        GateWasOpen : BOOL;
+        PreferMaterialize : USINT := 1;
+        PreferSend : USINT := 1;
+        NextSendAt : ULINT;
+        (* Internal cooperative CPU budget, monotonic microseconds; zero disables in golden fixtures. *)
+        WorkDeadlineUs : ULINT;
+        SourceWorkUs : ULINT;
+        PipelineMarkUs : ULINT;
+        WorkLastUs : ULINT;
+        WorkMaxUs : ULINT;
+        WorkTurn : BOOL;
+        ConnectBudget : USINT;
+        PollStartBudget : USINT;
+        SourceSweepGeneration : ULINT;
+        SourceSweepEnabled : BOOL;
+        StaleCheckAt : ULINT;
+        SourceStaleDue : ARRAY[1..320] OF ULINT; (* 0: disabled or already STALE *)
+        TerminalIndex : UINT;
+        EligibleEventsTotal : ULINT;
+        PolicyFilteredEventsTotal : ULINT;
+        TimeInvalidEventsTotal : ULINT;
+        KnownUnsentEventsTotal : ULINT;
+        IsolatedEventsTotal : ULINT;
+        UncertainDeliveryEventsTotal : ULINT;
+        StoredConfirmedEventsTotal : ULINT;
+        StoredBatchesTotal : ULINT;
+        DroppedUnsentBatches : UDINT;
+        LateStoredEventsTotal : ULINT;
+        EnqueueRejectedAttemptsTotal : ULINT;
+        MissedReportSlotsTotal : ULINT;
+        GapRecordsTotal : ULINT;
+        DeadPrunedBatchesTotal : ULINT;
+        TombstonePrunedBatchesTotal : ULINT;
+        UnknownAcksTotal : ULINT;
+        ConflictingAcksTotal : ULINT;
+        CorruptBatchesTotal : ULINT;
+        Scratch : NG_CaptureEvent;
+        Head : UINT := 1;
+        Tail : UINT := 1;
+        IngressCount : UINT;
+        ActiveSlot : UINT;
+        NextConfigGeneration : UDINT;
+        SamplingGeneration : ULINT;
+        NextSampleSeq : ULINT;
+        CapturedEventsTotal : ULINT;
+        CaptureOverflowEventsTotal : ULINT;
+        UndecidedLostEventsTotal : ULINT;
+        MissedPollCyclesTotal : ULINT;
+        SourceTimestampRepeatTotal : ULINT;
+        CancelledReadsTotal : ULINT;
+        GapIndex : UINT;
+        DetailTruncated : BOOL;
+        CounterOverflow : BOOL;
+        AccountingComplete : BOOL := TRUE;
+        BootAccountingComplete : BOOL := TRUE;
+        CaptureStopped : BOOL;
+        CancellationReason : USINT; (* 2 VERSION_DISCARD; no completed point event is invented *)
+        LayoutValid : BOOL;
+        LayoutBytes : UDINT;
+        RecordBytes : UDINT;
+        AuditEvents : ARRAY[1..512] OF NG_AuditEvent;
+        AuditEnabled : BOOL;
+        AuditWriteSeq : ULINT;
+        AuditReadSeq : ULINT;
+        AuditAckSeq : ULINT; (* external recorder writes only after durable append *)
+        AuditAckBootId : NG_Id;
+        AuditDropped : ULINT;
+        Associations : ARRAY[1..32] OF NG_Association;
+        AssociationWriteSeq : ULINT;
+        AssociationReadSeq : ULINT;
+        AssociationAckSeq : ULINT;
+        AssociationAckBootId : NG_Id;
+        AssociationDropped : ULINT;
+        EvidenceComplete : BOOL := TRUE;
+        DeadRetainedEvents : ULINT;
+        UncertainRetainedEvents : ULINT;
+        RestartLossUnknown : BOOL := TRUE;
+        DiagnosticInitialized : BOOL;
+        Diagnostics : NG_DiagnosticSnapshot;
+    END_STRUCT;
+END_TYPE
