@@ -73,3 +73,9 @@ Desktop.ini
 
 # Offline audit-v2 IEC assertion source.
 !/tests/audit_facts_test.st
+
+# Offline native 0.8.9 development intermediates.
+/projects/releases/AXCF1252/native-0.8.9-dev.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/project.pcwex
+/projects/releases/AXCF1252/native-0.8.9-dev.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/release.json
+/projects/releases/AXCF2152/native-0.8.9-dev.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/project.pcwex
+/projects/releases/AXCF2152/native-0.8.9-dev.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/release.json
