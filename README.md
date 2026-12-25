@@ -1,4 +1,6 @@
-# NativeGateway
+# PLCnext IoT Hub · 原生 ST Agent
+
+![PLCnext IoT Hub](assets/brand/logo-full.svg)
 
 客户请从 [通用工程与依赖安装手册](projects/customer/README.md) 选择 AXC F 2152 双库 2.2.12 或两个型号的单工程。下列历史开发包、现场示例与运行记录不属于客户交付。
 

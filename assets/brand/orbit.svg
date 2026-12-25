@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 496" role="img" aria-labelledby="brand-title">
+  <title id="brand-title">PLCnext IoT Hub</title>
+  <defs>
+    <radialGradient id="ring-glow">
+      <stop offset="0" stop-color="#7DEAE0" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#7DEAE0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core-glow">
+      <stop offset="0" stop-color="#7DEAE0" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#7DEAE0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#ring-glow)"  d="M493 248a245 245 0 1 1 -490 0a245 245 0 1 1 490 0Z"/>
+  <path fill="none" stroke="#2E555A" stroke-width="2.2" d="M425 248a177 177 0 1 1 -354 0a177 177 0 1 1 354 0Z"/>
+  <path fill="none" stroke="#2E555A" stroke-width="2.2" d="M446 248a198 198 0 1 1 -396 0a198 198 0 1 1 396 0Z"/>
+  <path fill="none" stroke="#2E555A" stroke-width="2.2" d="M467 248a219 219 0 1 1 -438 0a219 219 0 1 1 438 0Z"/>
+  <path fill="none" stroke="#2E555A" stroke-width="2.2" d="M487 248a239 239 0 1 1 -478 0a239 239 0 1 1 478 0Z"/>
+  <path fill="none" stroke="#7DEAE0" stroke-width="3.7" d="M467.34 153.08A239 239 0 0 1 460.76 356.88"/>
+  <path fill="none" stroke="#C5F164" stroke-width="3.7" d="M36.27 192.06A219 219 0 0 1 156.14 49.20"/>
+  <path fill="none" stroke="#7DEAE0" stroke-width="3.7" d="M188.79 436.94A198 198 0 0 1 64.29 321.85"/>
+  <path fill="none" stroke="#C5F164" stroke-width="3.7" d="M393.87 147.75A177 177 0 0 1 418.06 297.08"/>
+  <path fill="#47979D" d="m248 99 133 77v165l-133 77-133-77V176Z"/>
+  <path fill="#193345" stroke="#7DEAE0" stroke-width="3" d="m248 95 132.5 76.5v153L248 401l-132.5-76.5v-153Z"/>
+  <path fill="url(#core-glow)"  d="M321 248a73 73 0 1 1 -146 0a73 73 0 1 1 146 0Z"/>
+  <path fill="#7DEAE0" d="m248 152.5 54.1 31.3v29.1L248 181.5l-54.1 31.4v-29.1Zm-82.5 80.7 24.7-14.3v62.8l54.1 31.2-24.7 14.3-54.1-31.2Z"/>
+  <path fill="#C5F164" d="m330.5 233.2-24.7-14.3v62.8l-54.1 31.2 24.7 14.3 54.1-31.2Z"/>
+  <path fill="#DCFDFB" d="M244.8 190.5h6.4v30.4h-6.4Zm-21.8 68.4 3.2 5.6-26.4 15.2-3.2-5.6Zm50 0 26.4 15.2-3.2 5.6-26.4-15.2Z"/>
+  <path fill="#AAF2ED"  d="M263.9 248a15.9 15.9 0 1 1 -31.8 0a15.9 15.9 0 1 1 31.8 0Z"/>
+  <path fill="#F9FEFF"  d="M473.7 153.3a6.3 6.3 0 1 1 -12.6 0a6.3 6.3 0 1 1 12.6 0Z"/>
+  <path fill="#F9FEFF"  d="M42.9 192.3a6.3 6.3 0 1 1 -12.6 0a6.3 6.3 0 1 1 12.6 0Z"/>
+  <path fill="#F9FEFF"  d="M194.8 436.9a6.3 6.3 0 1 1 -12.6 0a6.3 6.3 0 1 1 12.6 0Z"/>
+  <path fill="#F9FEFF"  d="M400.3 148a6.3 6.3 0 1 1 -12.6 0a6.3 6.3 0 1 1 12.6 0Z"/>
+</svg>

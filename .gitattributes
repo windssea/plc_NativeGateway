@@ -22,3 +22,5 @@ projects/variants/native-0.8.1-axcf1252/PCWE/** binary
 # Preserve the reviewed IEC sources, teaching examples and kit manifests byte-for-byte.
 projects/libraries/** -text
 docs/guide-229/** -text
+assets/brand/*.svg text eol=lf
+assets/brand/palette.json text eol=lf

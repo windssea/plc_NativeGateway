@@ -1,4 +1,8 @@
-# PLCnext Engineer 客户工程
+# PLCnext IoT Hub Agent 接入手册
+
+![PLCnext IoT Hub](../../assets/brand/logo-full.svg)
+
+此手册用于在 PLCnext Engineer 中配置原生 ST Agent、NG_Core 和 NG_HMI。
 
 ## 选择入口
 
@@ -40,6 +44,8 @@
 两个型号使用同名文件，切换前关闭 Engineer 并分离库目录。1252 的 HMI 发行元数据保留 Engineer 写入的构建位置，实际 Core 引用仅为 NG_Core.pcwlx。发行 HMI 时将输出与 Core 放在同一目录，否则 Engineer 可能生成跨目录引用。
 
 ## 维护与复验
+
+新版 Agent HMI 使用 [同源 SVG 与配色](../../assets/brand/)，原生 Engineer 图像槽使用独立图标的透明 PNG。通用面板随下一版 NG_HMI 发行，已有客户首页仍由宿主管理。此页链接的 2.2.12 双库和兼容单工程对应各自原始发行版本。
 
 在安装 plcnext_mcp 的 Python 环境运行 tools/customer_stage_mcp.py 可重建离线单工程及未绑定的中间文件。双库通过该扩展的 project_customer_pair 传入 model="1252" 或 model="2152"，依次生成 Core、Panel 和 Host，每一步都使用同一空起始目录。生成 Core 后在 Engineer 以 IEC 发行 NG_Core，生成 Panel 后以 IEC 和 HMI 发行 NG_HMI，再生成 Host。重发必须用新版本并重新测量标识、哈希、签名，不得改写已签库。
 

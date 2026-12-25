@@ -1,5 +1,15 @@
 # PLC 工程与发布入口
 
+## PLCnext IoT Hub Agent 品牌资源
+
+品牌源文件、色板与 HMI 用透明 PNG 位于 [assets/brand](../assets/brand/)。
+用 `tools/customer_stage_mcp.py server` 启动离线 MCP 扩展，调用
+`project_prepare_branded_agent`，分别传入 `model=AXCF1252` 或 `model=AXCF2152` 和新的 `output_path`。
+生成通用面板的独立供应工程时传入 `component=Panel`，使用同型号的 NG_Core 依赖。
+导入各自的源码副本并执行下述 dev 发布流程后，使用其独立的 PCWE 候选核对 HMI。
+用 `project_package_agent_solution_app` 从已冻结的 PCWE 生成 Solution App，指定独立输出目录。
+应用信息默认显示 PLCnext IoT Hub Agent。
+
 2026-11-20 起，所有新发布按型号分别进入 **`releases/AXCF2152/<version>/`** 和 **`releases/AXCF1252/<version>/`**。修改后使用内嵌 dev 版本；每次下载/恢复都登记为发布尝试。使用新增 MCP 发布工具，流程见 [PLC 发布管理与 MCP 流程](../docs/PLC发布管理与MCP流程.md)。以下旧目录、catalog 与验收收据作为历史保留，不原地覆盖。
 
 2026-11-19 新增 **[AXC F 1252 专用工程](variants/native-0.8.1-axcf1252/README.md)**，仅对应 `192.168.0.10` / `NG-HUB-1252-01`。已独立编译下载，完成 Hub 逻辑授时、配置 v1、`.7` 真实电表 12 点采集入库及一次整机软件重启恢复。该硬件变体不替换下述 2152 主线或其默认入口。

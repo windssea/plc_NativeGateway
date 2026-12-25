@@ -1,5 +1,6 @@
 """Generate explicit, bounded display translations; never alter wire values."""
 from pathlib import Path
+from agent_brand import brand_ui_text
 ROOT=Path(__file__).resolve().parents[1]
 T={
 'Open the management mode confirmation before saving.':'请先打开模式切换确认页，检查选项后再确认。',
@@ -74,5 +75,5 @@ for i,(en,zh) in enumerate(T.items()):
  assert len(zh.encode('utf-8'))<=255,(en,len(zh.encode('utf-8')))
  lines.append(('IF' if i==0 else 'ELSIF')+' Value='+q(en)+' THEN NG_UiText:='+w(zh)+';')
 lines+=['END_IF;','END_FUNCTION']
-(ROOT/'src/NG_UiText.st').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+(ROOT/'src/NG_UiText.st').write_bytes(brand_ui_text(('\n'.join(lines)+'\n').encode()))
 print(len(T),'explicit display translations')

@@ -1,6 +1,6 @@
 {
-  "docs/guide-229/01-空项目接入Agent并启用HMI.html": "3f988cc7cb88c395fbdb04623944051250ef46f1e58dcc465a218273b6fd2248",
-  "docs/guide-229/02-日志工程接入Agent并启用HMI.html": "560b3e1d2d720406a4343327cb8fb62ef771e874f9b85c9f7325a328ece0598d",
+  "docs/guide-229/01-空项目接入Agent并启用HMI.html": "95a65c400ff9d6e809a6268770bf82fe68c549d3fbe65f6333719966e32245c9",
+  "docs/guide-229/02-日志工程接入Agent并启用HMI.html": "b10d8aee88674fd95173aa0edba082c3a67305cd9ce779bbdd2646e35c6b4978",
   "docs/guide-229/empty/Globals.st": "45f0f49f95e88bcdefba733f2a1e8a7afc248e41804405856b7afb1b1f6ef55c",
   "docs/guide-229/empty/Main.st": "28b07e1ba264e170f9b26660c802a40dbf8c79d4ed85fe48d928617ab8075245",
   "docs/guide-229/empty/Main.vars.st": "a61f6a8801353490a46912bc964959db8205746a2f64cce9d12f66de22574d45",
@@ -26,7 +26,7 @@
   "projects/libraries/NG_HMI/AXCF2152/NG_HmiEdit.pou/Variables.var": "c969c41aff762dd45db7a088cf102649eed712219d7343fa5520dbd7f2572568",
   "projects/libraries/NG_HMI/AXCF2152/NG_UiJoin.pou/Code.st": "f49c4427ae6379ce4f05f9a7d0e5d69c7ff642e8f3c673345c16bb8f918189bc",
   "projects/libraries/NG_HMI/AXCF2152/NG_UiJoin.pou/Variables.var": "9f864afd76f5cdf645968922c504bd6467c0ac6d87d6113227288e6afe0083d0",
-  "projects/libraries/NG_HMI/AXCF2152/NG_UiText.pou/Code.st": "35a075854d2544ee550ad9d6d1e1fb97440078ef0cdc73cb3fd66c58d467e314",
+  "projects/libraries/NG_HMI/AXCF2152/NG_UiText.pou/Code.st": "ed5e5d21e4732492b7b5f791c129e3bec6929c806f903d924bee74157212ed57",
   "projects/libraries/NG_HMI/AXCF2152/NG_UiText.pou/Variables.var": "1125860629c5d97cd6f1c4f7230e3ba8cc97e11b8416af3bb5ce9d6c21985aaf",
   "projects/libraries/NG_HMI/AXCF2152/NG_Utf8Label.pou/Code.st": "7230c4bcc1bac2c714141bcacc667f0e812f2575f7ade3e19d529ef398263ffa",
   "projects/libraries/NG_HMI/AXCF2152/NG_Utf8Label.pou/Variables.var": "e59fb656306dc7fe7d436be9955e48ee5a363d208a1303c01cd83c1049b23181",

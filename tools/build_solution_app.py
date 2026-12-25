@@ -109,15 +109,18 @@ def package_solution_app(
     target: str,
     version: str,
     output_dir: Path | None = None,
-    name: str = "PLCnext NativeGateway",
+    name: str = "PLCnext IoT Hub Agent",
     manufacturer: str = "Phoenix Contact Lab",
     identifier: str | None = None,
     minfirmware_version: str | None = None,
     schema_path: Path | None = None,
+    release_root: Path = ROOT / 'projects' / 'releases',
 ) -> dict:
     if target not in TARGET_PROFILES:
         raise ValueError(f"Unsupported target: {target}")
-    release_dir = ROOT / "projects" / "releases" / target / version
+    if not version.startswith('native-') or Path(version).name != version:
+        raise ValueError('Expected a frozen native release version')
+    release_dir = release_root / target / version
     pcwe_dir = release_dir / "PCWE"
     if not pcwe_dir.is_dir():
         raise FileNotFoundError(f"Frozen release PCWE directory not found: {pcwe_dir}")
@@ -138,12 +141,18 @@ def package_solution_app(
     )
     schema_validated = validate_app_info(app_info, schema_path)
 
-    dest_dir = output_dir or (ROOT / "projects" / "apps" / target / version)
+    dest_dir = (output_dir or (ROOT / "projects" / "apps" / target / version)).resolve()
+    if dest_dir.is_relative_to(release_root.resolve()):
+        raise ValueError('App output must be outside the frozen release tree')
     dest_dir.mkdir(parents=True, exist_ok=True)
     clean_ver = version.removeprefix("native-")
     app_filename = f"NativeGateway-{target}-{clean_ver}.app"
     app_path = dest_dir / app_filename
     info_copy_path = dest_dir / "app_info.json"
+    receipt_path = dest_dir / "app-build-receipt.json"
+    for existing in (app_path, info_copy_path, receipt_path):
+        if existing.exists() or existing.is_symlink():
+            raise FileExistsError(f"App output already exists: {existing}. Choose a fresh output directory.")
 
     with tempfile.TemporaryDirectory(prefix="plcnext-solution-app-") as tmp:
         stage = Path(tmp) / "stage"
@@ -156,9 +165,6 @@ def package_solution_app(
         shutil.copytree(pcwe_dir, stage / "arp" / "PCWE")
 
         # Build SquashFS .app container via Linux/WSL mksquashfs
-        if app_path.exists():
-            app_path.unlink()
-
         if sys.platform == "win32":
             wsl_stage = win_to_wsl_path(stage)
             wsl_out = win_to_wsl_path(app_path)
@@ -231,7 +237,7 @@ def package_solution_app(
         "squashfs_entry_count": len(entries),
         "signed": False,
     }
-    (dest_dir / "app-build-receipt.json").write_text(
+    receipt_path.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )

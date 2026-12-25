@@ -1,6 +1,6 @@
-# NG_Core 1.0 离线开发候选
+# PLCnext IoT Hub Agent · NG_Core 1.0 离线开发候选
 
-NG_Core 封装 NativeGateway 的 MQTT、Hub 逻辑授时、Modbus、配置恢复、业务 ACK、缓存补传和诊断。宿主调用一个周期性 FB。宿主负责客户程序、HMI、凭据、身份和任务调度。库不需要网关页面、HMI 全局变量或 NG_HMI。
+NG_Core 封装原生 ST Agent 的 MQTT、IoT Hub 逻辑授时、Modbus、配置恢复、业务 ACK、缓存补传和诊断。宿主调用一个周期性 FB。宿主负责客户程序、HMI、凭据、身份和任务调度。库不需要网关页面、HMI 全局变量或 NG_HMI。
 
 - AXCF2152 [用户库](AXCF2152/NG_Core.pcwlx)、[Supplier 工程](AXCF2152/NG_Core_Supplier.pcwex)、[客户样例](AXCF2152/NG_Core_Client.pcwex) 和 [宿主 IEC XML](AXCF2152/NG_Client.xml)
 - AXCF1252 [用户库](AXCF1252/NG_Core.pcwlx) 和 [Supplier 工程](AXCF1252/NG_Core_Supplier.pcwex)

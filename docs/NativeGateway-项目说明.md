@@ -1,4 +1,4 @@
-# NativeGateway 项目说明
+# PLCnext IoT Hub 原生 ST Agent 项目说明
 
 > 工程与版本以[统一下载入口](../projects/README.md)为准：根工程为授时候选，恢复旧运行程序须选stable归档；本文历史版本说明不代表最终发布。
 
@@ -12,7 +12,7 @@
 
 ## 1. 项目目标与交付范围
 
-NativeGateway 在 AXC F 2152 上采集局域网 Modbus TCP 电表或其他只读设备的数据，转换成统一的带质量码和时间戳的点位数据，再通过 MQTT 发给 broker。设备连接、采集点表和采集/上报周期可由 Web HMI 修改，也可由远程平台通过 MQTT 下发。
+原生 ST Agent 在 AXC F 2152 上采集局域网 Modbus TCP 电表或其他只读设备的数据，转换成统一的带质量码和时间戳的点位数据，再通过 MQTT 发给 broker。设备连接、采集点表和采集/上报周期可由 Web HMI 修改，也可由远程平台通过 MQTT 下发。
 
 采集、配置解析、版本检查、持久化、数据组批和 MQTT 收发全部运行在 PLC 原生 IEC/ST 中。PC 上的 Python 和 Java 仅承担模拟设备、协议验证、业务回执模拟和独立资源记录，不是 PLC 采集 Agent。
 
@@ -214,7 +214,7 @@ Broker 的 retained config/set 不会自动跟随 HMI 修改。上位机需读�
 
 ## 6. Web HMI 使用说明
 
-当前地址：`https://192.168.0.8/ehmi/hmiapp.html`。原生 Engineer 画布为 1280 × 1000，适合桌面和平板维护；由浏览器等比缩放，不是手机端响应式重排。使用用户指定的独立 Phoenix Contact 黑白 Logo；品牌绿与青绿作为界面强调色。
+AXC F 2152 的部署地址为 `https://192.168.0.8/ehmi/hmiapp.html`。原生 Engineer 画布为 1280 × 1000，浏览器等比缩放，适合桌面和平板维护。新版 Agent 页眉使用 PLCnext IoT Hub 全称和独立图标，颜色与[品牌资产](../assets/brand/)一致。下方旧工程截图保留拍摄时的原样。
 
 本工程按此前用户要求临时关闭 HMI 登录。80 端口仍会跳转 HTTPS 443。首次自签名证书提示由用户处理；没有增加自有账号或操作审计系统。
 
@@ -791,7 +791,7 @@ CPU、memoryUsagePercent、actualMemoryPercent、IEC 内存和温度来自控制
 
 后续验收应补充：8 小时真实资源趋势与完整点覆盖、HMI 短暂异常原因、真实电表/网络环境、其他类型和字节序、TLS/权限、断网/无 ACK、写盘时物理断电以及版本升级回滚。
 
-本说明对应当前工程，而非参考 Python Agent 的完整产品规格。参考项目协议文件定义线上格式；NativeGateway 源码和实测证据决定本工程已经实现并验证的能力。
+参考项目的协议文件定义线上格式。原生 ST Agent 源码和实测证据记录本工程已经实现并验证的能力。
 
 附带文件：`docs/examples/README.txt` 说明离线样例顺序；`docs/architecture.mmd` 提供架构图可编辑源；PDF 是便于阅读的固定快照，Markdown 为可继续维护的项目说明。
 
