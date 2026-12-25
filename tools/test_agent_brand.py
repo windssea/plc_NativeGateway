@@ -42,6 +42,12 @@ class AgentBrandTests(unittest.TestCase):
                         )
                     title = new_page.find('.//HmiObject[@ID="NG4_3"]')
                     self.assertEqual(title.get('Text'), 'PLCnext IoT Hub')
+                    for object_id in range(2, 9):
+                        header = new_page.find(f'.//HmiObject[@ID="NG4_{object_id}"]')
+                        x, y = (int(header.findtext(f'Location/{axis}')) for axis in ('X', 'Y'))
+                        width, height = (int(header.findtext(f'Size/{axis}')) for axis in ('Width', 'Height'))
+                        self.assertTrue(x + width <= 370 or x >= 478 or y + height <= 13 or y >= 49,
+                                        f'{header.get("ID")} obscures the host return slot')
                     self.assertEqual(branded[agent_brand.IMAGE_MEMBER + '/Source'],
                                      (agent_brand.ASSETS / 'icon-hmi.png').read_bytes())
                     self.assertEqual(sha256(source.read_bytes()).hexdigest(), old_hash)
