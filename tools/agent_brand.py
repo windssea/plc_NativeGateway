@@ -15,6 +15,11 @@ SUBTITLES = {
     '原生工业采集网关 · 连接设备与数据平台'.encode(): 'Agent · 原生工业采集网关'.encode(),
     'Industrial gateway · devices to your data platform'.encode(): b'Agent \xc2\xb7 Native industrial gateway',
 }
+OVERVIEW_CAPTIONS = {
+    b'Hub config version': b'Config version',
+    b'IoT Hub config version': b'Config version',
+    b'Awaiting storage / batches': b'Pending batches',
+}
 HUB = re.compile(rb'(?<!IoT )\bHub\b')
 
 
@@ -23,6 +28,8 @@ def brand_label(text):
         return DISPLAY_NAME
     if text in SUBTITLES:
         return SUBTITLES[text]
+    if text in OVERVIEW_CAPTIONS:
+        return OVERVIEW_CAPTIONS[text]
     return HUB.sub(b'IoT Hub', text)
 
 

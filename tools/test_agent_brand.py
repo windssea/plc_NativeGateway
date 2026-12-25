@@ -42,6 +42,10 @@ class AgentBrandTests(unittest.TestCase):
                         )
                     title = new_page.find('.//HmiObject[@ID="NG4_3"]')
                     self.assertEqual(title.get('Text'), 'PLCnext IoT Hub')
+                    self.assertEqual(new_page.find('.//HmiObject[@ID="NG4_32"]').get('Text'),
+                                     'Config version')
+                    self.assertEqual(new_page.find('.//HmiObject[@ID="NG4_44"]').get('Text'),
+                                     'Pending batches')
                     for object_id in range(2, 9):
                         header = new_page.find(f'.//HmiObject[@ID="NG4_{object_id}"]')
                         x, y = (int(header.findtext(f'Location/{axis}')) for axis in ('X', 'Y'))

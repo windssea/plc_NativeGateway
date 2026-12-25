@@ -63,7 +63,7 @@ def build():
         button(x,98,180,label,nav=nav,hide=active);button(x,98,180,label,nav=nav,primary=True,hide='NOT ('+active+')')
     button(600,98,180,('管理与维护','Ownership'),nav='MODEPAGE')
     text(790,100,462,40,field='GatewayId',size=20,color=C['muted'])
-    for x,w,label,field in [(24,270,('消息服务器','Broker'),'UiConnection'),(310,170,('平台配置版本','Hub config version'),'ActiveVersion'),(496,130,('设备','Devices'),'DeviceCount'),(642,130,('点位','Points'),'TotalPoints'),(788,200,('待入库确认 / 批','Awaiting storage / batches'),'QueueCount'),(1004,248,('本地修改状态','Local changes'),'UiDraftState')]:
+    for x,w,label,field in [(24,270,('消息服务器','Broker'),'UiConnection'),(310,170,('平台配置版本','Config version'),'ActiveVersion'),(496,130,('设备','Devices'),'DeviceCount'),(642,130,('点位','Points'),'TotalPoints'),(788,200,('待入库确认 / 批','Pending batches'),'QueueCount'),(1004,248,('本地修改状态','Local changes'),'UiDraftState')]:
         box(x,170,w,88);text(x+14,180,w-28,24,label,15,color=C['muted']);text(x+14,211,w-28,32,field=field,size=20)
     text(32,271,1216,25,field='UiConfigSource',size=17,color=C['teal'])
     box(24,310,490,484,view=0);box(530,310,722,484,view=0)
