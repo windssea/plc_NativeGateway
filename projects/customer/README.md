@@ -47,6 +47,14 @@
 
 新版 Agent HMI 使用 [同源 SVG 与配色](../../assets/brand/)，原生 Engineer 图像槽使用独立图标的透明 PNG。通用面板随下一版 NG_HMI 发行，已有客户首页仍由宿主管理。此页链接的 2.2.12 双库和兼容单工程对应各自原始发行版本。
 
+## 品牌面板的开发复验
+
+1. 在独立目录保存可编辑供应工程和同型号的 `NG_Core.pcwlx`。用 PLCnext Engineer 选择“文件 → 作为库发布”，勾选“编程”和“HMI”后发行 NG_HMI。保留 Engineer 写回发行身份的供应工程、原生库、库 ID、签章、文件哈希和 Core 依赖，供后续维护。
+2. 从现场宿主的冻结文件建立隔离副本。将宿主、配套的 NG_Core 和新版 NG_HMI 放在同一目录，再用单实例 Engineer 对 NG_HMI 执行“替换库”。保存后复核宿主对两份库的实际引用、任务、日志程序及 HMI 导航。2.2.12 客户工程继续按本页的对应型号和依赖组合安装。
+3. 按 [MCP 发布流程](../../docs/PLC发布管理与MCP流程.md) 冻结 dev 工程。使用冻结工程及同目录库生成独立的 Engineer HMI 组件和构建记录，再由 MCP 冷编译、检查组件、生成并绑定 PCWE。部署验收核对实机首页、原生 Agent 页面、回退清单、配置与点位、十秒日志及 Hub 心跳和入库。
+
+## 客户包重建与跨目录复验
+
 在安装 plcnext_mcp 的 Python 环境运行 tools/customer_stage_mcp.py 可重建离线单工程及未绑定的中间文件。双库通过该扩展的 project_customer_pair 传入 model="1252" 或 model="2152"，依次生成 Core、Panel 和 Host，每一步都使用同一空起始目录。生成 Core 后在 Engineer 以 IEC 发行 NG_Core，生成 Panel 后以 IEC 和 HMI 发行 NG_HMI，再生成 Host。重发必须用新版本并重新测量标识、哈希、签名，不得改写已签库。
 
 跨目录复验时，将 PLCNEXT_LIBRARIES_DIRECTORY 设置为许可库所在绝对目录，配置 MCP 工作区与 Engineer 安装目录，再运行 python tools/customer_compile_mcp.py <客户工程路径>。扩展仅在该进程内为 2.2.12 按型号匹配两组精确库指纹，并校验控制器与库 ID 组合，原版 MCP 未登记时会拒绝。本次 1252 换目录冷编译镜像 SHA-256 为 fcae7adfa9f1ee714fa15e987408cadc10790027d0c5eadf2c055eafb4d90e03，2152 回归冷编译也通过。镜像哈希仅记录本次构建。冷编译只验证离线工程，未验证 PLC 运行或现场业务。
