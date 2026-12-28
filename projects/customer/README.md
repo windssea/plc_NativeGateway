@@ -7,7 +7,7 @@
 ## 选择入口
 
 - AXC F 1252 双库使用 [2.2.12 CustomerHost](AXCF1252-2.2.12/CustomerHost.pcwex)。仅使用同目录两份原生库。按真实电表资料配置地址、站号和寄存器。不要接模拟负载。
-- AXC F 2152 双库使用 [2.2.12 CustomerHost](AXCF2152-2.2.12/CustomerHost.pcwex)，配套 NG_Core 和 NG_HMI。两份 Supplier 工程仅供维护者重新发行，不下载到控制器。
+- AXC F 2152 的仓库示例使用 [2.2.12 CustomerHost](AXCF2152-2.2.12/CustomerHost.pcwex) 和同目录的 NG_Core、NG_HMI。两份 Supplier 工程仅供维护者重新发行，不下载到控制器。使用独立签发的 2.2.15 时，按[版本与部署范围](#版本与部署范围)核对整套文件。
 
 - AXC F 1252 单工程使用 [Customer.pcwex](standalone/AXCF1252/Customer.pcwex)，保留 HMI 和认证设置。按实际电表资料配置 Modbus TCP 参数，不提供模拟电表。
 - AXC F 2152 单工程使用 [Customer.pcwex](standalone/AXCF2152/Customer.pcwex)。两个单工程分别源于 1252 工程模板和 2152 根目录兼容工程，功能水平不同于双库。
@@ -36,6 +36,50 @@
 2. 关闭 Engineer。把 CustomerHost.pcwex、NG_Core.pcwlx、NG_HMI.pcwlx 放入已安装 IIoT_Library.pcwlx 的同一个 Engineer 用户库目录（LibrariesPath）。如有同名旧库先单独备份，避免混用。通过“文件 → 打开项目”打开 CustomerHost。2152 在该布局实测 0 错误、0 警告。将依赖拆到不同目录可能导致 LIB0007，多放一份许可库或同时加载不同路径的同 ID 库可能导致 LIB0004。先关闭工程、统一目录和版本，再重开。
 3. 在 Main 中为 AgentInitial 配置 GatewayId、ClientId、BrokerUri 和授权信息，按客户存储策略配置 AgentStorageStem。核对配置有效后才置 AgentEnable。LogEnabled 默认关闭，LogSimEnable 为 FALSE，三类模拟日志文件名为空。保持每扫调用一次 AgentCore，普通写入器与核心互锁。默认不授予维护或重置权限。不要把供应工程或历史 host-source 当作客户入口。
 4. 核心接口 22，桥接接口 21。2152 内嵌版本 native-0.8.10-dev.6b5708045a0abf9c，1252 为 native-0.8.10-dev.be67a36670d6fd0a。sim02 字符串用于日志协议兼容，模板不启用模拟采集。签章库的 ReleaseMixedData.LibraryName 记录原生发行输出位置，Engineer 会自动写入绝对路径，客户无需创建该目录。工程内 XSD 的 file URI 是厂商 XML 架构注释，不用于引用库。所有实际 HintPath 均使用库变量或同目录文件名。
+
+## 2152 慢链路与十秒日志共存
+
+### 版本与部署范围
+
+| 版本或用途 | 选择与核对 |
+|---|---|
+| 仓库内 2.2.12 | 本目录的客户工程、双库和校验清单保留原版内容，未包含下述接收修正。 |
+| 独立签发的 2.2.15 | 使用单独交付的 `AXCF2152-2.2.15.zip`。解压后在含 `SHA256SUMS.txt` 的目录运行 `python -B verify.py`，按随包的《接入与验证》使用同版 CustomerHost、NG_Core 和 NG_HMI。通用示例默认关闭采集，勿与 2.2.12 混用。 |
+| 2152 测试机部署 | 已部署包含 2.2.15 双库、HMI、十秒日志和三路写入互锁的独立共存宿主，完整包 53 项回读一致。宿主 BuildMarker 为 `native-0.8.11-dev.aba5d5ada01c40aa`，核心心跳为 `native-0.8.11-dev.3f6da96cdc7dbe0a`。现场仍记录到通信异常，运行日志分卷也有容量限制。 |
+
+### 慢链路核对
+
+适用于通过串口网关或 LoRa 透传的 Modbus TCP 只读设备。先记录宿主 BuildMarker、核心心跳 agentVersion、启动标识、活动配置版本和两份库的哈希。不同宿主可以共用同一核心心跳。
+
+1. 按设备资料逐项核对站号、功能码、零基地址、数据类型与字节序。例如输入寄存器偏移 0 的 float32 ABCD 用功能码 04 连读两个寄存器。确认有无其他设备共用同一转换器。保留原有超时、重试、报告策略和告警阈值。
+2. 采集按固定周期推进。连接超时与单次请求超时分开计算。接收超时后，未超过重试上限且连接仍活动时，核心在原连接上换事务号重试。2.2.15 按 MBAP 长度拼帧，保留跨重试的半帧，只丢弃同一连接中已登记超时事务的迟到响应。断开后清空记录。旧值不能补作本轮读数。
+3. 排查时对照采样时间、Hub 接收时间和已有诊断中的请求事务号、返回事务号、功能码、异常码及分段顺序。正常入库的 BAD_TIMEOUT 仍表示读取失败。BAD_PROTOCOL 也可能来自设备异常响应。仅凭这两个质量码不能判断无线丢包。不要为排障额外轮询现场设备。
+4. 在隔离环境运行 `python -B tools/test_ng_modbus_stream.py` 和 `python -B tests/test_ng_modbus_slow_link.py`。分别验证跨周期迟到、半帧、粘帧、真实无响应和异常响应。保持每扫调用 AgentCore 一次、日志句柄互锁和宿主十秒写入周期。验收时单独核对日志序号、时间差、漏采及文件错误。
+
+### 维护者离线构建下一版 2152 通用双库
+
+在工程仓库根目录运行以下 PowerShell，按提示输入 MCP 仓库目录和许可库文件的绝对路径。输出目录由工具新建。每条命令须成功才继续。此流程生成新的签发输入，不覆盖独立发行件。
+
+```powershell
+$mcp = Read-Host 'PLCnext-Engineer-mcp 仓库目录'
+$python = Join-Path $mcp '.venv/Scripts/python.exe'
+$vendor = Read-Host 'IIoT_Library.pcwlx 文件路径'
+$out = Join-Path $env:TEMP ('AXCF2152-Core-' + [guid]::NewGuid().ToString('N'))
+& $python -B tools/ng_supplier_mcp.py $mcp $out $vendor sim02-stream AXCF2152
+& $python -B tools/verify_ng_stream.py $out
+& $python -B tools/test_verify_ng_stream.py $out
+& $python -B tools/test_ng_modbus_stream.py
+& $python -B tools/test_ng_writer_stall.py
+& $python -B tests/test_ng_modbus_slow_link.py
+& $python -B tools/test_verify_ng_guide.py
+& $python -B tools/verify_project_catalog.py
+& $python -B projects/customer/verify.py
+```
+
+- `sim02-stream` 以 2152 客户供应工程 2.2.12 为基准，接入 `src/NG_Modbus.st`。网关标识和日志主题取自宿主配置，日志客户端 ID 使用配置的 ClientId 加 `-log`。切换旧宿主前核对客户端 ID 的唯一性、长度和代理权限。保留原日志互锁、签章库与客户模板的禁用默认值。不要用旧开发模式 `sim02` 替代此入口。
+- 也可在 `tools/customer_stage_mcp.py` 扩展调用 `project_customer_pair(component="Core", model="2152", stream_revision=True, folder=新目录, vendor_path=许可库绝对路径)`。两入口使用同一生成器。保留原始 `NG_Core_Supplier.pcwex` 供比对。用 MCP 导入 `compile-carrier.pcwex`，按发布流程核对身份。该载体故意留空网关、关闭采集，只作离线语法和冷编译检查。不能补填现场身份来通过登记。若持有冻结的共存宿主目录，可给 `verify_ng_stream.py` 追加 `--coexist 目录`，目录须有 `project.pcwex` 和原配两份库。
+- 预检比对供应工程、编译载体、旧库引用及宿主调用。结果中的 `new_pair_verified=false` 和 `controller_verified=false` 表示尚未验证新签章组合与现场。取得发行授权后，从隔离副本发行新版本 NG_Core，将原生输出放到同一输出目录。再用上述 `project_customer_pair` 保持同一目录、型号和 `stream_revision=True`，依次准备 Panel、发行匹配的 NG_HMI、准备 Host。后两步会核对新核心工作表和面板依赖。签名字段一致性检查不能代替厂商签章验证。
+- 共存工程须在独立宿主副本上同步更新两库引用、AgentVersion、启动配置和日志写入器接线，保留原 HMI 导航与权限。按 [MCP 发布流程](../../docs/PLC发布管理与MCP流程.md) 冻结新宿主、构建、绑定并验收。供应工程、禁用载体、客户示例和单工程回归包均不能替代共存宿主。
 
 ## 1252 资源与验收
 

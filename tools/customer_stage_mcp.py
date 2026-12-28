@@ -4,6 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 from plcnext_mcp.server import mcp
 from agent_brand import brand_agent_hmi
+from customer_clean import clean
 from build_solution_app import package_solution_app
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -11,31 +12,6 @@ KIT=ROOT/'projects/libraries/AXCF2152-2.2.10'
 inputs={'1252':ROOT/'projects/templates/NativeGateway1252.engineering.pcwex',
         '2152':ROOT/'NativeGateway.pcwex','Core':KIT/'suppliers/NG_Core_Supplier.pcwex',
         'Panel':KIT/'suppliers/SessionSupplier.pcwex','Host':KIT/'CustomerHost.pcwex'}
-
-def clean(name,b):
-    try: s=b.decode('utf8')
-    except UnicodeError: return b
-    s=re.sub(r'<HintPath>[^<]*IIoT_Library.pcwlx</HintPath>',lambda _:r'<HintPath>$(LibrariesPath)\IIoT_Library.pcwlx</HintPath>',s)
-    s=re.sub(r'C:\\Users\\[^<]+(?=</(?:ImageLocation|HmiSupportLocation)>)','.',s)
-    s=s.replace('PLC-ENG-01-native','').replace('PLC-01','CHECK-ID')
-    s=re.sub(r"((?:DeviceEnabled|PointEnabled|Enabled) : STRING\[8\] := )'true'",r"\1'false'",s)
-    s=re.sub(r'[A-Z]:/[^<>" ]+/XML/Schemas/', '', s)
-    s=re.sub(r"tcp://192\.168\.\d+\.\d+:\d+","",s)
-    s=re.sub(r"'192\.168\.\d+\.\d+'","''",s).replace("'11502'","''").replace("Hmi.DeviceEnabled := 'true'","Hmi.DeviceEnabled := 'false'")
-    s=re.sub(r'192\.168\.\d+\.(\d+)',r'192.0.2.\1',s)
-    s=re.sub("'NG-HUB-\\d+-01(?:-native)?'","''",s) if 'Worksheet_1.st' not in name else s
-    if name.endswith('Main.pou/Code.st'):
-        gate="(Bootstrap.GatewayId<>'') AND (Bootstrap.ClientId<>'') AND (Bootstrap.BrokerUri<>'') AND "
-        s=s.replace('Mqtt(Enable := Initialized','Mqtt(Enable := '+gate+'Initialized')
-        s=re.sub(r'(Meter\d+\(Enable := )',lambda m:m[1]+gate,s)
-    gateway=re.search(r"NG-HUB-\d+-\d+",s)
-    if gateway:
-        old=gateway.group()
-        s=s.replace("LatchedBootstrap.GatewayId='" + old + "'","LatchedBootstrap.GatewayId<>''")
-        s=s.replace("'" + old + "-sim02'","CONCAT(LatchedBootstrap.ClientId,'-log')")
-        s=s.replace("'ng/" + old + "/log'","CONCAT('ng/',LatchedBootstrap.GatewayId,'/log')")
-        s=re.sub("'([^'\\n]*)" + old + "([^'\\n]*)'",r"CONCAT('\1',LatchedBootstrap.GatewayId,'\2')",s)
-    return s.encode()
 
 @mcp.tool()
 def project_customer_stage(key:str)->dict:
@@ -109,19 +85,34 @@ def project_customer_prepare_offline(key:str)->dict:
     return dict(path=str(dest),version=version,sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
 
 @mcp.tool()
-def project_customer_pair(component:str,folder:str,model:str="2152")->dict:
+def project_customer_pair(component:str,folder:str,model:str="2152",stream_revision:bool=False,
+                          vendor_path:str="")->dict:
     """Stage unsigned inputs in release order, never edit released libraries."""
     from xml.etree import ElementTree as ET
     dest=Path(folder).resolve()
-    if component not in ('Core','Panel','Host') or not dest.is_dir():
+    if component not in ('Core','Panel','Host'):
         raise ValueError(component)
     if model not in ('1252','2152'):
         raise ValueError(model)
-    core=project_customer_stage('Core')
-    if model=='1252':
-        core['sha256']=hashlib.sha256(('AXCF1252:'+core['sha256']).encode()).hexdigest()
-    version='native-0.8.10-dev.'+core['sha256'][:16]
-    src=Path((core if component=='Core' else project_customer_stage(component))['path'])
+    if stream_revision:
+        if model != '2152':
+            raise ValueError('Stream revision requires AXCF2152')
+        if component == 'Core':
+            from ng_supplier_mcp import project_prepare_ng_supplier
+            result = project_prepare_ng_supplier(str(dest), vendor_path, registered_logs=True,
+                                                 profile='AXCF2152', stream_revision=True)
+            return dict(result, path=str(dest/'NG_Core_Supplier.pcwex'))
+        from verify_ng_stream import check_reissued
+        version = check_reissued(dest, host=component=='Host')
+        src = Path(project_customer_stage(component)['path'])
+    else:
+        if not dest.is_dir() or (dest/'compile-carrier.pcwex').exists():
+            raise ValueError('Expected a customer kit folder, not a supplier build')
+        core=project_customer_stage('Core')
+        if model=='1252':
+            core['sha256']=hashlib.sha256(('AXCF1252:'+core['sha256']).encode()).hexdigest()
+        version='native-0.8.10-dev.'+core['sha256'][:16]
+        src=Path((core if component=='Core' else project_customer_stage(component))['path'])
     refs={'Core':[],'Panel':['NG_Core'],'Host':['NG_Core','NG_HMI']}[component]
     convert=component=='Host' and model=='1252'
     target=(src.parent/'bound-application.pcwex') if convert else dest/src.name

@@ -73,6 +73,8 @@ def modbus(st, client, meter):
         fb.Socket.ACTIVE=True
         for key in ['Tx','Chunk','Rx','Decode','BlockIndices','SavedNextDue','BlockNominalDue']:
             fb.ns[key]=[0]*260 if key!='Decode' else [0]*4
+        if 'LateCount' in fb.ns:
+            fb.ns.update(Rx=[0]*520, LateIds=[0]*11)
         device=O(host='127.0.0.1',enabled=True,unitId=9,port=meter.getsockname()[1],retryCount=retry,
                  PointCount=1+holes,PointStart=1,requestTimeoutMs=500,connectTimeoutMs=500,
                  maxReadRegisters=120,hasMaxRegisterGap=False)

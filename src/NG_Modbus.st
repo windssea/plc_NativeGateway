@@ -42,7 +42,14 @@ VAR
     Width : UINT;
     Tx : ARRAY[0..11] OF BYTE;
     Chunk : ARRAY[0..259] OF BYTE;
-    Rx : ARRAY[0..259] OF BYTE;
+    Rx : ARRAY[0..519] OF BYTE;
+    LateIds : ARRAY[1..10] OF UINT;
+    LateCount : INT;
+    LateIndex : INT;
+    FrameOffset : INT;
+    AduLength : INT;
+    AduId : UINT;
+    FrameNo : INT;
     RxCount : UDINT;
     FrameLength : UDINT;
     ByteCount : UINT;
@@ -120,6 +127,8 @@ IF (State=0) AND Enable AND Device.enabled AND (NowMs>=RetryAt) THEN
     IF Buffer.ConnectBudget=0 THEN StateText:='WAIT_CONNECT'; RETURN; END_IF;
     Buffer.ConnectBudget:=Buffer.ConnectBudget-USINT#1;
 END_IF;
+(* A new TCP stream has no outstanding transactions or buffered prefix. *)
+IF (State = 0) OR (State = 90) THEN RxCount := 0; LateCount := 0; END_IF;
 Socket(ACTIVATE := (State <> 90) AND Enable AND Device.enabled AND (NowMs >= RetryAt), IS_SRV := FALSE, BIND_IP := '', BIND_PORT := UINT#0, DEST_IP := host, DEST_PORT := Device.port, START_TLS := FALSE);
 Send(REQ := (State = 20) OR (State = 21), HANDLE := Socket.HANDLE, DATA_CNT := UDINT#12, SEND_SECURE := FALSE, DATA := Tx);
 Receive(EN_R := (State = 30) AND Socket.ACTIVE, HANDLE := Socket.HANDLE, EXP_DATA_CNT := UDINT#0, RECEIVE_SECURE := FALSE, DATA := Chunk);
@@ -272,7 +281,14 @@ CASE State OF
     END_IF;
 18:
     Point := Points[BlockIndices[1]];
-    Transaction := Transaction + 1;
+    IF Transaction = UINT#65535 THEN Transaction := UINT#0;
+    ELSE Transaction := Transaction + 1; END_IF;
+    (* Expire an unanswered transaction before reusing its ID. *)
+    FOR i := 1 TO LateCount DO
+        IF LateIds[i] = Transaction THEN
+            LateIds[i] := LateIds[LateCount]; LateCount := LateCount - 1; EXIT;
+        END_IF;
+    END_FOR;
     IF Point.area = 'coil' THEN FunctionCode := BYTE#1;
     ELSIF Point.area = 'discrete_input' THEN FunctionCode := BYTE#2;
     ELSIF Point.area = 'holding_register' THEN FunctionCode := BYTE#3;
@@ -283,7 +299,7 @@ CASE State OF
     Tx[6] := TO_BYTE(Device.unitId); Tx[7] := FunctionCode;
     Tx[8] := TO_BYTE(BlockStartAddr / 256); Tx[9] := TO_BYTE(BlockStartAddr MOD 256);
     Tx[10] := BYTE#0; Tx[11] := TO_BYTE(BlockWidth);
-    RxCount := 0; FrameLength := 0; TimeoutInReceive := FALSE;
+    FrameLength := 0; TimeoutInReceive := FALSE;
     RequestSentMs := NowMs;
     Deadline := NowMs + Device.requestTimeoutMs; State := 20;
 20:
@@ -299,44 +315,54 @@ CASE State OF
 30:
     IF Receive.ERROR OR NOT Socket.ACTIVE THEN OperationFailed := TRUE; FailQuality := 'BAD_CONNECTION';
     ELSIF Receive.NDR THEN
-        IF RxCount + Receive.DATA_CNT > 260 THEN OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL';
+        (* At most one partial ADU plus one receive chunk. A timeout does not
+           end the TCP stream. Only drain IDs actually timed out on this socket. *)
+        IF (Receive.DATA_CNT > 260) OR (RxCount + Receive.DATA_CNT > 520) THEN
+            OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL';
         ELSE
             FOR i := 0 TO TO_INT(Receive.DATA_CNT)-1 DO Rx[TO_INT(RxCount)+i] := Chunk[i]; END_FOR;
             RxCount := RxCount + Receive.DATA_CNT;
-            IF RxCount >= 7 THEN
-                FrameLength := UDINT#6 + TO_UDINT(Rx[4])*256 + TO_UDINT(Rx[5]);
-                IF (FrameLength < 9) OR (FrameLength > 260) THEN OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL';
-                ELSIF RxCount >= FrameLength THEN State := 40;
+            (* Ten outstanding IDs, one current frame and one trailing prefix. *)
+            FOR FrameNo := 1 TO 12 DO
+                FrameOffset := TO_INT(FrameLength);
+                RemainBytes := TO_INT(RxCount) - FrameOffset;
+                IF RemainBytes = 0 THEN EXIT; END_IF;
+                IF (FrameOffset > 0) AND (LateCount = 0) THEN
+                    OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL'; EXIT;
                 END_IF;
-            END_IF;
+                IF RemainBytes < 2 THEN EXIT; END_IF;
+                AduId := TO_UINT(Rx[FrameOffset])*256 + TO_UINT(Rx[FrameOffset+1]);
+                LateIndex := 0;
+                FOR j := 1 TO LateCount DO
+                    IF LateIds[j] = AduId THEN LateIndex := j; EXIT; END_IF;
+                END_FOR;
+                IF (FrameOffset > 0) AND (LateIndex = 0) THEN
+                    OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL'; EXIT;
+                END_IF;
+                IF RemainBytes < 7 THEN EXIT; END_IF;
+                AduLength := 6 + TO_INT(Rx[FrameOffset+5]);
+                IF (Rx[FrameOffset+4] <> 0) OR (AduLength < 9) OR (AduLength > 260)
+                    OR (Rx[FrameOffset+2] <> 0) OR (Rx[FrameOffset+3] <> 0) OR (Rx[FrameOffset+6] <> Tx[6]) THEN
+                    OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL'; EXIT;
+                END_IF;
+                IF RemainBytes < AduLength THEN EXIT; END_IF;
+                IF LateIndex > 0 THEN
+                    LateIds[LateIndex] := LateIds[LateCount]; LateCount := LateCount - 1;
+                    StaleDrains := StaleDrains + USINT#1;
+                    RxCount := RxCount - TO_UDINT(AduLength);
+                    FOR i := FrameOffset TO TO_INT(RxCount)-1 DO Rx[i] := Rx[i+AduLength]; END_FOR;
+                ELSE
+                    FrameLength := TO_UDINT(AduLength);
+                END_IF;
+            END_FOR;
+            IF (FrameLength > 0) AND NOT OperationFailed THEN State := 40; END_IF;
         END_IF;
     END_IF;
-    IF (NowMs >= Deadline) AND (State = 30) THEN
+    IF (NowMs >= Deadline) AND (State = 30) AND NOT OperationFailed THEN
         OperationFailed := TRUE; FailQuality := 'BAD_TIMEOUT'; TimeoutInReceive := TRUE;
     END_IF;
 40:
-    IF (RxCount >= FrameLength) AND (Rx[2] = BYTE#0) AND (Rx[3] = BYTE#0) AND (Rx[6] = Tx[6])
-        AND ((Rx[0] <> Tx[0]) OR (Rx[1] <> Tx[1]))
-        AND (Retry > USINT#0) AND (StaleDrains < Retry) AND (NowMs < Deadline) THEN
-        (* Drain a late response frame from an earlier timed-out attempt on this socket. *)
-        StaleDrains := StaleDrains + USINT#1;
-        IF RxCount > FrameLength THEN
-            RemainBytes := TO_INT(RxCount - FrameLength);
-            FOR i := 0 TO RemainBytes - 1 DO Rx[i] := Rx[TO_INT(FrameLength) + i]; END_FOR;
-            RxCount := RxCount - FrameLength;
-            FrameLength := 0;
-            IF RxCount >= 7 THEN
-                FrameLength := UDINT#6 + TO_UDINT(Rx[4])*256 + TO_UDINT(Rx[5]);
-                IF (FrameLength < 9) OR (FrameLength > 260) THEN OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL';
-                ELSIF RxCount >= FrameLength THEN State := 40;
-                ELSE State := 30;
-                END_IF;
-            ELSE State := 30;
-            END_IF;
-        ELSE
-            RxCount := 0; FrameLength := 0; State := 30;
-        END_IF;
-    ELSIF (RxCount = FrameLength) AND (FrameLength = UDINT#9)
+    IF (FrameLength = UDINT#9)
         AND (Rx[0] = Tx[0]) AND (Rx[1] = Tx[1])
         AND (Rx[2] = BYTE#0) AND (Rx[3] = BYTE#0)
         AND (Rx[6] = Tx[6]) AND (Rx[7] = (FunctionCode OR BYTE#16#80))
@@ -359,7 +385,7 @@ CASE State OF
         Retry := USINT#0;
         StaleDrains := USINT#0;
         State := 18;
-    ELSIF (RxCount <> FrameLength) OR (Rx[0] <> Tx[0]) OR (Rx[1] <> Tx[1]) OR (Rx[2] <> 0) OR (Rx[3] <> 0) OR (Rx[6] <> Tx[6]) OR (Rx[7] <> FunctionCode) THEN
+    ELSIF (Rx[0] <> Tx[0]) OR (Rx[1] <> Tx[1]) OR (Rx[2] <> 0) OR (Rx[3] <> 0) OR (Rx[6] <> Tx[6]) OR (Rx[7] <> FunctionCode) THEN
         OperationFailed := TRUE; FailQuality := 'BAD_PROTOCOL';
     ELSE
         IF Point.dataType = 'bool' THEN ByteCount := UINT#1; ELSE ByteCount := BlockWidth * UINT#2; END_IF;
@@ -438,6 +464,9 @@ CASE State OF
             State:=15;
         END_IF;
     END_IF;
+    (* Keep a partial late frame following the response for the next receive. *)
+    RxCount := RxCount - FrameLength;
+    FOR i := 0 TO TO_INT(RxCount)-1 DO Rx[i] := Rx[TO_INT(FrameLength)+i]; END_FOR;
 90:
     IF NOT Socket.ACTIVE AND NOT Socket.BUSY THEN
         IF Enable AND Device.enabled AND NOT Reset AND (NowMs >= RetryAt) THEN State := 0;
@@ -450,7 +479,17 @@ IF OperationFailed THEN
     IF TimeoutRetryCap > MaxTimeoutRetries THEN TimeoutRetryCap := MaxTimeoutRetries; END_IF;
     CanRetry := ((FailQuality = 'BAD_PROTOCOL') AND (Retry < Device.retryCount))
         OR ((FailQuality = 'BAD_TIMEOUT') AND TimeoutInReceive AND Socket.ACTIVE AND (Retry < TimeoutRetryCap));
+    (* State 40 already consumed the complete ADU, including an exception.
+       Only a framing error in state 30 invalidates the buffered prefix. *)
+    IF (State = 30) AND (FailQuality = 'BAD_PROTOCOL') THEN RxCount := 0; END_IF;
     IF CanRetry THEN
+        IF FailQuality = 'BAD_TIMEOUT' THEN
+            IF LateCount = 10 THEN
+                FOR i := 1 TO 9 DO LateIds[i] := LateIds[i+1]; END_FOR;
+                LateCount := 9;
+            END_IF;
+            LateCount := LateCount + 1; LateIds[LateCount] := Transaction;
+        END_IF;
         Retry := Retry + USINT#1;
         IF (FailQuality = 'BAD_TIMEOUT') OR (LastRttMs >= ULINT#150) THEN
             IF InterFrameGapMs >= UDINT#200 THEN NextTxAllowedMs := NowMs + TO_ULINT(InterFrameGapMs);

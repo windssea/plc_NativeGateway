@@ -9,6 +9,20 @@ else:
 
 
 class GuideTests(unittest.TestCase):
+    def test_separate_log_sources(self):
+        self.assertEqual(guide.verify()['pinnedLogSources'], 6)
+        original = guide.hashes()
+        for name in guide.LOG_SOURCES:
+            missing = original.copy()
+            del missing[name]
+            for actual in (missing, {**original, name: '0' * 64}):
+                with self.subTest(path=name), patch.object(guide, 'hashes', return_value=actual):
+                    with self.assertRaisesRegex(ValueError, 'Review guide'):
+                        guide.verify()
+        with patch.object(guide, 'REVIEW_SHA', '0' * 64):
+            with self.assertRaisesRegex(ValueError, 'review manifest'):
+                guide.verify()
+
     def test_manifest_drift(self):
         with patch.object(guide, 'MANIFEST_SHA', '0' * 64):
             with self.assertRaisesRegex(ValueError, 'manifest'):

@@ -16,6 +16,17 @@ LIBS = ROOT / 'projects/libraries'
 KIT = LIBS / 'AXCF2152-2.2.9'
 GUIDE = ROOT / 'docs/guide-229'
 REVIEW = Path(__file__).with_name('ng_guide_229_review.json')
+REVIEW_SHA = '7f277f22d368bc7bbbebdf0099932f39766fca066d8b454046ebfc748f49bee8'
+# Added after the 2.2.9 guide. Pin the original bytes from commit
+# 4b039d5fff35f3abb082d8122b4f4444fbbb1147, independently of the guide review.
+LOG_SOURCES = {
+    'projects/libraries/NG_Core/source/MinuteHost.st': '422020411297961fda272a9495e787254bb6917c980da6163f43e9da7d5d7746',
+    'projects/libraries/NG_Core/source/logs/Minute.st': '2ac31bdb060f01d11dcce3a897db5ee7b3fca51dada8817dbce6e38a2b1d9579',
+    'projects/libraries/NG_Core/source/logs/Minute.var': 'd24f172578c12c5f8664bc5b4dabfe648b8ff744c3ba845b32f20e40ec9ebf47',
+    'projects/libraries/NG_Core/source/logs/Registered.st': '015ed753886ce89957f31a0949676244b6f49727789166e6415488494a270fd8',
+    'projects/libraries/NG_Core/source/logs/Registered.var': '36f3ad6c55600bdb25c1374603899691c05645cb569d4df3a43313e1ec0a0d95',
+    'projects/libraries/NG_HMI/AXCF2152/MinuteStatus.st': '9f965030f89d1c70c68870d154c69fb0d8389f49ca562a5dec8416079002eb8b',
+}
 MANIFEST_SHA = 'aa33888165b20bc56de6d1b447df242d7ecbedd2da48b1fc43fbf71a63142576'
 CASES = ('empty', 'logger')
 SNIPPETS = ('Globals.st', 'Main.vars.st', 'Main.st', 'tags.csv')
@@ -80,12 +91,19 @@ def verify():
         raise ValueError('Expected both public guides')
     for case, page in zip(CASES, pages):
         check_case(case, page, main, tags)
-    frozen = json.loads(REVIEW.read_bytes())
+    # Pin the Git blob independent of the checkout's text line endings.
+    review = REVIEW.read_bytes().replace(b'\r\n', b'\n')
+    if sha256(review).hexdigest() != REVIEW_SHA:
+        raise ValueError('Guide review manifest changed')
+    frozen = json.loads(review)
+    if frozen.keys() & LOG_SOURCES.keys():
+        raise ValueError('Log sources overlap the guide review')
+    expected = {**frozen, **LOG_SOURCES}
     actual = hashes()
-    changed = [key for key in sorted(actual.keys() | frozen.keys()) if actual.get(key) != frozen.get(key)]
+    changed = [key for key in sorted(actual.keys() | expected.keys()) if actual.get(key) != expected.get(key)]
     if changed:
         raise ValueError('Review guide and source changes: ' + ', '.join(changed[:10]))
-    return dict(reviewedInputs=len(actual), kits=1, version='2.2.9', externalLibraries=2,
+    return dict(reviewedInputs=len(frozen), pinnedLogSources=len(LOG_SOURCES), kits=1, version='2.2.9', externalLibraries=2,
                 bindings=len(tags), guides=len(pages), controllerVerified=False)
 
 

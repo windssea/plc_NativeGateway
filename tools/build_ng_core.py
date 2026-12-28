@@ -15,6 +15,8 @@ BASELINE = {
     'AXCF2152': '1f8bf97af809fa4b03fa65a08796512df475eba2f17e16e962d120ac5ab516fb',
     'AXCF1252': '2a8e39fd179f494cf60f2da6099716aab2a55623d8ff3f26cc17c1093a96c2bf',
 }
+CUSTOMER_CORE = ROOT / 'projects/customer/AXCF2152-2.2.12/NG_Core_Supplier.pcwex'
+CUSTOMER_CORE_SHA = 'df73d2171e60d2187e9b809c2efbefb656d7aea983a428c2737cbda19fb64dd3'
 LEGACY_POUS = {'Main', 'NG_HmiEdit', 'NG_UiJoin', 'NG_UiText', 'NG_Utf8Label', 'NG_Unix'}
 
 
@@ -395,18 +397,56 @@ def native_text(text):
     return text.replace('\n', '\r\n').encode('utf-8')
 
 
-def build(output, profile, supplier_base, vendor_library, registered_logs=False):
+def customer_stream_sources(files, sources, old_version):
+    from customer_clean import clean
+    # Code.st is the carrier spelling of the native Worksheet_1.st. The customer
+    # normalizer handles gateway literals differently for native library bodies.
+    sources = {name: clean(name.replace('/Code.st', '/Worksheet_1.st'), data)
+               for name, data in sources.items()}
+    files = {name: clean(name, data) for name, data in files.items()}
+    digest = hashlib.sha256(bytes.fromhex(CUSTOMER_CORE_SHA))
+    for name, data in sorted(sources.items()):
+        digest.update(name.encode() + b'\x00' + hashlib.sha256(data).digest())
+    version = 'native-0.8.11-dev.' + digest.hexdigest()[:16]
+    key = LOGIC + 'NG_Core.pou/Code.st'
+    sources[key] = replace_once(read_text(sources[key]), old_version, version).encode()
+    return files, sources, version
+
+
+def build(output, profile, supplier_base, vendor_library, registered_logs=False, *, stream_revision=False):
     path = ROOT / 'projects/releases' / profile / 'native-0.8.8/project.pcwex'
     if hashlib.sha256(path.read_bytes()).hexdigest() != BASELINE[profile]:
         raise ValueError('Frozen baseline hash mismatch')
     files = read_archive(path)
+    if stream_revision:
+        if profile != 'AXCF2152' or registered_logs is not True:
+            raise ValueError('Stream revision requires the AXCF2152 sim02 baseline')
+        if supplier_base != CUSTOMER_CORE or hashlib.sha256(CUSTOMER_CORE.read_bytes()).hexdigest() != CUSTOMER_CORE_SHA:
+            raise ValueError('Expected the generic AXCF2152 customer supplier')
+        # Only the Modbus implementation and private state may change.
+        prefix = LOGIC + 'NG_Modbus.pou/'
+        st = (ROOT / 'src/NG_Modbus.st').read_text(encoding='utf-8')
+        if not st.startswith('FUNCTION_BLOCK NG_Modbus\n') or not st.rstrip().endswith('END_FUNCTION_BLOCK'):
+            raise ValueError('Unexpected NG_Modbus source')
+        variables, body = st.rstrip().removesuffix('END_FUNCTION_BLOCK').rsplit('END_VAR\n', 1)
+        variables = variables.removeprefix('FUNCTION_BLOCK NG_Modbus\n') + 'END_VAR\n'
+        if variables.split('\nVAR\n')[0] != read_text(files[prefix+'Variables.var']).split('\nVAR\n')[0]:
+            raise ValueError('Modbus interface changed')
+        files[prefix+'Variables.var'] = variables.encode()
+        files[prefix+'Code.st'] = body.encode()
     sources, version = library_sources(files, registered_logs, profile)
+    if stream_revision:
+        files, sources, version = customer_stream_sources(files, sources, version)
     output.mkdir(parents=True, exist_ok=False)
     for name, data in sources.items():
         path = output / 'iec' / name.removeprefix(LOGIC)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    write_archive(output / 'compile-carrier.pcwex', carrier(dict(files), sources, profile))
+    harness = carrier(dict(files), sources, profile)
+    if stream_revision:
+        main = LOGIC + 'Main.pou/Code.st'
+        harness[main] = harness[main].replace(b'native-0.8.8', version.encode())
+    write_archive(output / 'compile-carrier.pcwex', harness)
     if supplier_base is not None:
         write_archive(output / 'NG_Core_Supplier.pcwex', supplier(sources, supplier_base, vendor_library))
     print(version)
