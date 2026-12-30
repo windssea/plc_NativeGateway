@@ -1,0 +1,50 @@
+{
+  "2152": {
+    "pid": "c0ad4a9d55b74704b9328b3a74ce236f",
+    "job": "679f9776a5bf4896ab788206fd66bade",
+    "source": {
+      "path": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/StandaloneInput.pcwex",
+      "sha256": "f0ed33dfab1097508cc3ce8b85f2e77c4c037d8cc5b755383f1f342ac3272e92"
+    },
+    "frozen": {
+      "path": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.18-dev.f0ed33dfab109750/project.pcwex",
+      "sha256": "9d807b66db0775c306ac9e31e4f629735d22b62042c73505c3d7e30e0739ae97"
+    },
+    "receipt": {
+      "path": "D:/PLCnext-MCP-Workspace/c0ad4a9d55b74704b9328b3a74ce236f/builds/679f9776a5bf4896ab788206fd66bade/result.json",
+      "sha256": "e6f3484e23eb2c5e37109319a0ac875061b8c48c87649bd03771a11bd54c1a99"
+    },
+    "image": {
+      "path": "D:/PLCnext-MCP-Workspace/c0ad4a9d55b74704b9328b3a74ce236f/builds/679f9776a5bf4896ab788206fd66bade/generated/RES_23CA7F267545404C9FED5DC977A6399F.img",
+      "sha256": "aad405f6d2947cf591222283be85e9c9b816f79ae06405d6492d236000ba4715"
+    },
+    "inputs": 490,
+    "pous": 67,
+    "compiled": true,
+    "mode": "cold"
+  },
+  "1252": {
+    "pid": "63f287a995914eba99c6eec58a5ada90",
+    "job": "d0768980b58f4be18ee99000681b07eb",
+    "source": {
+      "path": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/StandaloneInput.pcwex",
+      "sha256": "e0c2074b89cfed06bf22a5cc2f76c26f55e270a32061e254ce0c05bf0fcf811d"
+    },
+    "frozen": {
+      "path": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.18-dev.e0c2074b89cfed06/project.pcwex",
+      "sha256": "1396a1401b3e5bd12c41a44a7b3e59df47c97a0e6d78c17d5868e68e3a5f94c8"
+    },
+    "receipt": {
+      "path": "D:/PLCnext-MCP-Workspace/63f287a995914eba99c6eec58a5ada90/builds/d0768980b58f4be18ee99000681b07eb/result.json",
+      "sha256": "7bf629f8884fa528babc4f89ea067374b6a68d501c1d740bb19f745cf57955e3"
+    },
+    "image": {
+      "path": "D:/PLCnext-MCP-Workspace/63f287a995914eba99c6eec58a5ada90/builds/d0768980b58f4be18ee99000681b07eb/generated/RES_08B266341F274C00A5C0D8AAD0A61CD2.img",
+      "sha256": "4435efb527d23694a123a8338400c0b7c22b6c1f6f6b8b7dd8d04ad5b5c25d57"
+    },
+    "inputs": 477,
+    "pous": 66,
+    "compiled": true,
+    "mode": "cold"
+  }
+}

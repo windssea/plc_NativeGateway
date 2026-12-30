@@ -870,24 +870,6 @@ IF TxActive THEN
     ELSIF NOT Mqtt.Connected THEN TxActive := FALSE; END_IF;
 END_IF;
 DeviceEventPending:=FALSE;
-IF TelemetryAllowed AND (Active.Version>0) AND NOT HeartbeatPending THEN
-    FOR d:=1 TO Active.DeviceCount DO
-        Status:=Meters[d].StateText; EnabledPoints:=0;
-        FOR p:=1 TO Active.Devices[d].PointCount DO IF Active.Points[Active.Devices[d].PointStart+p-1].enabled THEN EnabledPoints:=EnabledPoints+1; END_IF; END_FOR;
-        IF NOT Active.enabled OR NOT Active.Devices[d].enabled OR (EnabledPoints=0) THEN Status:='DISABLED'; END_IF;
-        DeviceEventSignature:=CONCAT(SessionId,'/',TO_STRING(Active.Version,'{0:d}'),'/',Status,'/',Meters[d].LastError);
-        IF DeviceSignatures[d]<>DeviceEventSignature THEN
-            DeviceEventPending:=TRUE; DeviceEventIndex:=d;
-            LastErrorJson:='null'; LastGoodJson:='null';
-            IF Status<>'DISABLED' THEN
-                IF Meters[d].LastError<>'' THEN LastErrorJson:=NG_Quote(Meters[d].LastError); END_IF;
-                IF Meters[d].LastGoodTimestamp>0 THEN LastGoodJson:=TO_STRING(Meters[d].LastGoodTimestamp,'{0:d}'); END_IF;
-            END_IF;
-            DevicesJson:=CONCAT('{"deviceId":',NG_Quote(Active.Devices[d].deviceId),',"status":',NG_Quote(Status),',"lastError":',LastErrorJson,',"lastGoodTimestamp":',LastGoodJson,'}');
-            EXIT;
-        END_IF;
-    END_FOR;
-END_IF;
 DeadCount:=0; FOR q:=1 TO 16 DO IF Outbox[q].Dead THEN DeadCount:=DeadCount+1; END_IF; END_FOR;
 HMI.DeadBatches:=TO_STRING(DeadCount,'{0:d}');
 IF NOT TxActive AND Mqtt.Connected AND NOT Mqtt.TxBusy THEN
@@ -902,6 +884,43 @@ IF NOT TxActive AND Mqtt.Connected AND NOT Mqtt.TxBusy THEN
     ELSIF TimeMode AND NOT NativeClock.ConfigGetReady THEN GetPending:=TRUE; HeartbeatPending:=FALSE;
     END_IF;
     IF (TxKind=0) AND (NOT TimeMode OR NativeClock.ControlAllowed) THEN
+    (* One device snapshot for both heartbeat and first changed status. *)
+    IF HeartbeatPending OR (TelemetryAllowed AND (Active.Version>0)) THEN
+        DevicesJson:=''; Total:=0; GoodCount:=0;
+        IF TelemetryAllowed THEN
+            FOR d:=1 TO Active.DeviceCount DO
+                Status:=Meters[d].StateText; EnabledPoints:=0;
+                IF Active.enabled AND Active.Devices[d].enabled THEN
+                    FOR p:=1 TO Active.Devices[d].PointCount DO
+                        IF Active.Points[Active.Devices[d].PointStart+p-1].enabled THEN
+                            EnabledPoints:=EnabledPoints+1;
+                            IF HeartbeatPending AND (Samples[Active.Devices[d].PointStart+p-1].Quality='GOOD') THEN
+                                GoodCount:=GoodCount+1;
+                            END_IF;
+                        END_IF;
+                    END_FOR;
+                END_IF;
+                IF EnabledPoints=0 THEN Status:='DISABLED'; END_IF;
+                DeviceEventSignature:=CONCAT(SessionId,'/',TO_STRING(Active.Version,'{0:d}'),'/',Status,'/',Meters[d].LastError);
+                IF HeartbeatPending OR (DeviceSignatures[d]<>DeviceEventSignature) THEN
+                    IF HeartbeatPending THEN
+                        HeartbeatSignatures[d]:=DeviceEventSignature;
+                        Total:=Total+EnabledPoints;
+                        IF d>1 THEN DevicesJson:=CONCAT(DevicesJson,','); END_IF;
+                    ELSE
+                        DeviceEventPending:=TRUE; DeviceEventIndex:=d;
+                    END_IF;
+                    LastErrorJson:='null'; LastGoodJson:='null';
+                    IF Status<>'DISABLED' THEN
+                        IF Meters[d].LastError<>'' THEN LastErrorJson:=NG_Quote(Meters[d].LastError); END_IF;
+                        IF Meters[d].LastGoodTimestamp>0 THEN LastGoodJson:=TO_STRING(Meters[d].LastGoodTimestamp,'{0:d}'); END_IF;
+                    END_IF;
+                    DevicesJson:=CONCAT(DevicesJson,'{"deviceId":',NG_Quote(Active.Devices[d].deviceId),',"status":',NG_Quote(Status),',"lastError":',LastErrorJson,',"lastGoodTimestamp":',LastGoodJson,'}');
+                    IF NOT HeartbeatPending THEN EXIT; END_IF;
+                END_IF;
+            END_FOR;
+        END_IF;
+    END_IF;
     IF AckPending AND (NOT TimeMode OR NativeClock.ConfigGetReady) THEN TxKind := 1; TxPayload := CONCAT(Header,AckPayload); TxTopic := AckTopic;
     ELSIF GetPending AND Durable.Managed AND NOT HeartbeatPending THEN
         TxKind := 2; TxTopic := CONCAT(Prefix,'config/get');
@@ -913,23 +932,7 @@ IF NOT TxActive AND Mqtt.Connected AND NOT Mqtt.TxBusy THEN
         TxPayload := CONCAT(Header,',"online":true,"reason":"connected","sessionId":',NG_Quote(SessionId),'}');
     ELSIF HeartbeatPending THEN
         QueueBytes := 0; FOR q := 1 TO 16 DO IF Outbox[q].MessageId <> '' THEN QueueBytes := QueueBytes+Outbox[q].Length; END_IF; END_FOR;
-        TxKind := 4; TxTopic := CONCAT(Prefix,'heartbeat'); DevicesJson := ''; Total := 0; GoodCount := 0;
-        IF TelemetryAllowed THEN
-        FOR d := 1 TO Active.DeviceCount DO
-            IF d>1 THEN DevicesJson := CONCAT(DevicesJson,','); END_IF;
-            Status:=Meters[d].StateText; EnabledPoints:=0;
-            FOR p:=1 TO Active.Devices[d].PointCount DO IF Active.Points[Active.Devices[d].PointStart+p-1].enabled THEN EnabledPoints:=EnabledPoints+1; END_IF; END_FOR;
-            IF NOT Active.enabled OR NOT Active.Devices[d].enabled OR (EnabledPoints=0) THEN Status:='DISABLED'; END_IF;
-            HeartbeatSignatures[d]:=CONCAT(SessionId,'/',TO_STRING(Active.Version,'{0:d}'),'/',Status,'/',Meters[d].LastError);
-            LastErrorJson := 'null'; IF Meters[d].LastError <> '' THEN LastErrorJson := NG_Quote(Meters[d].LastError); END_IF;
-            LastGoodJson := 'null'; IF Meters[d].LastGoodTimestamp>0 THEN LastGoodJson := TO_STRING(Meters[d].LastGoodTimestamp, '{0:d}'); END_IF;
-            IF Status='DISABLED' THEN LastErrorJson:='null'; LastGoodJson:='null'; END_IF;
-            DevicesJson := CONCAT(DevicesJson,'{"deviceId":',NG_Quote(Active.Devices[d].deviceId),',"status":',NG_Quote(Status),',"lastError":',LastErrorJson,',"lastGoodTimestamp":',LastGoodJson,'}');
-            IF Active.enabled AND Active.Devices[d].enabled THEN
-                FOR p := 1 TO Active.Devices[d].PointCount DO IF Active.Points[Active.Devices[d].PointStart+p-1].enabled THEN Total := Total+1; IF Samples[Active.Devices[d].PointStart+p-1].Quality='GOOD' THEN GoodCount := GoodCount+1; END_IF; END_IF; END_FOR;
-            END_IF;
-        END_FOR;
-        END_IF;
+        TxKind := 4; TxTopic := CONCAT(Prefix,'heartbeat');
         IF NOT TelemetryAllowed OR (Active.Version=0) THEN StateName := 'WAITING_CONFIG'; ELSIF Active.enabled THEN StateName := 'RUNNING'; ELSE StateName := 'DISABLED'; END_IF;
         TxPayload := CONCAT(Header,',"sessionId":',NG_Quote(SessionId),',"bootId":',NG_Quote(BootId),',',AgentVersionTag,',"activeConfigVersion":',TO_STRING(HubActiveVersion, '{0:d}'),',"uptimeSeconds":',TO_STRING(NowMs/1000, '{0:d}'),',"agentState":',NG_Quote(StateName),',"devices":[',DevicesJson,'],"points":{"total":',TO_STRING(Total, '{0:d}'),',"good":',TO_STRING(GoodCount, '{0:d}'),',"bad":',TO_STRING(Total-GoodCount, '{0:d}'),'},"queue":{"batches":',TO_STRING(QueueCount, '{0:d}'),',"payloadBytes":',TO_STRING(QueueBytes, '{0:d}'),',"droppedBatches":',TO_STRING(Dropped, '{0:d}'),'}}');
     ELSIF DeviceEventPending AND (NOT TimeMode OR NativeClock.ConfigGetReady) THEN

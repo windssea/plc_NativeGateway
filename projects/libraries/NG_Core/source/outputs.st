@@ -48,6 +48,22 @@ IF Ready AND Enable AND (BootId<>'') AND NOT StartupFault THEN
         AND SnapshotBootAccountingComplete
         AND CaptureBuffer.LayoutValid AND NOT CaptureBuffer.CaptureStopped
         AND (SnapshotGeneration=Store.Active.Generation)
+        AND Durable.HasHubBaseline AND Store.Active.HasHubBaseline
+        AND NOT Durable.LocalChanges AND NOT Store.Active.LocalChanges AND NOT SnapshotLocalChanges
+        AND (SnapshotStoredVersion>0) AND (SnapshotStoredMessageId<>'')
+        AND (SnapshotHubVersion=SnapshotStoredVersion)
+        AND (Durable.HubConfig.Version=SnapshotStoredVersion)
+        AND (Store.Active.HubConfig.Version=SnapshotStoredVersion)
+        AND (Durable.HubConfig.MessageId=SnapshotStoredMessageId)
+        AND (Store.Active.HubConfig.MessageId=SnapshotStoredMessageId)
+        AND (Durable.HubConfig.enabled=SnapshotStoredEnabled)
+        AND (Store.Active.HubConfig.enabled=SnapshotStoredEnabled)
+        AND (Durable.Config.Version=SnapshotStoredVersion)
+        AND (Durable.Config.MessageId=SnapshotStoredMessageId)
+        AND (Durable.Config.enabled=SnapshotStoredEnabled)
+        AND (SnapshotConfig.Version=SnapshotStoredVersion)
+        AND (SnapshotConfig.MessageId=SnapshotStoredMessageId)
+        AND (SnapshotConfig.enabled=SnapshotStoredEnabled)
         AND (SnapshotActiveVersion=SnapshotStoredVersion)
         AND (Active.MessageId=SnapshotStoredMessageId)
         AND (Active.enabled=SnapshotStoredEnabled);

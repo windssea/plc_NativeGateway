@@ -1,0 +1,7 @@
+mono_ms,kind,quality,point_timestamp_ms,data_value,diagnostic_value,diagnostic_value_utc_ms,last_good_mono_ms,last_final_result_mono_ms,expected_hub_source_stale
+0,2,UNKNOWN,10000,null,,0,,,false
+100,1,GOOD,10100,7,7,10100,100,100,false
+200,1,BAD_TIMEOUT,10200,null,7,10100,100,200,false
+1200,2,STALE,11200,null,7,10100,100,200,true
+1260,1,BAD_TIMEOUT,11260,null,7,10100,100,1260,true
+1270,1,GOOD,11270,8,8,11270,1270,1270,false

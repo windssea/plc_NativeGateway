@@ -21,6 +21,12 @@ projects/variants/native-0.8.1-axcf1252/PCWE/** binary
 
 # Preserve the reviewed IEC sources, teaching examples and kit manifests byte-for-byte.
 projects/libraries/** -text
+projects/libraries/NG_Core/source/outputs.st whitespace=cr-at-eol
+docs/NG-2218-layout/render.mjs -text
+projects/candidates/AXCF*-2.2.*/*.json text eol=lf
+docs/NG-22*/**/*.json text eol=lf
+docs/NG-2219-coexist-bound.json text eol=lf
+tools/ng_drain_fixture_receipts.csv text eol=lf
 docs/guide-229/** -text
 assets/brand/*.svg text eol=lf
 assets/brand/palette.json text eol=lf

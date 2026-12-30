@@ -1,0 +1,767 @@
+{
+  "schema": "plcnext-ng-pcwe-difference/v1",
+  "create": [
+    "Services/Ehmi/ehmi/agent.json",
+    "Services/Ehmi/ehmi/agent.variables.json",
+    "Services/Ehmi/ehmi/agentModule.js",
+    "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+    "Services/Ehmi/ehmi/ng_gatewaypanelModule.js"
+  ],
+  "remove": [],
+  "destination_project": "9007953bc76904056e9821ef6c1445b3bc2d85592ca796969c16dc3983c11545",
+  "before_inventory": "3f44cf4f0cc092e719fbcfac6cc027a49a80b9b22506507cac159a140c3400e6",
+  "after_inventory": "60085a84dda53d7e3f220fc9ff0f7122ef9122a478271eb6a93ccff354102834",
+  "before_manifest": "58ad509fa8caa775757511d40fafc573e26710e74ca57c22923e490c3c91dd49",
+  "after_manifest": "a7587c7c63adf35747fd60eb20c6a3b903a0e7c664f9884e9d8e0c15c08623a1",
+  "file_count": 53,
+  "changed": [
+    "Libraries.crc",
+    "PCWE.manifest.config",
+    "PCWE.software-package-manifest.json",
+    "Plc/Eclr/eCLR.img",
+    "Services/Ehmi/ehmi/agent.json",
+    "Services/Ehmi/ehmi/agent.variables.json",
+    "Services/Ehmi/ehmi/agentModule.js",
+    "Services/Ehmi/ehmi/data.dictionary.json",
+    "Services/Ehmi/ehmi/gateway.json",
+    "Services/Ehmi/ehmi/gateway.variables.json",
+    "Services/Ehmi/ehmi/gatewayModule.js",
+    "Services/Ehmi/ehmi/languages-static.dictionary.json",
+    "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+    "Services/Ehmi/ehmi/ng_gatewaypanelModule.js",
+    "Services/Ehmi/ehmi/project.checksum-full.json",
+    "Services/Ehmi/ehmi/project.checksum.json",
+    "Services/Ehmi/ehmi/project.json",
+    "Services/Ehmi/ehmi/type.dictionary.json",
+    "Services/Ehmi/index.html"
+  ],
+  "unchanged": 34,
+  "planned_batch_counts": [
+    18,
+    1
+  ],
+  "files": [
+    {
+      "path": "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db",
+      "before": {
+        "path": "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db",
+        "bytes": 94208,
+        "sha512": "c0d04c9fb6bae9567709c9e6cc0e53197ce0712a46fb64c80915963741731eb8a9792c3d66aabbce6703bc6d3130c248e9adc6f62fca1f8a0a90e376ec50e1e5"
+      },
+      "after": {
+        "path": "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db",
+        "bytes": 94208,
+        "sha512": "c0d04c9fb6bae9567709c9e6cc0e53197ce0712a46fb64c80915963741731eb8a9792c3d66aabbce6703bc6d3130c248e9adc6f62fca1f8a0a90e376ec50e1e5"
+      },
+      "changed": false
+    },
+    {
+      "path": "Io/Arp.Io.PnC/Tic.crc",
+      "before": {
+        "path": "Io/Arp.Io.PnC/Tic.crc",
+        "bytes": 8,
+        "sha512": "963e980fc7bda9b3cee25c8858fa8082b70a1631333a979941bc3fa156934adcb82d4b9aaa750bb04175309f5ba5014e8805a244c8e5ee442174ed1f9987089d"
+      },
+      "after": {
+        "path": "Io/Arp.Io.PnC/Tic.crc",
+        "bytes": 8,
+        "sha512": "963e980fc7bda9b3cee25c8858fa8082b70a1631333a979941bc3fa156934adcb82d4b9aaa750bb04175309f5ba5014e8805a244c8e5ee442174ed1f9987089d"
+      },
+      "changed": false
+    },
+    {
+      "path": "Io/Arp.Io.PnC/controller.tic",
+      "before": {
+        "path": "Io/Arp.Io.PnC/controller.tic",
+        "bytes": 530,
+        "sha512": "be8db466cdaa6d5c521f4247894490877c099b09097b684f47b120cd5ae2fbbd991b8bc9603eeafe0e420d53e84fbbe565ca4e430a2156e014a541adf78bd02c"
+      },
+      "after": {
+        "path": "Io/Arp.Io.PnC/controller.tic",
+        "bytes": 530,
+        "sha512": "be8db466cdaa6d5c521f4247894490877c099b09097b684f47b120cd5ae2fbbd991b8bc9603eeafe0e420d53e84fbbe565ca4e430a2156e014a541adf78bd02c"
+      },
+      "changed": false
+    },
+    {
+      "path": "Io/Arp.Io.PnC/links.xml",
+      "before": {
+        "path": "Io/Arp.Io.PnC/links.xml",
+        "bytes": 266,
+        "sha512": "229bde62d7970f131a217e9372cddce926fbb99d6c9cbe395ab8f7d53c4813fc8e1ea5e4f4d72e378e97012c3d6e67e534911d6287dab952d183185ec462a4bf"
+      },
+      "after": {
+        "path": "Io/Arp.Io.PnC/links.xml",
+        "bytes": 266,
+        "sha512": "229bde62d7970f131a217e9372cddce926fbb99d6c9cbe395ab8f7d53c4813fc8e1ea5e4f4d72e378e97012c3d6e67e534911d6287dab952d183185ec462a4bf"
+      },
+      "changed": false
+    },
+    {
+      "path": "Libraries.crc",
+      "before": {
+        "path": "Libraries.crc",
+        "bytes": 8,
+        "sha512": "d616184ea80ac0cae7b24f659ac51974b506d77608226a343d620ef02c146b9cc3c37db05a06a8597069733ec991910f5172db71fc09f4b33926334d72678062"
+      },
+      "after": {
+        "path": "Libraries.crc",
+        "bytes": 8,
+        "sha512": "b6de794469ddb7099c57ab473ba4e9a6ded9ff35c6f1a858d722d8bb2411431c520a3a919869ae9ac76be8f5d446cdaa3bae11c2b8976cddb8435349709d8a51"
+      },
+      "changed": true
+    },
+    {
+      "path": "PCWE.manifest.config",
+      "before": {
+        "path": "PCWE.manifest.config",
+        "bytes": 9348,
+        "sha512": "6388ee78a29772dc523638f6752360da99b04dbd2351c6224f9f21e679d89441eb019df2edffa539812b077c4739ca74375521b9385df2691b7841f9b3e3d634"
+      },
+      "after": {
+        "path": "PCWE.manifest.config",
+        "bytes": 10316,
+        "sha512": "d7b151e88d1fc31a77117fdf90f48022c7ace4c8c00364e3f9307a84953da1d488a61091e1675a46bc0a7688f32476952b9ebe95e4e7d078b05b4d4b6f5b603b"
+      },
+      "changed": true
+    },
+    {
+      "path": "PCWE.software-package-manifest.json",
+      "before": {
+        "path": "PCWE.software-package-manifest.json",
+        "bytes": 598,
+        "sha512": "c1f1be3d0e6adc8591ddf16b1fa3946a663b07b16a54bda59186f70ba5e9e35a772abe8da240a1c98d84e61ab8f8f1755ea6e60881b3791956e6d6b0dbdbc2bc"
+      },
+      "after": {
+        "path": "PCWE.software-package-manifest.json",
+        "bytes": 598,
+        "sha512": "a8cbf75ec41cc1c2ecf5f3e97b9ae32913e93aeec2b6714a7eb109aacc8687df07852fa88b520dafe7e4359232b98cb5af89f1e511777f72ccc9a82482fd5ef7"
+      },
+      "changed": true
+    },
+    {
+      "path": "Plc/Domain/pcwe.plc.config",
+      "before": {
+        "path": "Plc/Domain/pcwe.plc.config",
+        "bytes": 277,
+        "sha512": "084c41611543c1d9271c1a9ffc2fb5be8fd5c6bfb216084b13c5050c910e6f23191c4fba67272469ab2a6083f3db8493c01f6c6c145da70c1b2c3f23d133977f"
+      },
+      "after": {
+        "path": "Plc/Domain/pcwe.plc.config",
+        "bytes": 277,
+        "sha512": "084c41611543c1d9271c1a9ffc2fb5be8fd5c6bfb216084b13c5050c910e6f23191c4fba67272469ab2a6083f3db8493c01f6c6c145da70c1b2c3f23d133977f"
+      },
+      "changed": false
+    },
+    {
+      "path": "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so",
+      "before": {
+        "path": "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so",
+        "bytes": 4320156,
+        "sha512": "fe316470d1a737a93cb32c6b3c2ef9a5c9c8bc52a06833842a2c3067a8190dadcfd9802357fd7ab71ac9e066df77d6f2d27d7b1b53b93baed6b40ab4dc739785"
+      },
+      "after": {
+        "path": "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so",
+        "bytes": 4320156,
+        "sha512": "fe316470d1a737a93cb32c6b3c2ef9a5c9c8bc52a06833842a2c3067a8190dadcfd9802357fd7ab71ac9e066df77d6f2d27d7b1b53b93baed6b40ab4dc739785"
+      },
+      "changed": false
+    },
+    {
+      "path": "Plc/Eclr/eCLR.img",
+      "before": {
+        "path": "Plc/Eclr/eCLR.img",
+        "bytes": 1151432,
+        "sha512": "edfa262df21db9e66a021464a56fa0cee68e1416c9d9a9e2454d738c820b9a7a7c759f10491426b256e22d81d68e71918e520088b844f4a642fd711ffb72442b"
+      },
+      "after": {
+        "path": "Plc/Eclr/eCLR.img",
+        "bytes": 1274676,
+        "sha512": "65a0ccd53f0a9c72a9efa487ebd94818c891871f0056e69c0028bc99f023909a52d157ae8ffe47fa5f663976d64e9010e1b7665fbb4459c44c3e075f3e8eb1d3"
+      },
+      "changed": true
+    },
+    {
+      "path": "Plc/Esm/PCWE.esm.config",
+      "before": {
+        "path": "Plc/Esm/PCWE.esm.config",
+        "bytes": 707,
+        "sha512": "5a0111a5131107738a47bf1938733247a07814bed352a23144932ee473672734bcdb0ee0ace74474965c01bfc510115df125ddd80ff7e04ff3db9134a435aea8"
+      },
+      "after": {
+        "path": "Plc/Esm/PCWE.esm.config",
+        "bytes": 707,
+        "sha512": "5a0111a5131107738a47bf1938733247a07814bed352a23144932ee473672734bcdb0ee0ace74474965c01bfc510115df125ddd80ff7e04ff3db9134a435aea8"
+      },
+      "changed": false
+    },
+    {
+      "path": "Plc/Gds/PCWE.gds.config",
+      "before": {
+        "path": "Plc/Gds/PCWE.gds.config",
+        "bytes": 215,
+        "sha512": "93033ae4bc10efb3a1d52a03bab310513adfbe5aa0f1a3e9d699126de531557af64f7b962175d56a770f1e9d60370c3becdf0b0b0bce9652c404e8be81d1035d"
+      },
+      "after": {
+        "path": "Plc/Gds/PCWE.gds.config",
+        "bytes": 215,
+        "sha512": "93033ae4bc10efb3a1d52a03bab310513adfbe5aa0f1a3e9d699126de531557af64f7b962175d56a770f1e9d60370c3becdf0b0b0bce9652c404e8be81d1035d"
+      },
+      "changed": false
+    },
+    {
+      "path": "Plc/Plm/pcwe.plm.config",
+      "before": {
+        "path": "Plc/Plm/pcwe.plm.config",
+        "bytes": 202,
+        "sha512": "4e09e63d097f243c85e5bab90096fcf4b80440b260582daf241d9d10a311aae32d3a1c4912bdd2f6fe890a0bc8f478753584b15dd3e70b4d17c46f768e01343b"
+      },
+      "after": {
+        "path": "Plc/Plm/pcwe.plm.config",
+        "bytes": 202,
+        "sha512": "4e09e63d097f243c85e5bab90096fcf4b80440b260582daf241d9d10a311aae32d3a1c4912bdd2f6fe890a0bc8f478753584b15dd3e70b4d17c46f768e01343b"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/agent.json",
+      "before": null,
+      "after": {
+        "path": "Services/Ehmi/ehmi/agent.json",
+        "bytes": 9630,
+        "sha512": "2f88bbb076b1446285fa610d705eedd639bf7cdec2aeee78aecaa30d252312ab9f4e367e2d7890ad2b51ba8c6f2bfc6066608b4e800f65c8481adf7b50001c0e"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/agent.variables.json",
+      "before": null,
+      "after": {
+        "path": "Services/Ehmi/ehmi/agent.variables.json",
+        "bytes": 3613,
+        "sha512": "d769fb653ee4b7936c255c3dbc4c7fac5fdfc4c5e532576c14f2fd227e1a8d51512c54562ee552c11a6eb660d0ccb7b32b374c5becf27835bfa2a4b5c3ce23dc"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/agentModule.js",
+      "before": null,
+      "after": {
+        "path": "Services/Ehmi/ehmi/agentModule.js",
+        "bytes": 242,
+        "sha512": "407eb6f34b6e0cb0981a26e83cb82c566b7202c130684b76aae67adafd43041b230149445df4b7a6370c353b00490cc7b299ce4a78dbcc874d7b6291b3627565"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/application.variables.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/application.variables.json",
+        "bytes": 576,
+        "sha512": "e7d0cfab1ea720aa01e05a84bcfe87055109c43ee0d0ad2113f6b728a8000f9ee261300c174e7023254a11b9ce1e34ea391b3f866bcfee11265440eae623fe0b"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/application.variables.json",
+        "bytes": 576,
+        "sha512": "e7d0cfab1ea720aa01e05a84bcfe87055109c43ee0d0ad2113f6b728a8000f9ee261300c174e7023254a11b9ce1e34ea391b3f866bcfee11265440eae623fe0b"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png",
+      "before": {
+        "path": "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png",
+        "bytes": 3996,
+        "sha512": "8c2050a6b77537d98bbded9ec889d0a74f5464d771e9a276eade55de39df5d6b11139fe35e6b9da279c8537054a685f6cbb239eaa1c492a3085616c969bdf370"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png",
+        "bytes": 3996,
+        "sha512": "8c2050a6b77537d98bbded9ec889d0a74f5464d771e9a276eade55de39df5d6b11139fe35e6b9da279c8537054a685f6cbb239eaa1c492a3085616c969bdf370"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/connectionError.png",
+      "before": {
+        "path": "Services/Ehmi/ehmi/connectionError.png",
+        "bytes": 2402,
+        "sha512": "94bebc28741fd099f1245d74d57121f4e2280bc2abdd94ef5efe2e4cd63034357fbb58fc586680c78304137ed86f06997d4ef4340461eaae6c3b5d5ac2f42fa7"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/connectionError.png",
+        "bytes": 2402,
+        "sha512": "94bebc28741fd099f1245d74d57121f4e2280bc2abdd94ef5efe2e4cd63034357fbb58fc586680c78304137ed86f06997d4ef4340461eaae6c3b5d5ac2f42fa7"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/data.dictionary.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/data.dictionary.json",
+        "bytes": 825,
+        "sha512": "db83d1dc47e9b9dc552d492047076b63897ebc39ce1a81206292c580d08a65986f509ab56140a3382dd629527924a70d8589377d910d2f10460fb2a79f0e937b"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/data.dictionary.json",
+        "bytes": 778,
+        "sha512": "06c6ff06789fed7b6b8ac54861cb25fbf0bd4098e82aaf7833a19d3904c6e3ba1d6cb6f90f293c455578ab15fbe2fb234a1e2f7545ccf64d34b90d5e379cd6fb"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/downarrow.svg",
+      "before": {
+        "path": "Services/Ehmi/ehmi/downarrow.svg",
+        "bytes": 1411,
+        "sha512": "a52d89692a23a4caa795f58214eca29ef9b35d986f5a45683a7f29994fdcfbd1961b4af2fd53bdb52ecad8c84bd40210ef409ba4680de7273dc3777326dbfa80"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/downarrow.svg",
+        "bytes": 1411,
+        "sha512": "a52d89692a23a4caa795f58214eca29ef9b35d986f5a45683a7f29994fdcfbd1961b4af2fd53bdb52ecad8c84bd40210ef409ba4680de7273dc3777326dbfa80"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/error.png",
+      "before": {
+        "path": "Services/Ehmi/ehmi/error.png",
+        "bytes": 1435,
+        "sha512": "63dbc7f1fe773e294e0008f832da5e5e3ff22326654bcd7190ea5bceb93e6a2bd53e061459571985ba34bd4f0076beececcf2491c672cc4945e07ce32f7753fb"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/error.png",
+        "bytes": 1435,
+        "sha512": "63dbc7f1fe773e294e0008f832da5e5e3ff22326654bcd7190ea5bceb93e6a2bd53e061459571985ba34bd4f0076beececcf2491c672cc4945e07ce32f7753fb"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/favicon.png",
+      "before": {
+        "path": "Services/Ehmi/ehmi/favicon.png",
+        "bytes": 9413,
+        "sha512": "fd69e44dd32f6aaffe7d9f44b03918fbda7290288a395ae027bd62d835e248ecc6b093b903da9342f8ec0e3a9dba73dc8fff2123e3a403c054e4aed2a9a84021"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/favicon.png",
+        "bytes": 9413,
+        "sha512": "fd69e44dd32f6aaffe7d9f44b03918fbda7290288a395ae027bd62d835e248ecc6b093b903da9342f8ec0e3a9dba73dc8fff2123e3a403c054e4aed2a9a84021"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/gateway.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/gateway.json",
+        "bytes": 617957,
+        "sha512": "7f15179b1110ddacf6e0fc8571bad6f708956406546a71dad81432b4f0214ed3412442bb9c7ba0d488bae6afd3c880609f7381f6d8985505700e9650d063e859"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/gateway.json",
+        "bytes": 11226,
+        "sha512": "0c28e1a8ecb814ade4f16b66eb6997c9baccda01939c98ab7cf3e6b72410ac5ac9dd1a5cc20201c2a472f8617fbab624776cba21a3d2ce88421eed3bc28baec8"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/gateway.variables.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/gateway.variables.json",
+        "bytes": 3668,
+        "sha512": "6532010403dc33fbb65f938d5e583048ff94b23601c267a9b41988e2882345f8a2ba97a7e2c29386367fa0de8520f514f7c7be11cdb793f7ddea7acff4834682"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/gateway.variables.json",
+        "bytes": 707,
+        "sha512": "d3d97c790a363eb8fee8229ae2eab28f494c7b15ad1a9b862dfe0c023fe1b804f0be19e821cd7f554c766782ebb9a81791a0d0fd4ccfac26627ba27dbbb3613d"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/gatewayModule.js",
+      "before": {
+        "path": "Services/Ehmi/ehmi/gatewayModule.js",
+        "bytes": 119868,
+        "sha512": "6e24b70b13da71df1188406ed56caf0c82b8a617a74c240148c74fb53338d89b866c034273d03bbe305a732acf2c2f8f5a8e278e367077650d9eb93001387c01"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/gatewayModule.js",
+        "bytes": 244,
+        "sha512": "3eb8da020eb94e2133f26274bfed673836bda6428c9075f878e01b748d036239c658450eb39e5d01059f5d289b7122e1a1827368db2e6461800c8e376269333a"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/hmiapp.css",
+      "before": {
+        "path": "Services/Ehmi/ehmi/hmiapp.css",
+        "bytes": 1075,
+        "sha512": "f57200e246dd27273e16e38a8c02f53aee3bfd84d6e37de4330321ffe1ec107f906c09250ede9e0a05ace8aaef95b9997c15fc60539d67ef25904c6633261fc1"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/hmiapp.css",
+        "bytes": 1075,
+        "sha512": "f57200e246dd27273e16e38a8c02f53aee3bfd84d6e37de4330321ffe1ec107f906c09250ede9e0a05ace8aaef95b9997c15fc60539d67ef25904c6633261fc1"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/hmiapp.html",
+      "before": {
+        "path": "Services/Ehmi/ehmi/hmiapp.html",
+        "bytes": 5771,
+        "sha512": "fa39afdd595b6762a26307820ba8fbf7becf86dc7313853f174d028404e37d4175cd0e82b5d055654d186cdb46a34470130920b25a2ea25ca3bff6b2c0af6fc4"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/hmiapp.html",
+        "bytes": 5771,
+        "sha512": "fa39afdd595b6762a26307820ba8fbf7becf86dc7313853f174d028404e37d4175cd0e82b5d055654d186cdb46a34470130920b25a2ea25ca3bff6b2c0af6fc4"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/hmiapp.legacy.min.js",
+      "before": {
+        "path": "Services/Ehmi/ehmi/hmiapp.legacy.min.js",
+        "bytes": 1722242,
+        "sha512": "4b4e8002803393f51603a99140c1277854b9b9d66a2c6cb050fb1c0f5f4dfcc451776997f6996bf7b198694608c6bd8202413c9a4895d2c40079b9fa970bfd68"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/hmiapp.legacy.min.js",
+        "bytes": 1722242,
+        "sha512": "4b4e8002803393f51603a99140c1277854b9b9d66a2c6cb050fb1c0f5f4dfcc451776997f6996bf7b198694608c6bd8202413c9a4895d2c40079b9fa970bfd68"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/hmiapp.min.js",
+      "before": {
+        "path": "Services/Ehmi/ehmi/hmiapp.min.js",
+        "bytes": 1235861,
+        "sha512": "d5da18a49bb9a79d399a7537f543d7b85afdfdfb02a743fa68c870381d9381bfd12425c304822a8f8ad21fa04bac9d7fa6bdee6dcb69f67a8ab40b06f24c9c32"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/hmiapp.min.js",
+        "bytes": 1235861,
+        "sha512": "d5da18a49bb9a79d399a7537f543d7b85afdfdfb02a743fa68c870381d9381bfd12425c304822a8f8ad21fa04bac9d7fa6bdee6dcb69f67a8ab40b06f24c9c32"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/imagelist.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/imagelist.json",
+        "bytes": 102,
+        "sha512": "9db5a31cb1a87503a9b2a768c6293d9d22036ad831afd7332c0f7e4ed3ea0582b62642574c32c4c24ee32e1de1d97e7375f114c8468fc1c51aed5e3ab6a2bfd8"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/imagelist.json",
+        "bytes": 102,
+        "sha512": "9db5a31cb1a87503a9b2a768c6293d9d22036ad831afd7332c0f7e4ed3ea0582b62642574c32c4c24ee32e1de1d97e7375f114c8468fc1c51aed5e3ab6a2bfd8"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/languages-dynamic.dictionary.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/languages-dynamic.dictionary.json",
+        "bytes": 128,
+        "sha512": "fcc74d69164ba14d69207ef98043fb881edeed06da55224586203e3ae811a3911a90e920140baecfc633731c992796721e67a682a74d7e44169c9f07d37ba687"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/languages-dynamic.dictionary.json",
+        "bytes": 128,
+        "sha512": "fcc74d69164ba14d69207ef98043fb881edeed06da55224586203e3ae811a3911a90e920140baecfc633731c992796721e67a682a74d7e44169c9f07d37ba687"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/languages-static.dictionary.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/languages-static.dictionary.json",
+        "bytes": 35555,
+        "sha512": "ea189b4f7acdb9efd1bee6290819300846d74dad7747b8e92f121444daaa4f10ed2d503ca4d8dab895945b0d684f1b7967716c794c02f8cb3fbb8e34aa4868b1"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/languages-static.dictionary.json",
+        "bytes": 40281,
+        "sha512": "972f504eda66104b7ae643dbec32298dfd2019e4c51021f67783a970eef87a825952fde10a7a5779f5ee0c400dd29636f65a5ac0817cb8fdfc9ca35cdfa4fa82"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/leftarrow.svg",
+      "before": {
+        "path": "Services/Ehmi/ehmi/leftarrow.svg",
+        "bytes": 1411,
+        "sha512": "6be708fe1ab56a64b2fc7bd7e93ac5f5f00900b35b7bc1dc59b9236bad72b3ef016bd7921f46ee72b6949571338a255a4093ea87316c40a97a5101a06c5d09f8"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/leftarrow.svg",
+        "bytes": 1411,
+        "sha512": "6be708fe1ab56a64b2fc7bd7e93ac5f5f00900b35b7bc1dc59b9236bad72b3ef016bd7921f46ee72b6949571338a255a4093ea87316c40a97a5101a06c5d09f8"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/loading-sm.gif",
+      "before": {
+        "path": "Services/Ehmi/ehmi/loading-sm.gif",
+        "bytes": 19702,
+        "sha512": "8affa908cef940b2c7ac8aaa37d40cf916fd8487c514b2ed98be218e64d0dd74e913d87b06a121c746d90e7e6ff89c54b94f7e1026cbcb8918cf83f6641864d6"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/loading-sm.gif",
+        "bytes": 19702,
+        "sha512": "8affa908cef940b2c7ac8aaa37d40cf916fd8487c514b2ed98be218e64d0dd74e913d87b06a121c746d90e7e6ff89c54b94f7e1026cbcb8918cf83f6641864d6"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/loading.gif",
+      "before": {
+        "path": "Services/Ehmi/ehmi/loading.gif",
+        "bytes": 53204,
+        "sha512": "cdc30bff3d541f4ff5c5eda583d9f1ecc0268780f9afb51b3b071958655afb177eb2a59d8c793000a983babc6478790cdb529cea17a04f6ac9e53f8844c5e556"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/loading.gif",
+        "bytes": 53204,
+        "sha512": "cdc30bff3d541f4ff5c5eda583d9f1ecc0268780f9afb51b3b071958655afb177eb2a59d8c793000a983babc6478790cdb529cea17a04f6ac9e53f8844c5e556"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/loadingSpriteSheet.png",
+      "before": {
+        "path": "Services/Ehmi/ehmi/loadingSpriteSheet.png",
+        "bytes": 69895,
+        "sha512": "f7ff786c791ba5669e21fbe649677f422b4146a3cc1e0b864b79c57c9c0dd5f2c5a7088f18b0a77de257d7718c52c05d47e5c179f8fc8e7ace67203746e0e78d"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/loadingSpriteSheet.png",
+        "bytes": 69895,
+        "sha512": "f7ff786c791ba5669e21fbe649677f422b4146a3cc1e0b864b79c57c9c0dd5f2c5a7088f18b0a77de257d7718c52c05d47e5c179f8fc8e7ace67203746e0e78d"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/login.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/login.json",
+        "bytes": 9643,
+        "sha512": "945ab2790c1023d04de9a8eb17cc9e40eb5c3355697e728b44476c3dfc797e5a3b5fcddc2b3662f59d36275861d1fa124acfe3219317fcb850c9784d1bd8a187"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/login.json",
+        "bytes": 9643,
+        "sha512": "945ab2790c1023d04de9a8eb17cc9e40eb5c3355697e728b44476c3dfc797e5a3b5fcddc2b3662f59d36275861d1fa124acfe3219317fcb850c9784d1bd8a187"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/login.variables.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/login.variables.json",
+        "bytes": 152,
+        "sha512": "4cd9185dc347bf30d4346f22eae8bf41fbc89f4d927113ef584fc30f973d7ee899cc571d37a0aa9a571d65e5d8cc0422e43b1f26b292c3df501460ad73f23a18"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/login.variables.json",
+        "bytes": 152,
+        "sha512": "4cd9185dc347bf30d4346f22eae8bf41fbc89f4d927113ef584fc30f973d7ee899cc571d37a0aa9a571d65e5d8cc0422e43b1f26b292c3df501460ad73f23a18"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/loginModule.js",
+      "before": {
+        "path": "Services/Ehmi/ehmi/loginModule.js",
+        "bytes": 472,
+        "sha512": "623127e91c64496b53def89041ebfaea5cd93f6ba337dbfb0491e7c72424e1846890021dc06ab131d7b49a0a0baa2aa9206f8d0b4102df65769e3e235afacfda"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/loginModule.js",
+        "bytes": 472,
+        "sha512": "623127e91c64496b53def89041ebfaea5cd93f6ba337dbfb0491e7c72424e1846890021dc06ab131d7b49a0a0baa2aa9206f8d0b4102df65769e3e235afacfda"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+      "before": null,
+      "after": {
+        "path": "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+        "bytes": 602464,
+        "sha512": "d9e4f725e65ae7b621aaf6f40d09d5daa1c2bb1c0403202ba751b4c515cf0f464c169e1f2d29a3d012f8f4c56b71dc44f58c1d975919f8847fde64489c3c0f4c"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/ng_gatewaypanelModule.js",
+      "before": null,
+      "after": {
+        "path": "Services/Ehmi/ehmi/ng_gatewaypanelModule.js",
+        "bytes": 120292,
+        "sha512": "0cff25115211146797e535beec4a1269814d1e48430655eb9903af08fb941e79bd2a35d846319e065720a842463821c082b6cd18c1ece45f24c6f95f2c500542"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/project.checksum-full.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/project.checksum-full.json",
+        "bytes": 1345,
+        "sha512": "e9472c8432f8eb2870d7d72dee1720617b124cf3d5f0b14fe047e364f6a979d743372af1c3f67e270fcc38b8d10b315319631ee88fc2b240c0ad13ed48f792dd"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/project.checksum-full.json",
+        "bytes": 1602,
+        "sha512": "7fa5e2214b559eac85a94260fd160ce0b2a5e5a5d3f8c2cefe83e7af30b989c0c0c334c74050d37cdbbd41117de48514ee3ba7c160354b9dc487bf953618e168"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/project.checksum.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/project.checksum.json",
+        "bytes": 66,
+        "sha512": "16fa14bfe791bab3b504066ccce7839a06096e3963b41ca004eac8be6b1acab47ce79c4e775dd6fd809675c0922070c233368a7687e9c715fdf4115f13bf69b4"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/project.checksum.json",
+        "bytes": 67,
+        "sha512": "b66d80a7a51d9a1fd3d3764f0a431d3836c87fbf901b1a07f8f0fc621e237dedfd91defb49b3493494608a745f3938dc4f26287cacedad726a2cf4f7250761b1"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/project.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/project.json",
+        "bytes": 944,
+        "sha512": "64bfc795a507af70505e95cd94de720c479ea3543db72c6a13dc13e6ff3359c5a24bb523441aa4c69ba37ff5c6067d4f158a742679f87ca52789072cbd448899"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/project.json",
+        "bytes": 1047,
+        "sha512": "c097ff399dcc6f1883fb2ada6aace6d35006c32c949ba53f3fbe0632ee0fc971050df09ea7f5d839f6ed1e0e39c4da516c9622aa933f92e3ccecf42ad32a2e07"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/rightarrow.svg",
+      "before": {
+        "path": "Services/Ehmi/ehmi/rightarrow.svg",
+        "bytes": 1410,
+        "sha512": "7ee0d829a75496f8da9cf3d796eadd1a714a78ad56f576501152cc95c7626c5db4567b89db9327ae2a2319ebf14b6f3d536595139040e5685ff28b3120c288a9"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/rightarrow.svg",
+        "bytes": 1410,
+        "sha512": "7ee0d829a75496f8da9cf3d796eadd1a714a78ad56f576501152cc95c7626c5db4567b89db9327ae2a2319ebf14b6f3d536595139040e5685ff28b3120c288a9"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/textlist.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/textlist.json",
+        "bytes": 100,
+        "sha512": "8e95e0f2f1a547aca662f9b71b3ccb226b4f8e4d05118432786630c14de2bff61828cd77faeaf89c9860040498431377b975270ac354575a6a81f4f66f43962f"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/textlist.json",
+        "bytes": 100,
+        "sha512": "8e95e0f2f1a547aca662f9b71b3ccb226b4f8e4d05118432786630c14de2bff61828cd77faeaf89c9860040498431377b975270ac354575a6a81f4f66f43962f"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/type.dictionary.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/type.dictionary.json",
+        "bytes": 11446,
+        "sha512": "438299eb0414966ea6f16294f8efcdea3a002a4d4d09f0101f22eb49e1c7d5d005cbc8ba63ac0650214fca65121c25f0347c86ff1369da97d3161ddca32d27ad"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/type.dictionary.json",
+        "bytes": 12324,
+        "sha512": "8c06b9987c58530da779c851aea95281e3bd90408ab4c5055c846e5eb2f72410c053c72c5ccbec941d33d64d4775fa708093087ecd474827727bf9c602066c2f"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/Ehmi/ehmi/uparrow.svg",
+      "before": {
+        "path": "Services/Ehmi/ehmi/uparrow.svg",
+        "bytes": 1360,
+        "sha512": "3b4f33bd66b46de334c294c777f728e35ed78cdba9a5499ef09a72cc6a1f4af2aa303f3a0f99209bb280e5f4c9d9d3f087c3cba793f204392afc5e9b8c0409e7"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/uparrow.svg",
+        "bytes": 1360,
+        "sha512": "3b4f33bd66b46de334c294c777f728e35ed78cdba9a5499ef09a72cc6a1f4af2aa303f3a0f99209bb280e5f4c9d9d3f087c3cba793f204392afc5e9b8c0409e7"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/ehmi/webserver.configuration.json",
+      "before": {
+        "path": "Services/Ehmi/ehmi/webserver.configuration.json",
+        "bytes": 57,
+        "sha512": "e77c1efc156689f2c77e43d387aa20a81c3eb518e4c7a0b89c4d0d96d020d8e27226a22057feada53fd3040861aa2629f1aff848f3559d5af400795bca9e0913"
+      },
+      "after": {
+        "path": "Services/Ehmi/ehmi/webserver.configuration.json",
+        "bytes": 57,
+        "sha512": "e77c1efc156689f2c77e43d387aa20a81c3eb518e4c7a0b89c4d0d96d020d8e27226a22057feada53fd3040861aa2629f1aff848f3559d5af400795bca9e0913"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/Ehmi/index.html",
+      "before": {
+        "path": "Services/Ehmi/index.html",
+        "bytes": 393,
+        "sha512": "2231e825d0f892bcf6fe2c06b29e3af467e42c628ba4a29b68929894d31fef439b8663acddbe19ba73f3777739a4cb045422be0d3b1d555146e9595854136b99"
+      },
+      "after": {
+        "path": "Services/Ehmi/index.html",
+        "bytes": 626,
+        "sha512": "dca9a8274c9fec346412f2a4ca10bfbf968ebeca4978089b3777ff183365d53b998de62da1b1cac7f034725c36d41261a90f8a0de0a4cce94cceb53833ed99b5"
+      },
+      "changed": true
+    },
+    {
+      "path": "Services/OpcUA/Modules/Client/client.module.config",
+      "before": {
+        "path": "Services/OpcUA/Modules/Client/client.module.config",
+        "bytes": 387,
+        "sha512": "186f6efe422a923de7ba63c860ede8c7183d76c417c39e5510720ca0c4263b45b7bb8690d2ce47761464d6d89934a4a0479d6e5dd4ebf6a873d6da8d8af08e70"
+      },
+      "after": {
+        "path": "Services/OpcUA/Modules/Client/client.module.config",
+        "bytes": 387,
+        "sha512": "186f6efe422a923de7ba63c860ede8c7183d76c417c39e5510720ca0c4263b45b7bb8690d2ce47761464d6d89934a4a0479d6e5dd4ebf6a873d6da8d8af08e70"
+      },
+      "changed": false
+    },
+    {
+      "path": "Services/OpcUA/PCWE.opcua.config",
+      "before": {
+        "path": "Services/OpcUA/PCWE.opcua.config",
+        "bytes": 1134,
+        "sha512": "a83013d98fee48e4e2c02b91360947814b107dd4b263b6fa83dde9d7d5a9743435b813c9fbe7ea71774fa32eda6fc33b7f586e010a86ad27421b89b6eabef110"
+      },
+      "after": {
+        "path": "Services/OpcUA/PCWE.opcua.config",
+        "bytes": 1134,
+        "sha512": "a83013d98fee48e4e2c02b91360947814b107dd4b263b6fa83dde9d7d5a9743435b813c9fbe7ea71774fa32eda6fc33b7f586e010a86ad27421b89b6eabef110"
+      },
+      "changed": false
+    }
+  ]
+}

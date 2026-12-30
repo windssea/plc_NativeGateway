@@ -234,8 +234,22 @@ ELSIF cmd THEN
         IF (Nav = 'PERIOD') AND (d <= Draft.DeviceCount) THEN
             IF NOT NG_Range(Hmi.DevicePollMs,1,28800000,TRUE) OR NOT NG_Range(Hmi.DeviceReportMs,1,86400000,TRUE) THEN Hmi.Status := 'Invalid device polling/report period.';
             ELSE
-                FOR i := 1 TO device.PointCount DO idx := device.PointStart+i-1; Draft.Points[idx].pollIntervalMs := TO_UDINT(Hmi.DevicePollMs); Draft.Points[idx].reportIntervalMs := TO_UDINT(Hmi.DeviceReportMs); Draft.Points[idx].staleAfterMs := MAX(Draft.Points[idx].staleAfterMs,Draft.Points[idx].pollIntervalMs*3); END_FOR;
-                Dirty := TRUE; Hmi.Status := 'Device point periods updated in draft. Apply to persist.';
+                (* Validate the whole device before changing any point. *)
+                idx := 0;
+                FOR i := 1 TO device.PointCount DO
+                    IF Draft.Points[device.PointStart+i-1].staleAfterMs < TO_UDINT(Hmi.DevicePollMs) THEN
+                        idx := i; EXIT;
+                    END_IF;
+                END_FOR;
+                IF idx > 0 THEN Hmi.Status := 'INVALID_STALE_INTERVAL';
+                ELSE
+                    FOR i := 1 TO device.PointCount DO
+                        idx := device.PointStart+i-1;
+                        Draft.Points[idx].pollIntervalMs := TO_UDINT(Hmi.DevicePollMs);
+                        Draft.Points[idx].reportIntervalMs := TO_UDINT(Hmi.DeviceReportMs);
+                    END_FOR;
+                    Dirty := TRUE; Hmi.Status := 'Device point periods updated in draft. Apply to persist.';
+                END_IF;
             END_IF;
         END_IF;
         IF Hmi.Apply THEN
@@ -303,11 +317,7 @@ FOR row := 1 TO 8 DO
     IF d <= Draft.DeviceCount THEN
         IF i <= Draft.Devices[d].PointCount THEN
             point := Draft.Points[Draft.Devices[d].PointStart+i-1]; marker := '';
-            IF (point.name='voltage') OR (point.name='current') OR (point.name='frequency') OR (point.name='power') OR (point.name='energy') THEN
-                PointLabel := NG_UiText(point.name,Hmi.English);
-            ELSE
-                Utf8(Text := point.name, MaxChars := 0); PointLabel := Utf8.Value;
-            END_IF;
+            Utf8(Text := point.name, MaxChars := 0); PointLabel := Utf8.Value;
             IF i = p THEN marker := '> '; Hmi.SelectedPoint := PointLabel; END_IF;
             status := 'DRAFT'; value := '';
             FOR a := 1 TO Active.DeviceCount DO

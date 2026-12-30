@@ -138,11 +138,15 @@ IF op<>0 THEN
         IF (c<1) OR (c>4) THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; op:=0; pendingAck:=FALSE; RETURN; END_IF;
         valid:=valid AND (Buffer.Configs[c].GatewayId=GatewayId) AND (Buffer.Configs[c].CaptureBootId=BootId);
         offset:=(slot-1)*64;
-        FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
-            r:=Buffer.BatchRefs[offset+j];
-            IF r=0 THEN valid:=FALSE;
-            ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
-        END_FOR;
+        IF (Buffer.BatchOwners[slot].Count=0) OR (Buffer.BatchOwners[slot].Count>64) THEN
+            valid:=FALSE;
+        ELSE
+            FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
+                r:=Buffer.BatchRefs[offset+j];
+                IF (r=0) OR (r>28800) OR (r>Buffer.HighSlot) THEN valid:=FALSE;
+                ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
+            END_FOR;
+        END_IF;
         IF NOT valid THEN
             Buffer.CorruptBatchesTotal:=NG_SafeAdd(Buffer.CorruptBatchesTotal,ULINT#1); Buffer.CaptureStopped:=TRUE;
             Buffer.AccountingComplete:=FALSE;

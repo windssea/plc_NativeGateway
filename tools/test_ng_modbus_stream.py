@@ -32,7 +32,10 @@ def matrix(st):
 
 
 class Rig:
-    def __init__(self, st):
+    def __init__(self, st, scan_ms=20):
+        if scan_ms <= 0:
+            raise ValueError('Positive scan interval required')
+        self.scan_ms = scan_ms
         self.results, self.requests = [], []
 
         def emit(Index, Samples, Quality, Value, NowMs, **kw):
@@ -77,7 +80,7 @@ class Rig:
                 assert (proto, size, unit, fc, addr, count) == (0, 6, 1, 4, 0, 2)
                 self.requests.append((self.now, tid))
             fb(NowMs=self.now, Chunk=data)
-            self.now += 20
+            self.now += self.scan_ms
         return self
 
 

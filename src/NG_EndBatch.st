@@ -18,19 +18,52 @@ VAR
     offset : UINT;
     terminalOffset : UINT;
     terminal : UINT;
+    configSlot : UINT;
+    prior : UINT;
+    lowest : UINT;
+    highest : UINT;
+    valid : BOOL;
 END_VAR
 IF (Slot=0) OR (Slot>16) THEN RETURN; END_IF;
 IF Buffer.BatchOwners[Slot].State<2 THEN RETURN; END_IF;
+IF (Outcome=2) AND Packets[Slot].WasSent THEN RETURN; END_IF;
 IF (Outcome=3) AND (Buffer.BatchOwners[Slot].State=3) THEN RETURN; END_IF;
 offset:=(Slot-1)*64; terminal:=0;
-(* Validate the whole ownership set before any irreversible counter/release. *)
-FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
-    r:=Buffer.BatchRefs[offset+j];
-    IF r=0 THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN; END_IF;
-    IF (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j]) OR (Buffer.RecordStates[r]=0) THEN
-        Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN;
-    END_IF;
-END_FOR;
+(* The builder freezes exactly one config slot per batch. Preflight before any release or charge. *)
+configSlot:=Buffer.BatchOwners[Slot].ConfigSlot;
+valid:=(configSlot>=1) AND (configSlot<=4) AND (Buffer.HighSlot<=28800)
+    AND (Buffer.BatchOwners[Slot].Count>=1) AND (Buffer.BatchOwners[Slot].Count<=64)
+    AND (Buffer.OwnedCount>=Buffer.BatchOwners[Slot].Count)
+    AND (((Outcome>=1) AND (Outcome<=4) AND (Buffer.BatchOwners[Slot].State=2))
+         OR ((Outcome=5) AND (Buffer.BatchOwners[Slot].State=3)));
+IF valid THEN
+    valid:=(Buffer.Configs[configSlot].References>=Buffer.BatchOwners[Slot].Count)
+        AND (Buffer.Configs[configSlot].Generation>0);
+END_IF;
+IF valid THEN
+    lowest:=28801; highest:=0;
+    FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
+        r:=Buffer.BatchRefs[offset+j];
+        IF (r=0) OR (r>Buffer.HighSlot) THEN valid:=FALSE; EXIT; END_IF;
+        IF (Buffer.RecordGenerations[r]=0) OR (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j])
+           OR (Buffer.Records[r].ConfigSlot<>configSlot)
+           OR (Buffer.Records[r].ConfigGeneration<>Buffer.Configs[configSlot].Generation)
+           OR ((Outcome<>5) AND (Buffer.RecordStates[r]<>2))
+           OR ((Outcome=5) AND (Buffer.RecordStates[r]<>4)) THEN
+            valid:=FALSE; EXIT;
+        END_IF;
+        (* Monotone allocations need no search. Fragmented batches have at most 2016 comparisons. *)
+        IF (r>=lowest) AND (r<=highest) THEN
+            FOR prior:=1 TO j-1 DO
+                IF Buffer.BatchRefs[offset+prior]=r THEN valid:=FALSE; EXIT; END_IF;
+            END_FOR;
+            IF NOT valid THEN EXIT; END_IF;
+        END_IF;
+        IF r<lowest THEN lowest:=r; END_IF;
+        IF r>highest THEN highest:=r; END_IF;
+    END_FOR;
+END_IF;
+IF NOT valid THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN; END_IF;
 IF Outcome=1 THEN Buffer.StoredBatchesTotal:=NG_SafeAdd(Buffer.StoredBatchesTotal,ULINT#1); END_IF;
 IF (Outcome=4) OR (Outcome=5) THEN
     Buffer.TerminalIndex:=Buffer.TerminalIndex MOD 64+1; terminal:=Buffer.TerminalIndex;

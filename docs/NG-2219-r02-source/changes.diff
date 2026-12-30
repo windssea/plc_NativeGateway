@@ -1,0 +1,465 @@
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.16-dev.13c6b79c8f8b4430/project.pcwex!PROJECT/Logical%20Elements/Main.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex!PROJECT/Logical%20Elements/Main.pou/Code.st
+@@ -1,4 +1,4 @@
+ IF AgentVersionTag = '' THEN
+-    AgentVersionTag := '"agentVersion":"native-0.8.16-dev.13c6b79c8f8b4430"';
++    AgentVersionTag := '"agentVersion":"native-0.8.17-dev.f32083166292ced3"';
+     HMI.AgentVersion := MID(AgentVersionTag, LEN(AgentVersionTag) - 17, 17);
+ END_IF;
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.16-dev.13c6b79c8f8b4430/project.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Code.st
+@@ -101,5 +101,5 @@
+            new capture. Preserve the cumulative U/I fact and gap, explicitly
+            mark evidence pruning rather than reject a fresh cohort silently. *)
+-        IF pressure AND (q>=4) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
++        IF pressure AND (q>=4) AND (Buffer.BatchOwners[oldestSlot].State=0) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
+         RETURN;
+     ELSE EXIT; END_IF;
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.16-dev.13c6b79c8f8b4430/project.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Code.st
+@@ -91,9 +91,13 @@
+         valid:=valid AND (Buffer.Configs[c].GatewayId=GatewayId) AND (Buffer.Configs[c].CaptureBootId=BootId);
+         offset:=(slot-1)*64;
+-        FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
+-            r:=Buffer.BatchRefs[offset+j];
+-            IF r=0 THEN valid:=FALSE;
+-            ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
+-        END_FOR;
++        IF (Buffer.BatchOwners[slot].Count=0) OR (Buffer.BatchOwners[slot].Count>64) THEN
++            valid:=FALSE;
++        ELSE
++            FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
++                r:=Buffer.BatchRefs[offset+j];
++                IF (r=0) OR (r>28800) OR (r>Buffer.HighSlot) THEN valid:=FALSE;
++                ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
++            END_FOR;
++        END_IF;
+         IF NOT valid THEN
+             Buffer.CorruptBatchesTotal:=NG_SafeAdd(Buffer.CorruptBatchesTotal,ULINT#1); Buffer.CaptureStopped:=TRUE;
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.16-dev.13c6b79c8f8b4430/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Code.st
+@@ -1,18 +1,42 @@
+ IF (Slot=0) OR (Slot>16) THEN RETURN; END_IF;
+ IF Buffer.BatchOwners[Slot].State<2 THEN RETURN; END_IF;
+-IF Outcome=2 THEN
+-    IF (Buffer.BatchOwners[Slot].State<>2) OR Packets[Slot].WasSent OR
+-       (Buffer.BatchOwners[Slot].Count=0) OR (Buffer.BatchOwners[Slot].Count>64) THEN RETURN; END_IF;
+-END_IF;
++IF (Outcome=2) AND Packets[Slot].WasSent THEN RETURN; END_IF;
+ IF (Outcome=3) AND (Buffer.BatchOwners[Slot].State=3) THEN RETURN; END_IF;
+ offset:=(Slot-1)*64; terminal:=0;
+-(* Validate the whole ownership set before any irreversible counter/release. *)
+-FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
+-    r:=Buffer.BatchRefs[offset+j];
+-    IF r=0 THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN; END_IF;
+-    IF (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j]) OR (Buffer.RecordStates[r]=0) THEN
+-        Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN;
+-    END_IF;
+-END_FOR;
++(* The builder freezes exactly one config slot per batch. Preflight before any release or charge. *)
++configSlot:=Buffer.BatchOwners[Slot].ConfigSlot;
++valid:=(configSlot>=1) AND (configSlot<=4) AND (Buffer.HighSlot<=28800)
++    AND (Buffer.BatchOwners[Slot].Count>=1) AND (Buffer.BatchOwners[Slot].Count<=64)
++    AND (Buffer.OwnedCount>=Buffer.BatchOwners[Slot].Count)
++    AND (((Outcome>=1) AND (Outcome<=4) AND (Buffer.BatchOwners[Slot].State=2))
++         OR ((Outcome=5) AND (Buffer.BatchOwners[Slot].State=3)));
++IF valid THEN
++    valid:=(Buffer.Configs[configSlot].References>=Buffer.BatchOwners[Slot].Count)
++        AND (Buffer.Configs[configSlot].Generation>0);
++END_IF;
++IF valid THEN
++    lowest:=28801; highest:=0;
++    FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
++        r:=Buffer.BatchRefs[offset+j];
++        IF (r=0) OR (r>Buffer.HighSlot) THEN valid:=FALSE; EXIT; END_IF;
++        IF (Buffer.RecordGenerations[r]=0) OR (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j])
++           OR (Buffer.Records[r].ConfigSlot<>configSlot)
++           OR (Buffer.Records[r].ConfigGeneration<>Buffer.Configs[configSlot].Generation)
++           OR ((Outcome<>5) AND (Buffer.RecordStates[r]<>2))
++           OR ((Outcome=5) AND (Buffer.RecordStates[r]<>4)) THEN
++            valid:=FALSE; EXIT;
++        END_IF;
++        (* Monotone allocations need no search. Fragmented batches have at most 2016 comparisons. *)
++        IF (r>=lowest) AND (r<=highest) THEN
++            FOR prior:=1 TO j-1 DO
++                IF Buffer.BatchRefs[offset+prior]=r THEN valid:=FALSE; EXIT; END_IF;
++            END_FOR;
++            IF NOT valid THEN EXIT; END_IF;
++        END_IF;
++        IF r<lowest THEN lowest:=r; END_IF;
++        IF r>highest THEN highest:=r; END_IF;
++    END_FOR;
++END_IF;
++IF NOT valid THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN; END_IF;
+ IF Outcome=1 THEN Buffer.StoredBatchesTotal:=NG_SafeAdd(Buffer.StoredBatchesTotal,ULINT#1); END_IF;
+ IF (Outcome=4) OR (Outcome=5) THEN
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.16-dev.13c6b79c8f8b4430/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
+@@ -19,3 +19,8 @@
+     terminalOffset : UINT;
+     terminal : UINT;
++    configSlot : UINT;
++    prior : UINT;
++    lowest : UINT;
++    highest : UINT;
++    valid : BOOL;
+ END_VAR
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-B4-D4-20261229/NG_Core_Supplier.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Worksheet_1.st
+@@ -101,5 +101,5 @@
+            new capture. Preserve the cumulative U/I fact and gap, explicitly
+            mark evidence pruning rather than reject a fresh cohort silently. *)
+-        IF pressure AND (q>=4) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
++        IF pressure AND (q>=4) AND (Buffer.BatchOwners[oldestSlot].State=0) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
+         RETURN;
+     ELSE EXIT; END_IF;
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-B4-D4-20261229/NG_Core_Supplier.pcwex!PROJECT/Logical%20Elements/NG_Core.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_Core.pou/Worksheet_1.st
+@@ -1,3 +1,3 @@
+-AgentVersionTag:='"agentVersion":"native-0.8.11-dev.553b6f0654725991"';
++AgentVersionTag:='"agentVersion":"native-0.8.11-dev.163518b356f7dd7d"';
+ AgentVersion:=MID(AgentVersionTag,LEN(AgentVersionTag)-17,17);
+ IF NOT StartLatched THEN
+@@ -1159,4 +1159,20 @@
+         AND CaptureBuffer.LayoutValid AND NOT CaptureBuffer.CaptureStopped
+         AND (SnapshotGeneration=Store.Active.Generation)
++        AND Durable.HasHubBaseline AND Store.Active.HasHubBaseline
++        AND NOT Durable.LocalChanges AND NOT Store.Active.LocalChanges AND NOT SnapshotLocalChanges
++        AND (SnapshotStoredVersion>0) AND (SnapshotStoredMessageId<>'')
++        AND (SnapshotHubVersion=SnapshotStoredVersion)
++        AND (Durable.HubConfig.Version=SnapshotStoredVersion)
++        AND (Store.Active.HubConfig.Version=SnapshotStoredVersion)
++        AND (Durable.HubConfig.MessageId=SnapshotStoredMessageId)
++        AND (Store.Active.HubConfig.MessageId=SnapshotStoredMessageId)
++        AND (Durable.HubConfig.enabled=SnapshotStoredEnabled)
++        AND (Store.Active.HubConfig.enabled=SnapshotStoredEnabled)
++        AND (Durable.Config.Version=SnapshotStoredVersion)
++        AND (Durable.Config.MessageId=SnapshotStoredMessageId)
++        AND (Durable.Config.enabled=SnapshotStoredEnabled)
++        AND (SnapshotConfig.Version=SnapshotStoredVersion)
++        AND (SnapshotConfig.MessageId=SnapshotStoredMessageId)
++        AND (SnapshotConfig.enabled=SnapshotStoredEnabled)
+         AND (SnapshotActiveVersion=SnapshotStoredVersion)
+         AND (Active.MessageId=SnapshotStoredMessageId)
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-B4-D4-20261229/NG_Core_Supplier.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Worksheet_1.st
+@@ -91,9 +91,13 @@
+         valid:=valid AND (Buffer.Configs[c].GatewayId=GatewayId) AND (Buffer.Configs[c].CaptureBootId=BootId);
+         offset:=(slot-1)*64;
+-        FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
+-            r:=Buffer.BatchRefs[offset+j];
+-            IF r=0 THEN valid:=FALSE;
+-            ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
+-        END_FOR;
++        IF (Buffer.BatchOwners[slot].Count=0) OR (Buffer.BatchOwners[slot].Count>64) THEN
++            valid:=FALSE;
++        ELSE
++            FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
++                r:=Buffer.BatchRefs[offset+j];
++                IF (r=0) OR (r>28800) OR (r>Buffer.HighSlot) THEN valid:=FALSE;
++                ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
++            END_FOR;
++        END_IF;
+         IF NOT valid THEN
+             Buffer.CorruptBatchesTotal:=NG_SafeAdd(Buffer.CorruptBatchesTotal,ULINT#1); Buffer.CaptureStopped:=TRUE;
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-B4-D4-20261229/NG_Core_Supplier.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
+@@ -18,3 +18,8 @@
+     terminalOffset : UINT {Id('094c70da-2ab7-5a15-8e94-69eedb67c6ab')};
+     terminal : UINT {Id('2b7ca578-fe3e-5e80-9a58-eb8c4e97ef68')};
++    configSlot : UINT {Id('9769e8a5-3e68-5e51-8e3a-93a24cc3a755')};
++    prior : UINT {Id('fdadf8dc-dc98-5f14-b930-ae004b927d5c')};
++    lowest : UINT {Id('2398f7be-2ac1-5fbf-8df5-bc29c67aa204')};
++    highest : UINT {Id('545db65d-e1ab-5c73-bd98-13eba6b301f6')};
++    valid : BOOL {Id('7cfa169a-66e8-5aaf-add9-af22b29707f6')};
+ END_VAR
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-B4-D4-20261229/NG_Core_Supplier.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Worksheet_1.st
+@@ -1,18 +1,42 @@
+ IF (Slot=0) OR (Slot>16) THEN RETURN; END_IF;
+ IF Buffer.BatchOwners[Slot].State<2 THEN RETURN; END_IF;
+-IF Outcome=2 THEN
+-    IF (Buffer.BatchOwners[Slot].State<>2) OR Packets[Slot].WasSent OR
+-       (Buffer.BatchOwners[Slot].Count=0) OR (Buffer.BatchOwners[Slot].Count>64) THEN RETURN; END_IF;
+-END_IF;
++IF (Outcome=2) AND Packets[Slot].WasSent THEN RETURN; END_IF;
+ IF (Outcome=3) AND (Buffer.BatchOwners[Slot].State=3) THEN RETURN; END_IF;
+ offset:=(Slot-1)*64; terminal:=0;
+-(* Validate the whole ownership set before any irreversible counter/release. *)
+-FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
+-    r:=Buffer.BatchRefs[offset+j];
+-    IF (r=0) OR (r>Buffer.HighSlot) THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; Buffer.BootAccountingComplete:=FALSE; RETURN; END_IF;
+-    IF (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j]) OR (Buffer.RecordStates[r]=0) THEN
+-        Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; Buffer.BootAccountingComplete:=FALSE; RETURN;
+-    END_IF;
+-END_FOR;
++(* The builder freezes exactly one config slot per batch. Preflight before any release or charge. *)
++configSlot:=Buffer.BatchOwners[Slot].ConfigSlot;
++valid:=(configSlot>=1) AND (configSlot<=4) AND (Buffer.HighSlot<=28800)
++    AND (Buffer.BatchOwners[Slot].Count>=1) AND (Buffer.BatchOwners[Slot].Count<=64)
++    AND (Buffer.OwnedCount>=Buffer.BatchOwners[Slot].Count)
++    AND (((Outcome>=1) AND (Outcome<=4) AND (Buffer.BatchOwners[Slot].State=2))
++         OR ((Outcome=5) AND (Buffer.BatchOwners[Slot].State=3)));
++IF valid THEN
++    valid:=(Buffer.Configs[configSlot].References>=Buffer.BatchOwners[Slot].Count)
++        AND (Buffer.Configs[configSlot].Generation>0);
++END_IF;
++IF valid THEN
++    lowest:=28801; highest:=0;
++    FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
++        r:=Buffer.BatchRefs[offset+j];
++        IF (r=0) OR (r>Buffer.HighSlot) THEN valid:=FALSE; EXIT; END_IF;
++        IF (Buffer.RecordGenerations[r]=0) OR (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j])
++           OR (Buffer.Records[r].ConfigSlot<>configSlot)
++           OR (Buffer.Records[r].ConfigGeneration<>Buffer.Configs[configSlot].Generation)
++           OR ((Outcome<>5) AND (Buffer.RecordStates[r]<>2))
++           OR ((Outcome=5) AND (Buffer.RecordStates[r]<>4)) THEN
++            valid:=FALSE; EXIT;
++        END_IF;
++        (* Monotone allocations need no search. Fragmented batches have at most 2016 comparisons. *)
++        IF (r>=lowest) AND (r<=highest) THEN
++            FOR prior:=1 TO j-1 DO
++                IF Buffer.BatchRefs[offset+prior]=r THEN valid:=FALSE; EXIT; END_IF;
++            END_FOR;
++            IF NOT valid THEN EXIT; END_IF;
++        END_IF;
++        IF r<lowest THEN lowest:=r; END_IF;
++        IF r>highest THEN highest:=r; END_IF;
++    END_FOR;
++END_IF;
++IF NOT valid THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; Buffer.BootAccountingComplete:=FALSE; RETURN; END_IF;
+ IF Outcome=1 THEN Buffer.StoredBatchesTotal:=NG_SafeAdd(Buffer.StoredBatchesTotal,ULINT#1); END_IF;
+ IF (Outcome=4) OR (Outcome=5) THEN
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.16-dev.9e9503f766e43fe0/project.pcwex!PROJECT/Logical%20Elements/Main.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex!PROJECT/Logical%20Elements/Main.pou/Code.st
+@@ -606,5 +606,5 @@
+         TxKind := 4; TxTopic := CONCAT(Prefix,'heartbeat');
+         IF NOT TelemetryAllowed OR (Active.Version=0) THEN StateName := 'WAITING_CONFIG'; ELSIF Active.enabled THEN StateName := 'RUNNING'; ELSE StateName := 'DISABLED'; END_IF;
+-        TxPayload := CONCAT(Header,',"sessionId":',NG_Quote(SessionId),',"bootId":',NG_Quote(BootId),',"agentVersion":"native-0.8.16-dev.9e9503f766e43fe0","activeConfigVersion":',TO_STRING(HubActiveVersion, '{0:d}'),',"uptimeSeconds":',TO_STRING(NowMs/1000, '{0:d}'),',"agentState":',NG_Quote(StateName),',"devices":[',DevicesJson,'],"points":{"total":',TO_STRING(Total, '{0:d}'),',"good":',TO_STRING(GoodCount, '{0:d}'),',"bad":',TO_STRING(Total-GoodCount, '{0:d}'),'},"queue":{"batches":',TO_STRING(QueueCount, '{0:d}'),',"payloadBytes":',TO_STRING(QueueBytes, '{0:d}'),',"droppedBatches":',TO_STRING(Dropped, '{0:d}'),'}}');
++        TxPayload := CONCAT(Header,',"sessionId":',NG_Quote(SessionId),',"bootId":',NG_Quote(BootId),',"agentVersion":"native-0.8.17-dev.d152ad409e728e89","activeConfigVersion":',TO_STRING(HubActiveVersion, '{0:d}'),',"uptimeSeconds":',TO_STRING(NowMs/1000, '{0:d}'),',"agentState":',NG_Quote(StateName),',"devices":[',DevicesJson,'],"points":{"total":',TO_STRING(Total, '{0:d}'),',"good":',TO_STRING(GoodCount, '{0:d}'),',"bad":',TO_STRING(Total-GoodCount, '{0:d}'),'},"queue":{"batches":',TO_STRING(QueueCount, '{0:d}'),',"payloadBytes":',TO_STRING(QueueBytes, '{0:d}'),',"droppedBatches":',TO_STRING(Dropped, '{0:d}'),'}}');
+     ELSIF DeviceEventPending AND (NOT TimeMode OR NativeClock.ConfigGetReady) THEN
+         TxKind:=7; TxTopic:=CONCAT(Prefix,'device/status');
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.16-dev.9e9503f766e43fe0/project.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Code.st
+@@ -67,5 +67,5 @@
+            new capture. Preserve the cumulative U/I fact and gap, explicitly
+            mark evidence pruning rather than reject a fresh cohort silently. *)
+-        IF pressure AND (q>=4) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
++        IF pressure AND (q>=4) AND (Buffer.BatchOwners[oldestSlot].State=0) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
+         RETURN;
+     ELSE EXIT; END_IF;
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.16-dev.9e9503f766e43fe0/project.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Code.st
+@@ -91,9 +91,13 @@
+         valid:=valid AND (Buffer.Configs[c].GatewayId=GatewayId) AND (Buffer.Configs[c].CaptureBootId=BootId);
+         offset:=(slot-1)*64;
+-        FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
+-            r:=Buffer.BatchRefs[offset+j];
+-            IF r=0 THEN valid:=FALSE;
+-            ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
+-        END_FOR;
++        IF (Buffer.BatchOwners[slot].Count=0) OR (Buffer.BatchOwners[slot].Count>64) THEN
++            valid:=FALSE;
++        ELSE
++            FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
++                r:=Buffer.BatchRefs[offset+j];
++                IF (r=0) OR (r>28800) OR (r>Buffer.HighSlot) THEN valid:=FALSE;
++                ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
++            END_FOR;
++        END_IF;
+         IF NOT valid THEN
+             Buffer.CorruptBatchesTotal:=NG_SafeAdd(Buffer.CorruptBatchesTotal,ULINT#1); Buffer.CaptureStopped:=TRUE;
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.16-dev.9e9503f766e43fe0/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Code.st
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Code.st
+@@ -1,18 +1,42 @@
+ IF (Slot=0) OR (Slot>16) THEN RETURN; END_IF;
+ IF Buffer.BatchOwners[Slot].State<2 THEN RETURN; END_IF;
+-IF Outcome=2 THEN
+-    IF (Buffer.BatchOwners[Slot].State<>2) OR Packets[Slot].WasSent OR
+-       (Buffer.BatchOwners[Slot].Count=0) OR (Buffer.BatchOwners[Slot].Count>64) THEN RETURN; END_IF;
+-END_IF;
++IF (Outcome=2) AND Packets[Slot].WasSent THEN RETURN; END_IF;
+ IF (Outcome=3) AND (Buffer.BatchOwners[Slot].State=3) THEN RETURN; END_IF;
+ offset:=(Slot-1)*64; terminal:=0;
+-(* Validate the whole ownership set before any irreversible counter/release. *)
+-FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
+-    r:=Buffer.BatchRefs[offset+j];
+-    IF r=0 THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN; END_IF;
+-    IF (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j]) OR (Buffer.RecordStates[r]=0) THEN
+-        Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN;
+-    END_IF;
+-END_FOR;
++(* The builder freezes exactly one config slot per batch. Preflight before any release or charge. *)
++configSlot:=Buffer.BatchOwners[Slot].ConfigSlot;
++valid:=(configSlot>=1) AND (configSlot<=4) AND (Buffer.HighSlot<=28800)
++    AND (Buffer.BatchOwners[Slot].Count>=1) AND (Buffer.BatchOwners[Slot].Count<=64)
++    AND (Buffer.OwnedCount>=Buffer.BatchOwners[Slot].Count)
++    AND (((Outcome>=1) AND (Outcome<=4) AND (Buffer.BatchOwners[Slot].State=2))
++         OR ((Outcome=5) AND (Buffer.BatchOwners[Slot].State=3)));
++IF valid THEN
++    valid:=(Buffer.Configs[configSlot].References>=Buffer.BatchOwners[Slot].Count)
++        AND (Buffer.Configs[configSlot].Generation>0);
++END_IF;
++IF valid THEN
++    lowest:=28801; highest:=0;
++    FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
++        r:=Buffer.BatchRefs[offset+j];
++        IF (r=0) OR (r>Buffer.HighSlot) THEN valid:=FALSE; EXIT; END_IF;
++        IF (Buffer.RecordGenerations[r]=0) OR (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j])
++           OR (Buffer.Records[r].ConfigSlot<>configSlot)
++           OR (Buffer.Records[r].ConfigGeneration<>Buffer.Configs[configSlot].Generation)
++           OR ((Outcome<>5) AND (Buffer.RecordStates[r]<>2))
++           OR ((Outcome=5) AND (Buffer.RecordStates[r]<>4)) THEN
++            valid:=FALSE; EXIT;
++        END_IF;
++        (* Monotone allocations need no search. Fragmented batches have at most 2016 comparisons. *)
++        IF (r>=lowest) AND (r<=highest) THEN
++            FOR prior:=1 TO j-1 DO
++                IF Buffer.BatchRefs[offset+prior]=r THEN valid:=FALSE; EXIT; END_IF;
++            END_FOR;
++            IF NOT valid THEN EXIT; END_IF;
++        END_IF;
++        IF r<lowest THEN lowest:=r; END_IF;
++        IF r>highest THEN highest:=r; END_IF;
++    END_FOR;
++END_IF;
++IF NOT valid THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; RETURN; END_IF;
+ IF Outcome=1 THEN Buffer.StoredBatchesTotal:=NG_SafeAdd(Buffer.StoredBatchesTotal,ULINT#1); END_IF;
+ IF (Outcome=4) OR (Outcome=5) THEN
+--- D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.16-dev.9e9503f766e43fe0/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
++++ D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
+@@ -19,3 +19,8 @@
+     terminalOffset : UINT;
+     terminal : UINT;
++    configSlot : UINT;
++    prior : UINT;
++    lowest : UINT;
++    highest : UINT;
++    valid : BOOL;
+ END_VAR
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.17/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_BufferMaintenance.pou/Worksheet_1.st
+@@ -101,5 +101,5 @@
+            new capture. Preserve the cumulative U/I fact and gap, explicitly
+            mark evidence pruning rather than reject a fresh cohort silently. *)
+-        IF pressure AND (q>=4) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
++        IF pressure AND (q>=4) AND (Buffer.BatchOwners[oldestSlot].State=0) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
+         RETURN;
+     ELSE EXIT; END_IF;
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.17/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_Core.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_Core.pou/Worksheet_1.st
+@@ -1,3 +1,3 @@
+-AgentVersionTag:='"agentVersion":"native-0.8.11-dev.6cc275cd94d0a229"';
++AgentVersionTag:='"agentVersion":"native-0.8.11-dev.e4f4712c82427b4f"';
+ AgentVersion:=MID(AgentVersionTag,LEN(AgentVersionTag)-17,17);
+ IF NOT StartLatched THEN
+@@ -1159,4 +1159,20 @@
+         AND CaptureBuffer.LayoutValid AND NOT CaptureBuffer.CaptureStopped
+         AND (SnapshotGeneration=Store.Active.Generation)
++        AND Durable.HasHubBaseline AND Store.Active.HasHubBaseline
++        AND NOT Durable.LocalChanges AND NOT Store.Active.LocalChanges AND NOT SnapshotLocalChanges
++        AND (SnapshotStoredVersion>0) AND (SnapshotStoredMessageId<>'')
++        AND (SnapshotHubVersion=SnapshotStoredVersion)
++        AND (Durable.HubConfig.Version=SnapshotStoredVersion)
++        AND (Store.Active.HubConfig.Version=SnapshotStoredVersion)
++        AND (Durable.HubConfig.MessageId=SnapshotStoredMessageId)
++        AND (Store.Active.HubConfig.MessageId=SnapshotStoredMessageId)
++        AND (Durable.HubConfig.enabled=SnapshotStoredEnabled)
++        AND (Store.Active.HubConfig.enabled=SnapshotStoredEnabled)
++        AND (Durable.Config.Version=SnapshotStoredVersion)
++        AND (Durable.Config.MessageId=SnapshotStoredMessageId)
++        AND (Durable.Config.enabled=SnapshotStoredEnabled)
++        AND (SnapshotConfig.Version=SnapshotStoredVersion)
++        AND (SnapshotConfig.MessageId=SnapshotStoredMessageId)
++        AND (SnapshotConfig.enabled=SnapshotStoredEnabled)
+         AND (SnapshotActiveVersion=SnapshotStoredVersion)
+         AND (Active.MessageId=SnapshotStoredMessageId)
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.17/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_Delivery.pou/Worksheet_1.st
+@@ -91,9 +91,13 @@
+         valid:=valid AND (Buffer.Configs[c].GatewayId=GatewayId) AND (Buffer.Configs[c].CaptureBootId=BootId);
+         offset:=(slot-1)*64;
+-        FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
+-            r:=Buffer.BatchRefs[offset+j];
+-            IF r=0 THEN valid:=FALSE;
+-            ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
+-        END_FOR;
++        IF (Buffer.BatchOwners[slot].Count=0) OR (Buffer.BatchOwners[slot].Count>64) THEN
++            valid:=FALSE;
++        ELSE
++            FOR j:=1 TO Buffer.BatchOwners[slot].Count DO
++                r:=Buffer.BatchRefs[offset+j];
++                IF (r=0) OR (r>28800) OR (r>Buffer.HighSlot) THEN valid:=FALSE;
++                ELSIF Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j] THEN valid:=FALSE; END_IF;
++            END_FOR;
++        END_IF;
+         IF NOT valid THEN
+             Buffer.CorruptBatchesTotal:=NG_SafeAdd(Buffer.CorruptBatchesTotal,ULINT#1); Buffer.CaptureStopped:=TRUE;
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.17/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Variables.var
+@@ -18,3 +18,8 @@
+     terminalOffset : UINT {Id('094c70da-2ab7-5a15-8e94-69eedb67c6ab')};
+     terminal : UINT {Id('2b7ca578-fe3e-5e80-9a58-eb8c4e97ef68')};
++    configSlot : UINT {Id('9769e8a5-3e68-5e51-8e3a-93a24cc3a755')};
++    prior : UINT {Id('fdadf8dc-dc98-5f14-b930-ae004b927d5c')};
++    lowest : UINT {Id('2398f7be-2ac1-5fbf-8df5-bc29c67aa204')};
++    highest : UINT {Id('545db65d-e1ab-5c73-bd98-13eba6b301f6')};
++    valid : BOOL {Id('7cfa169a-66e8-5aaf-add9-af22b29707f6')};
+ END_VAR
+--- D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.17/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Worksheet_1.st
++++ D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex!PROJECT/Logical%20Elements/NG_EndBatch.pou/Worksheet_1.st
+@@ -1,18 +1,42 @@
+ IF (Slot=0) OR (Slot>16) THEN RETURN; END_IF;
+ IF Buffer.BatchOwners[Slot].State<2 THEN RETURN; END_IF;
+-IF Outcome=2 THEN
+-    IF (Buffer.BatchOwners[Slot].State<>2) OR Packets[Slot].WasSent OR
+-       (Buffer.BatchOwners[Slot].Count=0) OR (Buffer.BatchOwners[Slot].Count>64) THEN RETURN; END_IF;
+-END_IF;
++IF (Outcome=2) AND Packets[Slot].WasSent THEN RETURN; END_IF;
+ IF (Outcome=3) AND (Buffer.BatchOwners[Slot].State=3) THEN RETURN; END_IF;
+ offset:=(Slot-1)*64; terminal:=0;
+-(* Validate the whole ownership set before any irreversible counter/release. *)
+-FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
+-    r:=Buffer.BatchRefs[offset+j];
+-    IF (r=0) OR (r>Buffer.HighSlot) THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; Buffer.BootAccountingComplete:=FALSE; RETURN; END_IF;
+-    IF (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j]) OR (Buffer.RecordStates[r]=0) THEN
+-        Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; Buffer.BootAccountingComplete:=FALSE; RETURN;
+-    END_IF;
+-END_FOR;
++(* The builder freezes exactly one config slot per batch. Preflight before any release or charge. *)
++configSlot:=Buffer.BatchOwners[Slot].ConfigSlot;
++valid:=(configSlot>=1) AND (configSlot<=4) AND (Buffer.HighSlot<=28800)
++    AND (Buffer.BatchOwners[Slot].Count>=1) AND (Buffer.BatchOwners[Slot].Count<=64)
++    AND (Buffer.OwnedCount>=Buffer.BatchOwners[Slot].Count)
++    AND (((Outcome>=1) AND (Outcome<=4) AND (Buffer.BatchOwners[Slot].State=2))
++         OR ((Outcome=5) AND (Buffer.BatchOwners[Slot].State=3)));
++IF valid THEN
++    valid:=(Buffer.Configs[configSlot].References>=Buffer.BatchOwners[Slot].Count)
++        AND (Buffer.Configs[configSlot].Generation>0);
++END_IF;
++IF valid THEN
++    lowest:=28801; highest:=0;
++    FOR j:=1 TO Buffer.BatchOwners[Slot].Count DO
++        r:=Buffer.BatchRefs[offset+j];
++        IF (r=0) OR (r>Buffer.HighSlot) THEN valid:=FALSE; EXIT; END_IF;
++        IF (Buffer.RecordGenerations[r]=0) OR (Buffer.RecordGenerations[r]<>Buffer.BatchRefGenerations[offset+j])
++           OR (Buffer.Records[r].ConfigSlot<>configSlot)
++           OR (Buffer.Records[r].ConfigGeneration<>Buffer.Configs[configSlot].Generation)
++           OR ((Outcome<>5) AND (Buffer.RecordStates[r]<>2))
++           OR ((Outcome=5) AND (Buffer.RecordStates[r]<>4)) THEN
++            valid:=FALSE; EXIT;
++        END_IF;
++        (* Monotone allocations need no search. Fragmented batches have at most 2016 comparisons. *)
++        IF (r>=lowest) AND (r<=highest) THEN
++            FOR prior:=1 TO j-1 DO
++                IF Buffer.BatchRefs[offset+prior]=r THEN valid:=FALSE; EXIT; END_IF;
++            END_FOR;
++            IF NOT valid THEN EXIT; END_IF;
++        END_IF;
++        IF r<lowest THEN lowest:=r; END_IF;
++        IF r>highest THEN highest:=r; END_IF;
++    END_FOR;
++END_IF;
++IF NOT valid THEN Buffer.CaptureStopped:=TRUE; Buffer.AccountingComplete:=FALSE; Buffer.BootAccountingComplete:=FALSE; RETURN; END_IF;
+ IF Outcome=1 THEN Buffer.StoredBatchesTotal:=NG_SafeAdd(Buffer.StoredBatchesTotal,ULINT#1); END_IF;
+ IF (Outcome=4) OR (Outcome=5) THEN

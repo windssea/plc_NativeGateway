@@ -32,13 +32,16 @@ def run(ver,digest):
     with ZipFile(file) as z:
         st={n.split('/')[-2].split('.')[0]:z.read(n).decode('utf-8-sig').replace('\r\n','\n')
             for n in z.namelist() if n.endswith('.st')}
-    source=st['NG_Core']
-    gates=Block(source[source.index('DataGate:=Enable'):source.index('(* Mandatory physical capture')])
+    return replay(ver,st)
+
+def replay(ver,st):
+    source=st.get('NG_Core',st.get('Main'))
+    gates=Block(source[source.index('DataGate:='):source.index('(* Mandatory physical capture')])
     charge=Block(source[source.index('IF Mqtt.TxInvoked AND (Mqtt.SubmittedKind=5)'):source.index('Header := CONCAT')])
     free=Block(st['NG_FreeRecord'])
     end=Block(st['NG_EndBatch'],Free=free,Gap=lambda **kw:None,Prune=lambda **kw:None)
     def path():return Block(st['NG_Delivery'],EndBatch=end,Free=free,Digest=Digest(),candidates={},SendMessageId='')
-    delivery=Block(st['NG_DeliveryParallel'],AckPath=path(),SendPath=path())
+    delivery=Block(st['NG_DeliveryParallel'],AckPath=path(),SendPath=path(),Dropped=0)
     payload='{"sequence":1,"values":[1,2]}'
     mid='d-fixture-1'
     packets={i:Obj(MessageId='',Payload='',WasSent=False,Attempts=0,RetryAtMs=0) for i in range(1,17)}

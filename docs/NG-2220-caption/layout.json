@@ -1,0 +1,2610 @@
+{
+  "offline": true,
+  "reloadEqual": true,
+  "rows": [
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "lang": "old",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -13.786244367392321
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "lang": "en",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 37.06075215428956
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "lang": "zh",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 115.55524344569288
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 35.9812734082397
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 46.162835853376635
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 89.95318352059925
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "lang": "old",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -13.786244367392321
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "lang": "en",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 37.06075215428956
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "lang": "zh",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 115.55524344569288
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 35.9812734082397
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 46.162835853376635
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 89.95318352059925
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "lang": "old",
+      "scale": 0.739,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 144.44094189453125
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.62389208984375
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 34.89718212890625
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 42.95112744140625
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -14.723708984375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 88.07559326171875
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "lang": "en",
+      "scale": 0.739,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 144.44094189453125
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.62389208984375
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 34.89718212890625
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 42.95112744140625
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 39.58088330078125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 88.07559326171875
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "lang": "zh",
+      "scale": 0.739,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 123.413
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 38.428
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 53.208
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 53.208
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 49.30190869140625
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 96.07
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "lang": "old",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -13.786244367392321
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "lang": "en",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 37.06075215428956
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "lang": "zh",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 115.55524344569288
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 35.9812734082397
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 46.162835853376635
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 89.95318352059925
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "lang": "old",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -13.786244367392321
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "lang": "en",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 37.06075215428956
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "lang": "zh",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 115.55524344569288
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 35.9812734082397
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 46.162835853376635
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 89.95318352059925
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "lang": "old",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -13.786244367392321
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "lang": "en",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_28",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 135.24432761660228
+        },
+        {
+          "id": "NG4_32",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.5841686234492041
+        },
+        {
+          "id": "NG4_36",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 32.67526416564255
+        },
+        {
+          "id": "NG4_40",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 40.216411461990866
+        },
+        {
+          "id": "NG4_44",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 37.06075215428956
+        },
+        {
+          "id": "NG4_48",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 82.46778395292017
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "lang": "zh",
+      "scale": 0.6919475655430711,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 115.55524344569288
+        },
+        {
+          "id": "NG4_31",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 35.9812734082397
+        },
+        {
+          "id": "NG4_35",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_39",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 49.82022471910112
+        },
+        {
+          "id": "NG4_43",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 46.162835853376635
+        },
+        {
+          "id": "NG4_47",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 89.95318352059925
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "lang": "old",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_31",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_35",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_39",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_43",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -19.923828125
+        },
+        {
+          "id": "NG4_47",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "lang": "old",
+      "scale": 0.739,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 144.44094189453125
+        },
+        {
+          "id": "NG4_31",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.62389208984375
+        },
+        {
+          "id": "NG4_35",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 34.89718212890625
+        },
+        {
+          "id": "NG4_39",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 42.95112744140625
+        },
+        {
+          "id": "NG4_43",
+          "text": "Awaiting storage / batches",
+          "x": 802,
+          "available": 172,
+          "advance": 191.923828125,
+          "ink": 191.98046875,
+          "spare": -14.723708984375
+        },
+        {
+          "id": "NG4_47",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 88.07559326171875
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "lang": "en",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 195.45458984375
+        },
+        {
+          "id": "NG4_31",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.84423828125
+        },
+        {
+          "id": "NG4_35",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 47.22216796875
+        },
+        {
+          "id": "NG4_39",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 58.12060546875
+        },
+        {
+          "id": "NG4_43",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 53.56005859375
+        },
+        {
+          "id": "NG4_47",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 119.18212890625
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "lang": "en",
+      "scale": 0.739,
+      "widths": [
+        {
+          "id": "NG4_27",
+          "text": "Broker",
+          "x": 38,
+          "available": 242,
+          "advance": 46.54541015625,
+          "ink": 46.81787109375,
+          "spare": 144.44094189453125
+        },
+        {
+          "id": "NG4_31",
+          "text": "Local config version",
+          "x": 324,
+          "available": 142,
+          "advance": 142.84423828125,
+          "ink": 142.60107421875,
+          "spare": -0.62389208984375
+        },
+        {
+          "id": "NG4_35",
+          "text": "Devices",
+          "x": 510,
+          "available": 102,
+          "advance": 54.77783203125,
+          "ink": 54.83447265625,
+          "spare": 34.89718212890625
+        },
+        {
+          "id": "NG4_39",
+          "text": "Points",
+          "x": 656,
+          "available": 102,
+          "advance": 43.87939453125,
+          "ink": 43.93603515625,
+          "spare": 42.95112744140625
+        },
+        {
+          "id": "NG4_43",
+          "text": "Pending batches",
+          "x": 802,
+          "available": 172,
+          "advance": 118.43994140625,
+          "ink": 118.49658203125,
+          "spare": 39.58088330078125
+        },
+        {
+          "id": "NG4_47",
+          "text": "Local changes",
+          "x": 1018,
+          "available": 220,
+          "advance": 100.81787109375,
+          "ink": 100.87451171875,
+          "spare": 88.07559326171875
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "lang": "zh",
+      "scale": 1,
+      "widths": [
+        {
+          "id": "NG4_26",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 167
+        },
+        {
+          "id": "NG4_30",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 52
+        },
+        {
+          "id": "NG4_34",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_38",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 72
+        },
+        {
+          "id": "NG4_42",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 66.71435546875
+        },
+        {
+          "id": "NG4_46",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 130
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "lang": "zh",
+      "scale": 0.739,
+      "widths": [
+        {
+          "id": "NG4_26",
+          "text": "消息服务器",
+          "x": 38,
+          "available": 242,
+          "advance": 75,
+          "ink": 76,
+          "spare": 123.413
+        },
+        {
+          "id": "NG4_30",
+          "text": "现场配置版本",
+          "x": 324,
+          "available": 142,
+          "advance": 90,
+          "ink": 91,
+          "spare": 38.428
+        },
+        {
+          "id": "NG4_34",
+          "text": "设备",
+          "x": 510,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 53.208
+        },
+        {
+          "id": "NG4_38",
+          "text": "点位",
+          "x": 656,
+          "available": 102,
+          "advance": 30,
+          "ink": 31,
+          "spare": 53.208
+        },
+        {
+          "id": "NG4_42",
+          "text": "待入库确认 / 批",
+          "x": 802,
+          "available": 172,
+          "advance": 105.28564453125,
+          "ink": 106.28564453125,
+          "spare": 49.30190869140625
+        },
+        {
+          "id": "NG4_46",
+          "text": "本地修改状态",
+          "x": 1018,
+          "available": 220,
+          "advance": 90,
+          "ink": 91,
+          "spare": 96.07
+        }
+      ]
+    }
+  ]
+}

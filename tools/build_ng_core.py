@@ -397,14 +397,14 @@ def native_text(text):
     return text.replace('\n', '\r\n').encode('utf-8')
 
 
-def customer_stream_sources(files, sources, old_version):
+def customer_stream_sources(files, sources, old_version, supplier_sha=CUSTOMER_CORE_SHA):
     from customer_clean import clean
     # Code.st is the carrier spelling of the native Worksheet_1.st. The customer
     # normalizer handles gateway literals differently for native library bodies.
     sources = {name: clean(name.replace('/Code.st', '/Worksheet_1.st'), data)
                for name, data in sources.items()}
     files = {name: clean(name, data) for name, data in files.items()}
-    digest = hashlib.sha256(bytes.fromhex(CUSTOMER_CORE_SHA))
+    digest = hashlib.sha256(bytes.fromhex(supplier_sha))
     for name, data in sorted(sources.items()):
         digest.update(name.encode() + b'\x00' + hashlib.sha256(data).digest())
     version = 'native-0.8.11-dev.' + digest.hexdigest()[:16]
@@ -423,17 +423,12 @@ def build(output, profile, supplier_base, vendor_library, registered_logs=False,
             raise ValueError('Stream revision requires the AXCF2152 sim02 baseline')
         if supplier_base != CUSTOMER_CORE or hashlib.sha256(CUSTOMER_CORE.read_bytes()).hexdigest() != CUSTOMER_CORE_SHA:
             raise ValueError('Expected the generic AXCF2152 customer supplier')
-        # Only the Modbus implementation and private state may change.
-        prefix = LOGIC + 'NG_Modbus.pou/'
-        st = (ROOT / 'src/NG_Modbus.st').read_text(encoding='utf-8')
-        if not st.startswith('FUNCTION_BLOCK NG_Modbus\n') or not st.rstrip().endswith('END_FUNCTION_BLOCK'):
-            raise ValueError('Unexpected NG_Modbus source')
-        variables, body = st.rstrip().removesuffix('END_FUNCTION_BLOCK').rsplit('END_VAR\n', 1)
-        variables = variables.removeprefix('FUNCTION_BLOCK NG_Modbus\n') + 'END_VAR\n'
-        if variables.split('\nVAR\n')[0] != read_text(files[prefix+'Variables.var']).split('\nVAR\n')[0]:
-            raise ValueError('Modbus interface changed')
-        files[prefix+'Variables.var'] = variables.encode()
-        files[prefix+'Code.st'] = body.encode()
+        from ng_common import stream_2152
+        for name, (variables, body) in stream_2152(files).items():
+            prefix = LOGIC + name + '.pou/'
+            if name == 'NG_Modbus':
+                files[prefix+'Variables.var'] = variables.encode()
+            files[prefix+'Code.st'] = body.encode()
     sources, version = library_sources(files, registered_logs, profile)
     if stream_revision:
         files, sources, version = customer_stream_sources(files, sources, version)

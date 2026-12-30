@@ -1,0 +1,938 @@
+{
+  "package_change_authorized": false,
+  "historical": {
+    "D:/work/code/PLCnext-Engineer/projects/libraries/AXCF2152-2.2.9/NG_Core.pcwlx": {
+      "sha256": "a8ba0f3fde30b8fe3ba24c99e14bb3ddc0812f215018b104d517977540048108",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/customer/AXCF1252-2.2.12/NG_Core.pcwlx": {
+      "sha256": "de6f3adcfed517cee8dda81cf966221f62e7bbc8e74fcfedcf3a52776de0edc6",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/customer/AXCF2152-2.2.12/NG_Core.pcwlx": {
+      "sha256": "7cd501d776181f5058b50c35212766f5a00060bb4d3311f45f22dd830968bc34",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/NG/2.2.15/NG_Core.pcwlx": {
+      "sha256": "0a705d5e612c7661f1fa26528358316a48652fc558f485934c00ec491cbf5672",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.16/NG_Core.pcwlx": {
+      "sha256": "5b3c20e015d0113fb674f381535b6c7e117954df965ded3b4a8e1e1f9453d69a",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.17/NG_Core.pcwlx": {
+      "sha256": "55e3c795852694a0d667a57cf460c2b1806b2e651b5027fa6fe8e3727085a9f5",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.18/NG_Core.pcwlx": {
+      "sha256": "a3aaa2605a339fd63a65284d6885c56da76e9e3b6f73354bad4a2324edf5bc46",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.16/NG_Core.pcwlx": {
+      "sha256": "02b970f46aac2dd72b0c22e3bf4a4ef69fe2cfb8850619a9bc10ffb58f710d2f",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.18/NG_Core.pcwlx": {
+      "sha256": "a6f856da3935c7f588eb4b595226fb9048707fd0c3fb36e6fe482b86efcf6fec",
+      "batch": {
+        "short": [
+          2,
+          1,
+          true,
+          0,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      },
+      "snapshot": {
+        "MessageId='other'": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.16-dev.13c6b79c8f8b4430/project.pcwex": {
+      "sha256": "2a3111367a8bd1ebdb6082b00fa8f337f34ccbd77807477dab90b3dcba858ffc",
+      "batch": {
+        "short": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.16-dev.9e9503f766e43fe0/project.pcwex": {
+      "sha256": "1b8dabb01d3e5292d3151e431accdd7609486739584dec1639da89039da322d7",
+      "batch": {
+        "short": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ],
+        "duplicate": [
+          0,
+          1,
+          true,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex": {
+      "sha256": "6b5d12f4fd07e125bd39fdd2cc70f0b9ba684081a958681dc33044316ad62cbd",
+      "batch": {
+        "short": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "duplicate": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "generation": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "configGeneration": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "state": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "mixed": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "index": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "zero": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "slot": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "count": [
+          65,
+          2,
+          true,
+          0,
+          0
+        ],
+        "owned": [
+          2,
+          1,
+          true,
+          0,
+          0
+        ],
+        "lateDuplicate": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ],
+        "lateGeneration": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex": {
+      "sha256": "ad571278ba7aa1a95c6ed49f71fecb25329c9716dbd38b95ea3675eb193a79b3",
+      "batch": {
+        "short": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "duplicate": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "generation": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "configGeneration": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "state": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "mixed": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "index": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "zero": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "slot": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "count": [
+          65,
+          2,
+          true,
+          0,
+          0
+        ],
+        "owned": [
+          2,
+          1,
+          true,
+          0,
+          0
+        ],
+        "lateDuplicate": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ],
+        "lateGeneration": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ]
+      },
+      "heartbeat": "native-0.8.11-dev.163518b356f7dd7d",
+      "snapshot": {
+        "MessageId='other'": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      "prior_negatives": 30
+    },
+    "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex": {
+      "sha256": "7530b55f61b73f0840143925eff7e56b9fb505938369d64497f7bef05724b33e",
+      "batch": {
+        "short": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "duplicate": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "generation": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "configGeneration": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "state": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "mixed": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "index": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "zero": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "slot": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "count": [
+          65,
+          2,
+          true,
+          0,
+          0
+        ],
+        "owned": [
+          2,
+          1,
+          true,
+          0,
+          0
+        ],
+        "lateDuplicate": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ],
+        "lateGeneration": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ]
+      }
+    },
+    "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex": {
+      "sha256": "a8d9af6377d60c7acb3a217503909e92192b08e52f876afa5b3472de78ac0fcd",
+      "batch": {
+        "short": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "duplicate": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "generation": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "configGeneration": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "state": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "mixed": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "index": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "zero": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "slot": [
+          2,
+          2,
+          true,
+          0,
+          0
+        ],
+        "count": [
+          65,
+          2,
+          true,
+          0,
+          0
+        ],
+        "owned": [
+          2,
+          1,
+          true,
+          0,
+          0
+        ],
+        "lateDuplicate": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ],
+        "lateGeneration": [
+          64,
+          64,
+          true,
+          0,
+          0
+        ]
+      },
+      "heartbeat": "native-0.8.11-dev.e4f4712c82427b4f",
+      "snapshot": {
+        "MessageId='other'": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "MessageId=''": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "Version=46": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "enabled=True": [
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      "prior_negatives": 30
+    }
+  },
+  "builds": {
+    "2152": {
+      "job_id": "0bdfffa276664ce486a54c717d6169db",
+      "project_id": "0cbf59f875204cea94cd0b0eca63d535",
+      "build_mode": "cold",
+      "compiled": true,
+      "pou_count": 67,
+      "iec_model_rebuilt_from_sources": true,
+      "whole_project_rebuilt_from_pcwex": false,
+      "cache_assisted": false,
+      "ast_seed_used": false,
+      "controller_connected": false,
+      "controller_downloaded": false,
+      "deployable": false,
+      "files": {
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/StandaloneInput.pcwex": "f32083166292ced31c6590fc4b4848cbbe4ffb8b01d011485f3b9c352e9f2001",
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedCore.pcwex": "ad571278ba7aa1a95c6ed49f71fecb25329c9716dbd38b95ea3675eb193a79b3",
+        "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex": "6b5d12f4fd07e125bd39fdd2cc70f0b9ba684081a958681dc33044316ad62cbd",
+        "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/release.json": "2cf8c5b6348b5aab69328dec56cfbf2b6cd075bfbbd9185582f41777dafca7f1",
+        "D:/PLCnext-MCP-Workspace/0cbf59f875204cea94cd0b0eca63d535/revision-0000.pcwex": "6b5d12f4fd07e125bd39fdd2cc70f0b9ba684081a958681dc33044316ad62cbd",
+        "D:/PLCnext-MCP-Workspace/0cbf59f875204cea94cd0b0eca63d535/builds/0bdfffa276664ce486a54c717d6169db/result.json": "587d18edcb87da82eff2a1d340d37553710a426028a94da276bc40bba5900f6d",
+        "D:/PLCnext-MCP-Workspace/0cbf59f875204cea94cd0b0eca63d535/builds/0bdfffa276664ce486a54c717d6169db/generated/RES_23CA7F267545404C9FED5DC977A6399F.img": "25484808b98b44019132bd75cb6ad4691dbd709e38dbd861bb0a9b5565577ff7"
+      }
+    },
+    "1252": {
+      "job_id": "1969ef8d653848e5af0df6037694d146",
+      "project_id": "3ffa0d0d681e43a5a65e7074a3a78add",
+      "build_mode": "cold",
+      "compiled": true,
+      "pou_count": 66,
+      "iec_model_rebuilt_from_sources": true,
+      "whole_project_rebuilt_from_pcwex": false,
+      "cache_assisted": false,
+      "ast_seed_used": false,
+      "controller_connected": false,
+      "controller_downloaded": false,
+      "deployable": false,
+      "files": {
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/StandaloneInput.pcwex": "d152ad409e728e896ad63257cefc26e6b453be17f16ead5e4fa6454588a2e195",
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedCore.pcwex": "a8d9af6377d60c7acb3a217503909e92192b08e52f876afa5b3472de78ac0fcd",
+        "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex": "7530b55f61b73f0840143925eff7e56b9fb505938369d64497f7bef05724b33e",
+        "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/release.json": "de805eab8a05ebe17ea62f82ea2ec80381ddd588d8fef88345fb10efd5b22eff",
+        "D:/PLCnext-MCP-Workspace/3ffa0d0d681e43a5a65e7074a3a78add/revision-0000.pcwex": "7530b55f61b73f0840143925eff7e56b9fb505938369d64497f7bef05724b33e",
+        "D:/PLCnext-MCP-Workspace/3ffa0d0d681e43a5a65e7074a3a78add/builds/1969ef8d653848e5af0df6037694d146/result.json": "5dce5f92701f23fe77350a7970d26e3ff0e1f1e18aba539b205a212758c463c0",
+        "D:/PLCnext-MCP-Workspace/3ffa0d0d681e43a5a65e7074a3a78add/builds/1969ef8d653848e5af0df6037694d146/generated/RES_08B266341F274C00A5C0D8AAD0A61CD2.img": "3dc2043fa2c8162a82f57fd0b7a691700845c683393b7c9d74f78c9a7e4811a7"
+      }
+    }
+  }
+}

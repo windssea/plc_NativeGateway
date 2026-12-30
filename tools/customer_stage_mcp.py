@@ -85,15 +85,34 @@ def project_customer_prepare_offline(key:str)->dict:
     return dict(path=str(dest),version=version,sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
 
 @mcp.tool()
+def project_customer_common_inputs(route: str) -> dict:
+    """Return detached shared IEC worksheets for a pinned Core supplier. No signing or writes."""
+    from ng_common import SUPPLIERS, LOGIC, development_inputs, sources
+    if route not in SUPPLIERS:
+        raise ValueError('Select P4, P6 or P6-ext explicitly')
+    changes = development_inputs(route, sources())
+    return dict(route=route, supplier_sha256=SUPPLIERS[route][0],
+                worksheets={LOGIC+name+'.pou/Worksheet_1.st':code+'\n' for name,code in changes.items()})
+
+
+@mcp.tool()
 def project_customer_pair(component:str,folder:str,model:str="2152",stream_revision:bool=False,
                           vendor_path:str="")->dict:
     """Stage unsigned inputs in release order, never edit released libraries."""
     from xml.etree import ElementTree as ET
     dest=Path(folder).resolve()
-    if component not in ('Core','Panel','Host'):
-        raise ValueError(component)
     if model not in ('1252','2152'):
         raise ValueError(model)
+    import ng_2216
+    if dest in [ng_2216.folder(k) for k in ng_2216.ROUTES]:
+        if not dest.name.startswith('AXCF'+model+'-'):
+            raise ValueError('Wrong controller for reviewed native release')
+        if stream_revision or vendor_path:
+            raise ValueError('Use the pinned supplier profile')
+        key, = [k for k in ng_2216.ROUTES if dest==ng_2216.folder(k)]
+        return ng_2216.stage(key, component)
+    if component not in ('Core','Panel','Host'):
+        raise ValueError(component)
     if stream_revision:
         if model != '2152':
             raise ValueError('Stream revision requires AXCF2152')

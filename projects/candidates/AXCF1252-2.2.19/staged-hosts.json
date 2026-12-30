@@ -1,0 +1,26 @@
+{
+  "AgentStarter.pcwex": {
+    "source": "D:/work/code/PLCnext-Engineer/projects/candidates/NG-2218-native-crc/AXCF1252/AgentStarter.pcwex",
+    "source_sha256": "b4fc16f2c81cf543eb73019d5dfb040f1eee9ff766cbc04681ccb5b2a4b67376",
+    "staged": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/AgentStarter.pcwex",
+    "sha256": "b3c4379f1aa80578f109204439a7cc87e66ac13a6b22235fb434dfa0da03b917",
+    "AgentVersion": "native-0.8.11-dev.e4f4712c82427b4f",
+    "changed": [
+      "PROJECT/Logical%20Elements/Main.pou/Code.st",
+      "PROJECT/PROJECT.proj"
+    ],
+    "build_marker_stamped": false
+  },
+  "CustomerHost.pcwex": {
+    "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.18/CustomerHost.pcwex",
+    "source_sha256": "4b0b5fcb96caf432391cc0ef533e37aec963bab3fc6eac9a66c60793e029f992",
+    "staged": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/CustomerHost.pcwex",
+    "sha256": "4ac6b48babd2a69c53b88ec88eec630fb5446cb4041cca80b5cf7fbd0c12de10",
+    "AgentVersion": "native-0.8.11-dev.e4f4712c82427b4f",
+    "changed": [
+      "PROJECT/Logical%20Elements/Main.pou/Code.st",
+      "PROJECT/PROJECT.proj"
+    ],
+    "build_marker_stamped": false
+  }
+}

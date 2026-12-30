@@ -1,0 +1,35 @@
+{
+  "NativeGateway.pcwex": {
+    "source": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.11-dev.d5a632e443479893/project.pcwex",
+    "source_sha256": "681fb416faf5a675163071e9c0b57e1805291ade2668cbe093381e85e396745f",
+    "staged": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/NativeGateway.pcwex",
+    "sha256": "2f1b17f9ae137f6c4013619a3714baf57da6dbcb8a24eac672bc1a9efb28e4ea",
+    "AgentVersion": "native-0.8.11-dev.163518b356f7dd7d",
+    "changed": [
+      "PROJECT/PROJECT.proj"
+    ],
+    "build_marker_stamped": false
+  },
+  "AgentStarter.pcwex": {
+    "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/AgentStarter.pcwex",
+    "source_sha256": "c97489d2513fe9faa610d5a35723ef997373dcc8d910678449eefeff54d6c7b5",
+    "staged": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/AgentStarter.pcwex",
+    "sha256": "83ec9e8b63c7423aa30db4781aacba980b5e6518271f0a29674dc14a5b001e4e",
+    "AgentVersion": "native-0.8.11-dev.163518b356f7dd7d",
+    "changed": [
+      "PROJECT/PROJECT.proj"
+    ],
+    "build_marker_stamped": false
+  },
+  "CustomerHost.pcwex": {
+    "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/CustomerHost.pcwex",
+    "source_sha256": "7ff3492aecc059412d765eac57d88a0d9c32605350b9faca4a66ec887b3e6d54",
+    "staged": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/CustomerHost.pcwex",
+    "sha256": "70a35868d631b30070369fac5f6c3f1f60581da8fa2db70830631708705b2028",
+    "AgentVersion": "native-0.8.11-dev.163518b356f7dd7d",
+    "changed": [
+      "PROJECT/PROJECT.proj"
+    ],
+    "build_marker_stamped": false
+  }
+}

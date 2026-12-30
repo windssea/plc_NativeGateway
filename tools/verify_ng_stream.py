@@ -25,6 +25,12 @@ def check_candidate(candidate, harness):
             'Customer baseline changed')
     original = read_archive(CUSTOMER_CORE)
     allowed = {CORE+'Worksheet_1.st', METER+'Variables.var', METER+'Worksheet_1.st'}
+    from ng_common import A4, sources
+    source = sources()
+    for name in A4:
+        key = LOGIC+name+'.pou/Worksheet_1.st'
+        require(read_text(candidate[key]) == source[name][1], 'Shared source drift: '+name)
+        allowed.add(key)
     require(candidate.keys() == original.keys() and
             {k for k in candidate if candidate[k] != original[k]} == allowed,
             'Unexpected supplier changes')
@@ -102,6 +108,10 @@ def check_host(folder, candidate, coexist=False):
 
 
 def check_reissued(folder, host):
+    import ng_2216
+    for key in ng_2216.ROUTES:
+        if folder.resolve()==ng_2216.folder(key):
+            return ng_2216.verify_pair(key,host)[0]
     candidate = read_archive(folder/'NG_Core_Supplier.pcwex')
     version = check_candidate(candidate, read_archive(folder/'compile-carrier.pcwex'))
     core = read_archive(folder/'NG_Core.pcwlx')
@@ -112,7 +122,7 @@ def check_reissued(folder, host):
             'Reissued Core types differ')
     def release(lib):
         value = ET.fromstring(lib['@ReleaseMixedData@.xml']).findtext('.//LibraryVersion')
-        require(value and value not in {'2.2.10', '2.2.12', '2.2.14'}, 'New pair version required')
+        require(value and value not in {'2.2.10', '2.2.12', '2.2.14', '2.2.15'}, 'New pair version required')
         return value
     number = release(core)
     if host:

@@ -1,0 +1,64 @@
+{
+  "project": "9007953bc76904056e9821ef6c1445b3bc2d85592ca796969c16dc3983c11545",
+  "inventory": "60085a84dda53d7e3f220fc9ff0f7122ef9122a478271eb6a93ccff354102834",
+  "screenshots": [
+    {
+      "name": "Agent.png",
+      "sha256": "e1ad873328dd8f93ab2a073527fa1cb335860d143f2d4cd89462ed745122138b",
+      "size": [
+        1380,
+        739
+      ]
+    },
+    {
+      "name": "Agent-refresh.png",
+      "sha256": "601e2330345778809c28b17b1525aa062f17511cf50583c26b85be9e9c6f5170",
+      "size": [
+        1380,
+        739
+      ]
+    },
+    {
+      "name": "Gateway.png",
+      "sha256": "df62d02a0f3b2893fc343b97521c2bbf76e7f891c8b7499cedb178fc9eedb379",
+      "size": [
+        1380,
+        739
+      ]
+    },
+    {
+      "name": "Gateway-return.png",
+      "sha256": "b85992f087160250a1157c0481b06f10b7eaf522806f2dd356ade9dbfdbe5e50",
+      "size": [
+        1380,
+        739
+      ]
+    }
+  ],
+  "page": "Agent",
+  "panel": "NG_GatewayPanel",
+  "title": [
+    244,
+    15,
+    248,
+    38
+  ],
+  "OpenHome": [
+    370,
+    13,
+    108,
+    36
+  ],
+  "intersection": [
+    370,
+    15,
+    108,
+    34
+  ],
+  "newOpenHome": [
+    1140,
+    1012,
+    108,
+    36
+  ]
+}

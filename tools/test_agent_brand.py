@@ -61,10 +61,24 @@ class AgentBrandTests(unittest.TestCase):
     def test_display_translations_keep_existing_input_keys(self):
         path = ROOT / 'src' / 'NG_UiText.st'
         source = path.read_bytes()
-        self.assertEqual(agent_brand.brand_ui_text(source), source)
+        expected = source
+        for key, message in (
+            ("Waiting for initial Hub configuration. Existing local acquisition is retained.",
+             "Reporting paused. No Hub baseline. Verify gateway and first configuration."),
+            ("Local changes active. Acquisition continues; Hub data reporting is paused.",
+             "Local edits paused reporting. Hub version 0. Check gateway, version and message ID."),
+            ("Local maintenance active. Hub configuration is locked until you return ownership.",
+             "Local control. Names and timeouts are field settings. Manage aliases in Hub."),
+        ):
+            prefix = f"Value='{key}' THEN NG_UiText:="
+            original = f'{prefix}"{message}";'.encode()
+            self.assertEqual(source.count(original), 1)
+            display = message.replace('Hub', 'IoT Hub')
+            expected = expected.replace(original, f'{prefix}"{display}";'.encode())
+        branded = agent_brand.brand_ui_text(source)
+        self.assertEqual(branded, expected)
+        self.assertEqual(agent_brand.brand_ui_text(branded), branded)
         self.assertIn(b'Value=\'HUB_MANAGED\' THEN NG_UiText:="IoT Hub managed";', source)
-        self.assertIn(b"Value='Local maintenance active. Hub configuration is locked", source)
-        self.assertIn(b'NG_UiText:="Local maintenance active. IoT Hub configuration is locked', source)
 
     def test_guides_embed_exact_master_assets_for_offline_reading(self):
         for page in (ROOT / 'docs' / 'guide-229').glob('*.html'):

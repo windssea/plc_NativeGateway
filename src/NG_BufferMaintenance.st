@@ -130,7 +130,7 @@ FOR n:=1 TO 64 DO
         (* Under a hard full-pool fence even terminal evidence must yield to
            new capture. Preserve the cumulative U/I fact and gap, explicitly
            mark evidence pruning rather than reject a fresh cohort silently. *)
-        IF pressure AND (q>=4) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
+        IF pressure AND (q>=4) AND (Buffer.BatchOwners[oldestSlot].State=0) THEN Prune(Index:=Buffer.TerminalIndex,Buffer:=Buffer); END_IF;
         RETURN;
     ELSE EXIT; END_IF;
 END_FOR;

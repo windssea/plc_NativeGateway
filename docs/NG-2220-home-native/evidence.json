@@ -1,0 +1,980 @@
+{
+  "baseline": "D:/work/code/PLCnext-Engineer/docs/NG-2219-home-native/evidence.json",
+  "baseline_sha256": "b7deaccd16ae0205337afb0ea9b05f10fe8f1a68c5ccfbea5543dff079c2185c",
+  "hosts": [
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "release": "2.2.20",
+      "heartbeat": "native-0.8.11-dev.e4f4712c82427b4f",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/AgentStarter.pcwex",
+      "sha256": "bfb53fc6ab25dd85579c2406dea83767f825c56c2d0490849433f041818e3a02",
+      "source_crc32": 2227380850,
+      "crc": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~8@binary/LastBuild.crc.json",
+      "crc_sha256": "0a7189ddc4fe29e22bca62e7d57d84c73bb088cf8833b4f2d73fcb4857931a47",
+      "ast_sha256": "85fdf62e8167323476d335210708706353df0b09c56925d7435e5638ca2126b6",
+      "verified_inputs": {
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axiocontrol.pcwlx": {
+          "crc32": 970568849,
+          "sha256": "a29d3b2dd6a8214a43a7e30aed3ff57be28ded883684dc365507108454d5d338",
+          "bytes": 4774168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axioline F Profinet.pcwlx": {
+          "crc32": 137368847,
+          "sha256": "3bec0cfba6d5380e8d1c73032bb835eb9f06381060c0a86f0a658043635b4f86",
+          "bytes": 2731913
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Extended.pcwlx": {
+          "crc32": 178085678,
+          "sha256": "4d7454c48b662dab347d818edb474d72ac4bbe3581b2654c8f4c509ecc4e63d3",
+          "bytes": 99609
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Generic Ethernet.pcwlx": {
+          "crc32": 2829287460,
+          "sha256": "0d4712fdb867f359822ee858ec09b43a9126927798f2083b40a58fda1110d2e7",
+          "bytes": 36898
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/HMI Standard.pcwlx": {
+          "crc32": 2009103609,
+          "sha256": "7e74c8fe27d339077ec6076b97d1e42efd885f8992f83c2b3f134f9e779ec0d6",
+          "bytes": 233168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/IEC 61131-3.pxclx": {
+          "crc32": 29554887,
+          "sha256": "d5452301d9cafe6fb25efcddb421d844ff0c81f70ec657d72c7d604652d6bcbd",
+          "bytes": 165327
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Inline Profinet.pcwlx": {
+          "crc32": 2446799624,
+          "sha256": "627ba94668903037bfd41fac87e4fbe2a60d72e03903e2b40f29988d864549b2",
+          "bytes": 1727624
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Safety IEC 61131-3.pcwlx": {
+          "crc32": 2011279744,
+          "sha256": "bac091e9fb1e3bfcbc5f7ad51f5bc4fc3cf1b4c463553f6b8f9e27ce92f07ffc",
+          "bytes": 320542
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/Libraries/PLCnext Controller.pcwlx": {
+          "crc32": 1809631508,
+          "sha256": "6871db126a070a324c427cafefa5c7c88d2d12ff00c6049d346ec543d304079d",
+          "bytes": 258755
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/AgentStarter.pcwex": {
+          "crc32": 2227380850,
+          "sha256": "bfb53fc6ab25dd85579c2406dea83767f825c56c2d0490849433f041818e3a02",
+          "bytes": 72204
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/IIoT_Library.pcwlx": {
+          "crc32": 3244571460,
+          "sha256": "aa1f8b047d28c5211bb46da0c5739debe76931108c1cb51831e981399afa4b77",
+          "bytes": 41069246
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/NG_Core.pcwlx": {
+          "crc32": 3236407570,
+          "sha256": "c5f066884098b90118e11fe899b4e9d53290b9385c35647dba30d00656e7dd5c",
+          "bytes": 328592
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/NG_HMI.pcwlx": {
+          "crc32": 3616089310,
+          "sha256": "9bba5dda5642a9e1780899c3cf675615e0ef92e766fd5501c0110c23c3101dd6",
+          "bytes": 93011
+        }
+      },
+      "verified_native_outputs": {
+        "binary": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~8@binary",
+        "hmi": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~8@binary/RES_08B266341F274C00A5C0D8AAD0A61CD2/HMI",
+        "hmi_files": 35,
+        "hmi_inventory": "375bf2b980b37bdf64b8c9edd6047706619774e75dc638e4cda34aa92ce323ca",
+        "hmi_sha256": {
+          "index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "ehmi/application.variables.json": "958d8b9c87637d4d5c9e8ef2b980b1951e81ea035ab9aa4a132a898a6def50ff",
+          "ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "ehmi/data.dictionary.json": "e73e144865d34674e630bdb5d826de8e206816dae015ac8245ffc6c843a882a0",
+          "ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "ehmi/home.json": "abd7c5882bb530324bd15bb90914ff32840ff03093121d7f95b0d8369bbe3cba",
+          "ehmi/home.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "ehmi/homeModule.js": "9edefc6832140cbfdedeba13013dc679f5db14f088e08c70bc677878531e3e34",
+          "ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "ehmi/languages-static.dictionary.json": "3aa20d15346899468860cb032ad4f3d670ae56faa3fe9d049ef915d07ce4936a",
+          "ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "ehmi/login.json": "e279613beae3cc61796b7abc5f0f9f6aee79209ce2a8ac1e4f2e1a470602106d",
+          "ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "ehmi/loginModule.js": "78aa4c0f4a94c95021060517bbc2f8da36174530701f73b0e3f8682c7c503db1",
+          "ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "ehmi/project.checksum-full.json": "e4668f29a1ac12c213229738f34e5d990814c5b54df9f7a1286bd0effd60f187",
+          "ehmi/project.checksum.json": "8eea57bb5d89d4f7c260ba34c3479fe9065481bda0c716a963aa07041421715b",
+          "ehmi/project.json": "02b4aa4098900cb27a61ba5b80196cfa9c67d79166a37b2351090781e3fbea66",
+          "ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "ehmi/type.dictionary.json": "87400e5f136e786a55b939eafd3d0ab2500576307da8ec8c921bfebf9917ef03",
+          "ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279"
+        },
+        "pcwe": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~8@binary/RES_08B266341F274C00A5C0D8AAD0A61CD2/Configuration/Projects/PCWE",
+        "pcwe_files": 50,
+        "pcwe_inventory": "e6d13e25bf6c4030c0f02afcd8bbef0c77d569d91bc44e0b963214fff3584624",
+        "pcwe_file_hashes_verified": true,
+        "pcwe_overall": "unknown_order",
+        "pcwe_sha256": {
+          "Libraries.crc": "e0109aae9c3596152e246314da612b4a283c8aa755840d77a5be5b0775379482",
+          "PCWE.manifest.config": "3def127ff10554317eb5110e05518511cb67e5a6b58d8b3d64963228be5715dc",
+          "PCWE.software-package-manifest.json": "1b902552558fb2be3af15af446ed96873387a3e690926e732eca206f55196e3e",
+          "Io/Arp.Io.PnC/controller.tic": "a8da98a4ddaae6b9bbe52be008b0588ec809d3c6aafe62a294d5d9a6dcde54f9",
+          "Io/Arp.Io.PnC/links.xml": "5ca0d15a5665561d9d8f76f68d2db1195faaebad9ea6c43eab7c8562ed49d7e9",
+          "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db": "dcad0d964038f310b42d66fec4af7f37ed142a53a8c62c549afc3777d6e9cee5",
+          "Io/Arp.Io.PnC/Tic.crc": "eceb165d45353946d87121cbbe1b0410a3ece9a42208e627de6b536580232abe",
+          "Plc/Domain/pcwe.plc.config": "c90310b98be431797950fbc3fc9d4e24163fadfea8c84e2e97866cc1541f398b",
+          "Plc/Eclr/eCLR.img": "2299fce6f2372077704723f1e8955757c8cddb96ee474590e32b7ffa2e367264",
+          "Plc/Esm/PCWE.esm.config": "c1e5033091debc30b9e1c02aff5159fea43c7cab07587016515b460221f8f447",
+          "Plc/Gds/PCWE.gds.config": "405379d1071255f20f06b3147e0d54ae5682522804ed306873183076b8826e69",
+          "Plc/Plm/pcwe.plm.config": "6058767c5dd6ddbcbe80c274c41b6f35479483ffc4af2bca8aab0168bab66ecd",
+          "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so": "ef3368fd22f391940ab88f7e770551d08d106a6b0ab657d6b4e090ab5a42f3ed",
+          "Services/Ehmi/index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "Services/OpcUA/PCWE.opcua.config": "53324177bf621aa9e5fb523bd3e8445114fb5fa379e8e9af481aae2e00676a64",
+          "Services/Ehmi/ehmi/application.variables.json": "958d8b9c87637d4d5c9e8ef2b980b1951e81ea035ab9aa4a132a898a6def50ff",
+          "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "Services/Ehmi/ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "Services/Ehmi/ehmi/data.dictionary.json": "e73e144865d34674e630bdb5d826de8e206816dae015ac8245ffc6c843a882a0",
+          "Services/Ehmi/ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "Services/Ehmi/ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "Services/Ehmi/ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "Services/Ehmi/ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "Services/Ehmi/ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "Services/Ehmi/ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "Services/Ehmi/ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "Services/Ehmi/ehmi/home.json": "abd7c5882bb530324bd15bb90914ff32840ff03093121d7f95b0d8369bbe3cba",
+          "Services/Ehmi/ehmi/home.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "Services/Ehmi/ehmi/homeModule.js": "9edefc6832140cbfdedeba13013dc679f5db14f088e08c70bc677878531e3e34",
+          "Services/Ehmi/ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "Services/Ehmi/ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "Services/Ehmi/ehmi/languages-static.dictionary.json": "3aa20d15346899468860cb032ad4f3d670ae56faa3fe9d049ef915d07ce4936a",
+          "Services/Ehmi/ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "Services/Ehmi/ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "Services/Ehmi/ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "Services/Ehmi/ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "Services/Ehmi/ehmi/login.json": "e279613beae3cc61796b7abc5f0f9f6aee79209ce2a8ac1e4f2e1a470602106d",
+          "Services/Ehmi/ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "Services/Ehmi/ehmi/loginModule.js": "78aa4c0f4a94c95021060517bbc2f8da36174530701f73b0e3f8682c7c503db1",
+          "Services/Ehmi/ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "Services/Ehmi/ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "Services/Ehmi/ehmi/project.checksum-full.json": "e4668f29a1ac12c213229738f34e5d990814c5b54df9f7a1286bd0effd60f187",
+          "Services/Ehmi/ehmi/project.checksum.json": "8eea57bb5d89d4f7c260ba34c3479fe9065481bda0c716a963aa07041421715b",
+          "Services/Ehmi/ehmi/project.json": "02b4aa4098900cb27a61ba5b80196cfa9c67d79166a37b2351090781e3fbea66",
+          "Services/Ehmi/ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "Services/Ehmi/ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "Services/Ehmi/ehmi/type.dictionary.json": "87400e5f136e786a55b939eafd3d0ab2500576307da8ec8c921bfebf9917ef03",
+          "Services/Ehmi/ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "Services/Ehmi/ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279",
+          "Services/OpcUA/Modules/Client/client.module.config": "fdd5fbdac9304ca0e6e57c794d8730cee2a070523e47f84e4cadfac48e33cd58"
+        }
+      },
+      "engineer": "PLCnext Engineer 2026.0 Rebuild MSG_GEN0024",
+      "errors": 0,
+      "warnings": 0,
+      "home": "home.json",
+      "authentication_protocol": 2,
+      "access_rights": 2,
+      "hmi_delta": [
+        "ehmi/languages-static.dictionary.json",
+        "ehmi/ng_gatewaypanel.json",
+        "ehmi/project.checksum-full.json",
+        "ehmi/project.checksum.json"
+      ],
+      "pcwe_delta": [
+        "Libraries.crc",
+        "PCWE.manifest.config",
+        "PCWE.software-package-manifest.json",
+        "Plc/Eclr/eCLR.img",
+        "Services/Ehmi/ehmi/languages-static.dictionary.json",
+        "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+        "Services/Ehmi/ehmi/project.checksum-full.json",
+        "Services/Ehmi/ehmi/project.checksum.json"
+      ],
+      "core_release": "2.2.19",
+      "timing_ns": [
+        20000000,
+        500000000
+      ],
+      "panel": {
+        "home": "home.json",
+        "protocol": 2,
+        "port": 443,
+        "objects": 509,
+        "bindings": 80,
+        "writable": {
+          "GW_Nav": "INT",
+          "GW_RemoveDevice": "BOOL",
+          "GW_RemovePoint": "BOOL",
+          "GW_SaveDevice": "BOOL",
+          "GW_SavePoint": "BOOL",
+          "HMI": "NG_Hmi",
+          "GW_Load": "BOOL",
+          "GW_LoadPoint": "BOOL",
+          "GW_Apply": "BOOL",
+          "GW_SaveBroker": "BOOL"
+        },
+        "pages": {
+          "Home": 1
+        }
+      },
+      "old_source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/AgentStarter.pcwex",
+      "old_sha256": "b3c4379f1aa80578f109204439a7cc87e66ac13a6b22235fb434dfa0da03b917",
+      "new_image_sha256": "2299fce6f2372077704723f1e8955757c8cddb96ee474590e32b7ffa2e367264"
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "release": "2.2.20",
+      "heartbeat": "native-0.8.11-dev.e4f4712c82427b4f",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/CustomerHost.pcwex",
+      "sha256": "81c4095dd61f9bddc35ca8261079ad389657228eec836ce5d9c62d36e1528f1d",
+      "source_crc32": 3991366739,
+      "crc": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~15@binary/LastBuild.crc.json",
+      "crc_sha256": "d17643cdfb61e5aee27d562f228fe5ea8edbafd86c9e20b5045bda710752dd49",
+      "ast_sha256": "93e744828f4ec778098efbf9e12cd7cd73f2682874e1c1b7b45588a45c64bd68",
+      "verified_inputs": {
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axiocontrol.pcwlx": {
+          "crc32": 970568849,
+          "sha256": "a29d3b2dd6a8214a43a7e30aed3ff57be28ded883684dc365507108454d5d338",
+          "bytes": 4774168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axioline F Profinet.pcwlx": {
+          "crc32": 137368847,
+          "sha256": "3bec0cfba6d5380e8d1c73032bb835eb9f06381060c0a86f0a658043635b4f86",
+          "bytes": 2731913
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Extended.pcwlx": {
+          "crc32": 178085678,
+          "sha256": "4d7454c48b662dab347d818edb474d72ac4bbe3581b2654c8f4c509ecc4e63d3",
+          "bytes": 99609
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Generic Ethernet.pcwlx": {
+          "crc32": 2829287460,
+          "sha256": "0d4712fdb867f359822ee858ec09b43a9126927798f2083b40a58fda1110d2e7",
+          "bytes": 36898
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/HMI Standard.pcwlx": {
+          "crc32": 2009103609,
+          "sha256": "7e74c8fe27d339077ec6076b97d1e42efd885f8992f83c2b3f134f9e779ec0d6",
+          "bytes": 233168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/IEC 61131-3.pxclx": {
+          "crc32": 29554887,
+          "sha256": "d5452301d9cafe6fb25efcddb421d844ff0c81f70ec657d72c7d604652d6bcbd",
+          "bytes": 165327
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Inline Profinet.pcwlx": {
+          "crc32": 2446799624,
+          "sha256": "627ba94668903037bfd41fac87e4fbe2a60d72e03903e2b40f29988d864549b2",
+          "bytes": 1727624
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Safety IEC 61131-3.pcwlx": {
+          "crc32": 2011279744,
+          "sha256": "bac091e9fb1e3bfcbc5f7ad51f5bc4fc3cf1b4c463553f6b8f9e27ce92f07ffc",
+          "bytes": 320542
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/Libraries/PLCnext Controller.pcwlx": {
+          "crc32": 1809631508,
+          "sha256": "6871db126a070a324c427cafefa5c7c88d2d12ff00c6049d346ec543d304079d",
+          "bytes": 258755
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/CustomerHost.pcwex": {
+          "crc32": 3991366739,
+          "sha256": "81c4095dd61f9bddc35ca8261079ad389657228eec836ce5d9c62d36e1528f1d",
+          "bytes": 167108
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/IIoT_Library.pcwlx": {
+          "crc32": 3244571460,
+          "sha256": "aa1f8b047d28c5211bb46da0c5739debe76931108c1cb51831e981399afa4b77",
+          "bytes": 41069246
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/NG_Core.pcwlx": {
+          "crc32": 3236407570,
+          "sha256": "c5f066884098b90118e11fe899b4e9d53290b9385c35647dba30d00656e7dd5c",
+          "bytes": 328592
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/NG_HMI.pcwlx": {
+          "crc32": 3616089310,
+          "sha256": "9bba5dda5642a9e1780899c3cf675615e0ef92e766fd5501c0110c23c3101dd6",
+          "bytes": 93011
+        }
+      },
+      "verified_native_outputs": {
+        "binary": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~15@binary",
+        "hmi": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~15@binary/RES_08B266341F274C00A5C0D8AAD0A61CD2/HMI",
+        "hmi_files": 48,
+        "hmi_inventory": "2342856c77184b4cfad3088be5e7a0fc00b9938be701f2bdb9a96a2395ec40ba",
+        "hmi_sha256": {
+          "index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "ehmi/application.json": "c2cec999fe829784f8cbc9769a5dfad6329e7cf5412eb837a3c0f23db0170cc7",
+          "ehmi/application.variables.json": "774ad88a0bc28a70772367f339a92807c9433d39f95629b98b04639bec954424",
+          "ehmi/applicationModule.js": "504e97a593549d3c0a0d3fb9f599a4cca3bf8654f210d74e5f745af66c6e1e23",
+          "ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "ehmi/data.dictionary.json": "67e144c53cce4a8e99563dbb9c9e6d0178060e843a3caaca8390590200696249",
+          "ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "ehmi/gateway.json": "edca6ed8da70fe9cb24d0df72ea22bb44994ff3f0328b200655eaeac110d3083",
+          "ehmi/gateway.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "ehmi/gatewayModule.js": "6a23e4b287444cfa21e6204fc20eedb193a435352f1c04aad72d19bf23a87059",
+          "ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "ehmi/hmi_homepage_16.png": "23df4a842fd024540c2a5c265f99385c5529fe1ffc8c810e1880210a0257bf86",
+          "ehmi/home.json": "14febe47c2acd967f2aaf48880a951976b06d1d77b43db069c2372e0f31ab8ea",
+          "ehmi/home.variables.json": "d4e129fe762a24bae869c48fae8dc9af8f0b7eba2eae5fb3e4989b7029228b23",
+          "ehmi/homeModule.js": "78c42fb8b5e2786ca04a9ee37c64cdfb76d00b03f9439a5a7f0482fd547f2ef9",
+          "ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "ehmi/languages-static.dictionary.json": "08c673b3aca5c5f589e41c9908c1f3313cacfb5007f0ac7b732ad45f18f897dc",
+          "ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "ehmi/login.json": "494cf9a05aaf3dfb89671dee3c7bef4db4f0d315eae23462f38efd0edb021c37",
+          "ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "ehmi/loginModule.js": "0954664a054d222c2dbde96436cc7206dd9feefc0fed19a3aaf90cf3aaab5f37",
+          "ehmi/navigatedown.png": "123e312a2f45ad99982b8162af1010dfc2dd732fb2cb53776a222c9615f8e751",
+          "ehmi/navigateleft.png": "44beb1ea2b2d87b1e299e25cd3d43be70fda7cc5c7ec5216f10e304f2607bae4",
+          "ehmi/navigateright.png": "137b8dbdb5f09d1cc367c9c13b0cbfa4b941ff7791bbb8ec727204eb6329d89a",
+          "ehmi/navigateup.png": "c5cf08d17a29266f3fe86523f1a9e7f9a2eea43449ea307ce30dbde2cf5b548f",
+          "ehmi/navigationbar.json": "5369e1b5aa19fe5860a556ec3d2f0851d2d443a9c7f3e1e8e6971c266c206ace",
+          "ehmi/navigationbarModule.js": "57764d5425a967414c76a1d781158ec3b35a32f1a9ca8e718c4fe92bf19ef773",
+          "ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "ehmi/project.checksum-full.json": "65e778248a2c6ff7cc96a012bb9a33bd54094613c70a88ae1c4b4459f4ac43fc",
+          "ehmi/project.checksum.json": "03c68ab8169577f206aafa35acfeaa69d3a42d469a629693d558cf46cd810700",
+          "ehmi/project.json": "0104bb558096a970fe622d86d5b7fd6d675f9263dc6dc2f034b6dda6379f3fbd",
+          "ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "ehmi/security_shield_16.bmp": "88039dc0c38c391f0804368c96e400b0aa125576be19804414692ac7946c827e",
+          "ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "ehmi/type.dictionary.json": "ae6c17c7788193ea44dcf06561ab0eae8e50050622779db28eccd00c1fe24f79",
+          "ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279"
+        },
+        "pcwe": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~15@binary/RES_08B266341F274C00A5C0D8AAD0A61CD2/Configuration/Projects/PCWE",
+        "pcwe_files": 63,
+        "pcwe_inventory": "fdce424ad0ea89abd0ee19758bc89ac23904d5f781b84e1b133006e5bbb117d0",
+        "pcwe_file_hashes_verified": true,
+        "pcwe_overall": "unknown_order",
+        "pcwe_sha256": {
+          "Libraries.crc": "e0109aae9c3596152e246314da612b4a283c8aa755840d77a5be5b0775379482",
+          "PCWE.manifest.config": "29eb70322adc25ea78003350e80b421fcf515a03824d051e548a495bf2b094af",
+          "PCWE.software-package-manifest.json": "5e96f502643126a1b61bc04d0c373c9c8752929eec1565ed0ad65794e4d6b976",
+          "Io/Arp.Io.PnC/controller.tic": "a8da98a4ddaae6b9bbe52be008b0588ec809d3c6aafe62a294d5d9a6dcde54f9",
+          "Io/Arp.Io.PnC/links.xml": "5ca0d15a5665561d9d8f76f68d2db1195faaebad9ea6c43eab7c8562ed49d7e9",
+          "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db": "dcad0d964038f310b42d66fec4af7f37ed142a53a8c62c549afc3777d6e9cee5",
+          "Io/Arp.Io.PnC/Tic.crc": "eceb165d45353946d87121cbbe1b0410a3ece9a42208e627de6b536580232abe",
+          "Plc/Domain/pcwe.plc.config": "fdb4c412c05af9dbed5cbb0810abf7722835513a24ffbafbdafaa935c597d50a",
+          "Plc/Eclr/eCLR.img": "c2708231101116d91295640e844d57aa8725984d43c1a8d2504e7df9cfc0c34e",
+          "Plc/Esm/PCWE.esm.config": "c1e5033091debc30b9e1c02aff5159fea43c7cab07587016515b460221f8f447",
+          "Plc/Gds/PCWE.gds.config": "405379d1071255f20f06b3147e0d54ae5682522804ed306873183076b8826e69",
+          "Plc/Plm/pcwe.plm.config": "6058767c5dd6ddbcbe80c274c41b6f35479483ffc4af2bca8aab0168bab66ecd",
+          "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so": "ef3368fd22f391940ab88f7e770551d08d106a6b0ab657d6b4e090ab5a42f3ed",
+          "Services/Ehmi/index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "Services/OpcUA/PCWE.opcua.config": "53324177bf621aa9e5fb523bd3e8445114fb5fa379e8e9af481aae2e00676a64",
+          "Services/Ehmi/ehmi/application.json": "c2cec999fe829784f8cbc9769a5dfad6329e7cf5412eb837a3c0f23db0170cc7",
+          "Services/Ehmi/ehmi/application.variables.json": "774ad88a0bc28a70772367f339a92807c9433d39f95629b98b04639bec954424",
+          "Services/Ehmi/ehmi/applicationModule.js": "504e97a593549d3c0a0d3fb9f599a4cca3bf8654f210d74e5f745af66c6e1e23",
+          "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "Services/Ehmi/ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "Services/Ehmi/ehmi/data.dictionary.json": "67e144c53cce4a8e99563dbb9c9e6d0178060e843a3caaca8390590200696249",
+          "Services/Ehmi/ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "Services/Ehmi/ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "Services/Ehmi/ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "Services/Ehmi/ehmi/gateway.json": "edca6ed8da70fe9cb24d0df72ea22bb44994ff3f0328b200655eaeac110d3083",
+          "Services/Ehmi/ehmi/gateway.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "Services/Ehmi/ehmi/gatewayModule.js": "6a23e4b287444cfa21e6204fc20eedb193a435352f1c04aad72d19bf23a87059",
+          "Services/Ehmi/ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "Services/Ehmi/ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "Services/Ehmi/ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "Services/Ehmi/ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "Services/Ehmi/ehmi/hmi_homepage_16.png": "23df4a842fd024540c2a5c265f99385c5529fe1ffc8c810e1880210a0257bf86",
+          "Services/Ehmi/ehmi/home.json": "14febe47c2acd967f2aaf48880a951976b06d1d77b43db069c2372e0f31ab8ea",
+          "Services/Ehmi/ehmi/home.variables.json": "d4e129fe762a24bae869c48fae8dc9af8f0b7eba2eae5fb3e4989b7029228b23",
+          "Services/Ehmi/ehmi/homeModule.js": "78c42fb8b5e2786ca04a9ee37c64cdfb76d00b03f9439a5a7f0482fd547f2ef9",
+          "Services/Ehmi/ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "Services/Ehmi/ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "Services/Ehmi/ehmi/languages-static.dictionary.json": "08c673b3aca5c5f589e41c9908c1f3313cacfb5007f0ac7b732ad45f18f897dc",
+          "Services/Ehmi/ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "Services/Ehmi/ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "Services/Ehmi/ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "Services/Ehmi/ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "Services/Ehmi/ehmi/login.json": "494cf9a05aaf3dfb89671dee3c7bef4db4f0d315eae23462f38efd0edb021c37",
+          "Services/Ehmi/ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "Services/Ehmi/ehmi/loginModule.js": "0954664a054d222c2dbde96436cc7206dd9feefc0fed19a3aaf90cf3aaab5f37",
+          "Services/Ehmi/ehmi/navigatedown.png": "123e312a2f45ad99982b8162af1010dfc2dd732fb2cb53776a222c9615f8e751",
+          "Services/Ehmi/ehmi/navigateleft.png": "44beb1ea2b2d87b1e299e25cd3d43be70fda7cc5c7ec5216f10e304f2607bae4",
+          "Services/Ehmi/ehmi/navigateright.png": "137b8dbdb5f09d1cc367c9c13b0cbfa4b941ff7791bbb8ec727204eb6329d89a",
+          "Services/Ehmi/ehmi/navigateup.png": "c5cf08d17a29266f3fe86523f1a9e7f9a2eea43449ea307ce30dbde2cf5b548f",
+          "Services/Ehmi/ehmi/navigationbar.json": "5369e1b5aa19fe5860a556ec3d2f0851d2d443a9c7f3e1e8e6971c266c206ace",
+          "Services/Ehmi/ehmi/navigationbarModule.js": "57764d5425a967414c76a1d781158ec3b35a32f1a9ca8e718c4fe92bf19ef773",
+          "Services/Ehmi/ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "Services/Ehmi/ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "Services/Ehmi/ehmi/project.checksum-full.json": "65e778248a2c6ff7cc96a012bb9a33bd54094613c70a88ae1c4b4459f4ac43fc",
+          "Services/Ehmi/ehmi/project.checksum.json": "03c68ab8169577f206aafa35acfeaa69d3a42d469a629693d558cf46cd810700",
+          "Services/Ehmi/ehmi/project.json": "0104bb558096a970fe622d86d5b7fd6d675f9263dc6dc2f034b6dda6379f3fbd",
+          "Services/Ehmi/ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "Services/Ehmi/ehmi/security_shield_16.bmp": "88039dc0c38c391f0804368c96e400b0aa125576be19804414692ac7946c827e",
+          "Services/Ehmi/ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "Services/Ehmi/ehmi/type.dictionary.json": "ae6c17c7788193ea44dcf06561ab0eae8e50050622779db28eccd00c1fe24f79",
+          "Services/Ehmi/ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "Services/Ehmi/ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279",
+          "Services/OpcUA/Modules/Client/client.module.config": "fdd5fbdac9304ca0e6e57c794d8730cee2a070523e47f84e4cadfac48e33cd58"
+        }
+      },
+      "engineer": "PLCnext Engineer 2026.0 Rebuild MSG_GEN0024",
+      "errors": 0,
+      "warnings": 0,
+      "home": "home.json",
+      "authentication_protocol": 2,
+      "access_rights": 2,
+      "hmi_delta": [
+        "ehmi/languages-static.dictionary.json",
+        "ehmi/ng_gatewaypanel.json",
+        "ehmi/project.checksum-full.json",
+        "ehmi/project.checksum.json"
+      ],
+      "pcwe_delta": [
+        "Libraries.crc",
+        "PCWE.manifest.config",
+        "PCWE.software-package-manifest.json",
+        "Plc/Eclr/eCLR.img",
+        "Services/Ehmi/ehmi/languages-static.dictionary.json",
+        "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+        "Services/Ehmi/ehmi/project.checksum-full.json",
+        "Services/Ehmi/ehmi/project.checksum.json"
+      ],
+      "core_release": "2.2.19",
+      "timing_ns": [
+        20000000,
+        500000000
+      ],
+      "panel": {
+        "home": "home.json",
+        "protocol": 2,
+        "port": 443,
+        "objects": 509,
+        "bindings": 80,
+        "writable": {
+          "GW_Nav": "INT",
+          "GW_RemoveDevice": "BOOL",
+          "GW_RemovePoint": "BOOL",
+          "GW_SaveDevice": "BOOL",
+          "GW_SavePoint": "BOOL",
+          "HMI": "NG_Hmi",
+          "GW_Load": "BOOL",
+          "GW_LoadPoint": "BOOL",
+          "GW_Apply": "BOOL",
+          "GW_SaveBroker": "BOOL",
+          "MainInstance.DirectoryDraft": "STRING",
+          "MainInstance.DirectoryAction": "USINT"
+        },
+        "pages": {
+          "Home": 10,
+          "Gateway": 2
+        }
+      },
+      "old_source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/CustomerHost.pcwex",
+      "old_sha256": "4ac6b48babd2a69c53b88ec88eec630fb5446cb4041cca80b5cf7fbd0c12de10",
+      "new_image_sha256": "c2708231101116d91295640e844d57aa8725984d43c1a8d2504e7df9cfc0c34e"
+    },
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "release": "2.2.20",
+      "heartbeat": "native-0.8.11-dev.163518b356f7dd7d",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/AgentStarter.pcwex",
+      "sha256": "83ec9e8b63c7423aa30db4781aacba980b5e6518271f0a29674dc14a5b001e4e",
+      "source_crc32": 4204658006,
+      "crc": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~7@binary/LastBuild.crc.json",
+      "crc_sha256": "cbcb5d72ffa69c3e291f05cf272e79abbcb96ec36fcd72a65b6d84f69b107dd9",
+      "ast_sha256": "4f095a13e86056bf6342ea917eadd8f0365173c03e33aef3058a331e7ef730d4",
+      "verified_inputs": {
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axiocontrol.pcwlx": {
+          "crc32": 970568849,
+          "sha256": "a29d3b2dd6a8214a43a7e30aed3ff57be28ded883684dc365507108454d5d338",
+          "bytes": 4774168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axioline F Profinet.pcwlx": {
+          "crc32": 137368847,
+          "sha256": "3bec0cfba6d5380e8d1c73032bb835eb9f06381060c0a86f0a658043635b4f86",
+          "bytes": 2731913
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Extended.pcwlx": {
+          "crc32": 178085678,
+          "sha256": "4d7454c48b662dab347d818edb474d72ac4bbe3581b2654c8f4c509ecc4e63d3",
+          "bytes": 99609
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Generic Ethernet.pcwlx": {
+          "crc32": 2829287460,
+          "sha256": "0d4712fdb867f359822ee858ec09b43a9126927798f2083b40a58fda1110d2e7",
+          "bytes": 36898
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/HMI Standard.pcwlx": {
+          "crc32": 2009103609,
+          "sha256": "7e74c8fe27d339077ec6076b97d1e42efd885f8992f83c2b3f134f9e779ec0d6",
+          "bytes": 233168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/IEC 61131-3.pxclx": {
+          "crc32": 29554887,
+          "sha256": "d5452301d9cafe6fb25efcddb421d844ff0c81f70ec657d72c7d604652d6bcbd",
+          "bytes": 165327
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Inline Profinet.pcwlx": {
+          "crc32": 2446799624,
+          "sha256": "627ba94668903037bfd41fac87e4fbe2a60d72e03903e2b40f29988d864549b2",
+          "bytes": 1727624
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Safety IEC 61131-3.pcwlx": {
+          "crc32": 2011279744,
+          "sha256": "bac091e9fb1e3bfcbc5f7ad51f5bc4fc3cf1b4c463553f6b8f9e27ce92f07ffc",
+          "bytes": 320542
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/Libraries/PLCnext Controller.pcwlx": {
+          "crc32": 1809631508,
+          "sha256": "6871db126a070a324c427cafefa5c7c88d2d12ff00c6049d346ec543d304079d",
+          "bytes": 258755
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/AgentStarter.pcwex": {
+          "crc32": 4204658006,
+          "sha256": "83ec9e8b63c7423aa30db4781aacba980b5e6518271f0a29674dc14a5b001e4e",
+          "bytes": 81750
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/IIoT_Library.pcwlx": {
+          "crc32": 3244571460,
+          "sha256": "aa1f8b047d28c5211bb46da0c5739debe76931108c1cb51831e981399afa4b77",
+          "bytes": 41069246
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/NG_Core.pcwlx": {
+          "crc32": 2064968636,
+          "sha256": "89efb3dccd1134c7fa13ae6aa91ad4bc04fb7da6974a578fa46550a978fbedde",
+          "bytes": 328584
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/NG_HMI.pcwlx": {
+          "crc32": 3664273779,
+          "sha256": "aa94564de61d23b1136232564fa57022435535895a5c3f415be51bc762b7acf9",
+          "bytes": 93057
+        }
+      },
+      "verified_native_outputs": {
+        "binary": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~7@binary",
+        "hmi": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~7@binary/RES_7881469E743D5D1F98D710C432CD7535/HMI",
+        "hmi_files": 35,
+        "hmi_inventory": "abc0b81a08c70cbddbc22ce261fbb482c41d2e09d619c1de32c9ea4d2f301265",
+        "hmi_sha256": {
+          "index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "ehmi/application.variables.json": "958d8b9c87637d4d5c9e8ef2b980b1951e81ea035ab9aa4a132a898a6def50ff",
+          "ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "ehmi/data.dictionary.json": "412358ef31609001f36cfefac0b6fed7a0aa764f206d9abb3270a7b6c8d3b21d",
+          "ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "ehmi/home.json": "abd7c5882bb530324bd15bb90914ff32840ff03093121d7f95b0d8369bbe3cba",
+          "ehmi/home.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "ehmi/homeModule.js": "9edefc6832140cbfdedeba13013dc679f5db14f088e08c70bc677878531e3e34",
+          "ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "ehmi/languages-static.dictionary.json": "3aa20d15346899468860cb032ad4f3d670ae56faa3fe9d049ef915d07ce4936a",
+          "ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "ehmi/login.json": "e279613beae3cc61796b7abc5f0f9f6aee79209ce2a8ac1e4f2e1a470602106d",
+          "ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "ehmi/loginModule.js": "78aa4c0f4a94c95021060517bbc2f8da36174530701f73b0e3f8682c7c503db1",
+          "ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "ehmi/project.checksum-full.json": "7b12ade4124617fbd317adedef64c4734b6d7b3b75c5d4911d4f5ee972ad4f0c",
+          "ehmi/project.checksum.json": "fc86fb30241710aa4e708321025f34cb31af0315a035cebebf49fcf75295aff3",
+          "ehmi/project.json": "c6d785bff72e13425eddde0ccb4ce47e59a31fd22e7cdef7c6b1f696c32b77d5",
+          "ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "ehmi/type.dictionary.json": "87400e5f136e786a55b939eafd3d0ab2500576307da8ec8c921bfebf9917ef03",
+          "ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279"
+        },
+        "pcwe": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~7@binary/RES_7881469E743D5D1F98D710C432CD7535/Configuration/Projects/PCWE",
+        "pcwe_files": 50,
+        "pcwe_inventory": "f6668d5b6e9a48083e09b0a6d3a55285726e08cb88fea6ca977062e8120ffd92",
+        "pcwe_file_hashes_verified": true,
+        "pcwe_overall": "unknown_order",
+        "pcwe_sha256": {
+          "Libraries.crc": "bc869f11a879316ed615aab98388676169dcb2c026bb3b2e60c6c4cdd76af8e2",
+          "PCWE.manifest.config": "fc543c98b670ed5753c316e2b40cf69f7907ccd09bef0e5442fe9240d8411887",
+          "PCWE.software-package-manifest.json": "2a98333af810af50f26e0f9b27f3e2352d773c90faaa294ad45323560c4d9d96",
+          "Io/Arp.Io.PnC/controller.tic": "a8da98a4ddaae6b9bbe52be008b0588ec809d3c6aafe62a294d5d9a6dcde54f9",
+          "Io/Arp.Io.PnC/links.xml": "5ca0d15a5665561d9d8f76f68d2db1195faaebad9ea6c43eab7c8562ed49d7e9",
+          "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db": "dcad0d964038f310b42d66fec4af7f37ed142a53a8c62c549afc3777d6e9cee5",
+          "Io/Arp.Io.PnC/Tic.crc": "eceb165d45353946d87121cbbe1b0410a3ece9a42208e627de6b536580232abe",
+          "Plc/Domain/pcwe.plc.config": "5529aaa6b001795a6c110f2fcde4ebf5f780fe0b14379ec330faf0acf82c16d6",
+          "Plc/Eclr/eCLR.img": "f21d5da377ad615c99930c34348ffcb72a360ac97e334c3463d6aa596708c347",
+          "Plc/Esm/PCWE.esm.config": "c1e5033091debc30b9e1c02aff5159fea43c7cab07587016515b460221f8f447",
+          "Plc/Gds/PCWE.gds.config": "405379d1071255f20f06b3147e0d54ae5682522804ed306873183076b8826e69",
+          "Plc/Plm/pcwe.plm.config": "6058767c5dd6ddbcbe80c274c41b6f35479483ffc4af2bca8aab0168bab66ecd",
+          "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so": "12b5d548fe20ddef4ef709bfac998f076efde206a7e264da930e5a46f452b44d",
+          "Services/Ehmi/index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "Services/OpcUA/PCWE.opcua.config": "51862b636fc3e9eb61db976d9edc04102fe0ce1adb7be2858b1403cf981e54dc",
+          "Services/Ehmi/ehmi/application.variables.json": "958d8b9c87637d4d5c9e8ef2b980b1951e81ea035ab9aa4a132a898a6def50ff",
+          "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "Services/Ehmi/ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "Services/Ehmi/ehmi/data.dictionary.json": "412358ef31609001f36cfefac0b6fed7a0aa764f206d9abb3270a7b6c8d3b21d",
+          "Services/Ehmi/ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "Services/Ehmi/ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "Services/Ehmi/ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "Services/Ehmi/ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "Services/Ehmi/ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "Services/Ehmi/ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "Services/Ehmi/ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "Services/Ehmi/ehmi/home.json": "abd7c5882bb530324bd15bb90914ff32840ff03093121d7f95b0d8369bbe3cba",
+          "Services/Ehmi/ehmi/home.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "Services/Ehmi/ehmi/homeModule.js": "9edefc6832140cbfdedeba13013dc679f5db14f088e08c70bc677878531e3e34",
+          "Services/Ehmi/ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "Services/Ehmi/ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "Services/Ehmi/ehmi/languages-static.dictionary.json": "3aa20d15346899468860cb032ad4f3d670ae56faa3fe9d049ef915d07ce4936a",
+          "Services/Ehmi/ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "Services/Ehmi/ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "Services/Ehmi/ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "Services/Ehmi/ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "Services/Ehmi/ehmi/login.json": "e279613beae3cc61796b7abc5f0f9f6aee79209ce2a8ac1e4f2e1a470602106d",
+          "Services/Ehmi/ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "Services/Ehmi/ehmi/loginModule.js": "78aa4c0f4a94c95021060517bbc2f8da36174530701f73b0e3f8682c7c503db1",
+          "Services/Ehmi/ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "Services/Ehmi/ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "Services/Ehmi/ehmi/project.checksum-full.json": "7b12ade4124617fbd317adedef64c4734b6d7b3b75c5d4911d4f5ee972ad4f0c",
+          "Services/Ehmi/ehmi/project.checksum.json": "fc86fb30241710aa4e708321025f34cb31af0315a035cebebf49fcf75295aff3",
+          "Services/Ehmi/ehmi/project.json": "c6d785bff72e13425eddde0ccb4ce47e59a31fd22e7cdef7c6b1f696c32b77d5",
+          "Services/Ehmi/ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "Services/Ehmi/ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "Services/Ehmi/ehmi/type.dictionary.json": "87400e5f136e786a55b939eafd3d0ab2500576307da8ec8c921bfebf9917ef03",
+          "Services/Ehmi/ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "Services/Ehmi/ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279",
+          "Services/OpcUA/Modules/Client/client.module.config": "fdd5fbdac9304ca0e6e57c794d8730cee2a070523e47f84e4cadfac48e33cd58"
+        }
+      },
+      "engineer": "PLCnext Engineer 2026.0 Rebuild MSG_GEN0024",
+      "errors": 0,
+      "warnings": 0,
+      "home": "home.json",
+      "authentication_protocol": 2,
+      "access_rights": 2,
+      "hmi_delta": [
+        "ehmi/languages-static.dictionary.json",
+        "ehmi/ng_gatewaypanel.json",
+        "ehmi/project.checksum-full.json",
+        "ehmi/project.checksum.json"
+      ],
+      "pcwe_delta": [
+        "Libraries.crc",
+        "PCWE.manifest.config",
+        "PCWE.software-package-manifest.json",
+        "Plc/Eclr/eCLR.img",
+        "Services/Ehmi/ehmi/languages-static.dictionary.json",
+        "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+        "Services/Ehmi/ehmi/project.checksum-full.json",
+        "Services/Ehmi/ehmi/project.checksum.json"
+      ],
+      "core_release": "2.2.19",
+      "timing_ns": [
+        20000000,
+        500000000
+      ],
+      "panel": {
+        "home": "home.json",
+        "protocol": 2,
+        "port": 443,
+        "objects": 509,
+        "bindings": 80,
+        "writable": {
+          "GW_Nav": "INT",
+          "GW_RemoveDevice": "BOOL",
+          "GW_RemovePoint": "BOOL",
+          "GW_SaveDevice": "BOOL",
+          "GW_SavePoint": "BOOL",
+          "HMI": "NG_Hmi"
+        },
+        "pages": {
+          "Home": 1
+        }
+      },
+      "old_source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/AgentStarter.pcwex",
+      "old_sha256": "c97489d2513fe9faa610d5a35723ef997373dcc8d910678449eefeff54d6c7b5",
+      "new_image_sha256": "f21d5da377ad615c99930c34348ffcb72a360ac97e334c3463d6aa596708c347"
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "release": "2.2.20",
+      "heartbeat": "native-0.8.11-dev.163518b356f7dd7d",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/CustomerHost.pcwex",
+      "sha256": "70a35868d631b30070369fac5f6c3f1f60581da8fa2db70830631708705b2028",
+      "source_crc32": 1455928265,
+      "crc": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~14@binary/LastBuild.crc.json",
+      "crc_sha256": "84ee31465bb0b41d3b4efcbe4ea48800bd3e802a35346c8f812a390ec8d2ac64",
+      "ast_sha256": "9b91c1eaca6880ad243048fe28e35bdc6e37a392190d8fb174b02bf69fe4d359",
+      "verified_inputs": {
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axiocontrol.pcwlx": {
+          "crc32": 970568849,
+          "sha256": "a29d3b2dd6a8214a43a7e30aed3ff57be28ded883684dc365507108454d5d338",
+          "bytes": 4774168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Axioline F Profinet.pcwlx": {
+          "crc32": 137368847,
+          "sha256": "3bec0cfba6d5380e8d1c73032bb835eb9f06381060c0a86f0a658043635b4f86",
+          "bytes": 2731913
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Extended.pcwlx": {
+          "crc32": 178085678,
+          "sha256": "4d7454c48b662dab347d818edb474d72ac4bbe3581b2654c8f4c509ecc4e63d3",
+          "bytes": 99609
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Generic Ethernet.pcwlx": {
+          "crc32": 2829287460,
+          "sha256": "0d4712fdb867f359822ee858ec09b43a9126927798f2083b40a58fda1110d2e7",
+          "bytes": 36898
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/HMI Standard.pcwlx": {
+          "crc32": 2009103609,
+          "sha256": "7e74c8fe27d339077ec6076b97d1e42efd885f8992f83c2b3f134f9e779ec0d6",
+          "bytes": 233168
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/IEC 61131-3.pxclx": {
+          "crc32": 29554887,
+          "sha256": "d5452301d9cafe6fb25efcddb421d844ff0c81f70ec657d72c7d604652d6bcbd",
+          "bytes": 165327
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Inline Profinet.pcwlx": {
+          "crc32": 2446799624,
+          "sha256": "627ba94668903037bfd41fac87e4fbe2a60d72e03903e2b40f29988d864549b2",
+          "bytes": 1727624
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/DefaultLibraries/Safety IEC 61131-3.pcwlx": {
+          "crc32": 2011279744,
+          "sha256": "bac091e9fb1e3bfcbc5f7ad51f5bc4fc3cf1b4c463553f6b8f9e27ce92f07ffc",
+          "bytes": 320542
+        },
+        "D:/Program Files/PHOENIX CONTACT/PLCnext Engineer 2026.0/Libraries/PLCnext Controller.pcwlx": {
+          "crc32": 1809631508,
+          "sha256": "6871db126a070a324c427cafefa5c7c88d2d12ff00c6049d346ec543d304079d",
+          "bytes": 258755
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/CustomerHost.pcwex": {
+          "crc32": 1455928265,
+          "sha256": "70a35868d631b30070369fac5f6c3f1f60581da8fa2db70830631708705b2028",
+          "bytes": 172300
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/IIoT_Library.pcwlx": {
+          "crc32": 3244571460,
+          "sha256": "aa1f8b047d28c5211bb46da0c5739debe76931108c1cb51831e981399afa4b77",
+          "bytes": 41069246
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/NG_Core.pcwlx": {
+          "crc32": 2064968636,
+          "sha256": "89efb3dccd1134c7fa13ae6aa91ad4bc04fb7da6974a578fa46550a978fbedde",
+          "bytes": 328584
+        },
+        "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/NG_HMI.pcwlx": {
+          "crc32": 3664273779,
+          "sha256": "aa94564de61d23b1136232564fa57022435535895a5c3f415be51bc762b7acf9",
+          "bytes": 93057
+        }
+      },
+      "verified_native_outputs": {
+        "binary": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~14@binary",
+        "hmi": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~14@binary/RES_674E5B9F14AB4449B792E620EFFE5981/HMI",
+        "hmi_files": 48,
+        "hmi_inventory": "ad7d911d4a66224455fa6030afd05520321c19d01cb1696576b676872b3dee2b",
+        "hmi_sha256": {
+          "index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "ehmi/application.json": "c2cec999fe829784f8cbc9769a5dfad6329e7cf5412eb837a3c0f23db0170cc7",
+          "ehmi/application.variables.json": "774ad88a0bc28a70772367f339a92807c9433d39f95629b98b04639bec954424",
+          "ehmi/applicationModule.js": "504e97a593549d3c0a0d3fb9f599a4cca3bf8654f210d74e5f745af66c6e1e23",
+          "ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "ehmi/data.dictionary.json": "9e89799bcd89c3ce8918e7e24069030637aed356c3501e17bfc075964d2d5fc5",
+          "ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "ehmi/gateway.json": "edca6ed8da70fe9cb24d0df72ea22bb44994ff3f0328b200655eaeac110d3083",
+          "ehmi/gateway.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "ehmi/gatewayModule.js": "6a23e4b287444cfa21e6204fc20eedb193a435352f1c04aad72d19bf23a87059",
+          "ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "ehmi/hmi_homepage_16.png": "23df4a842fd024540c2a5c265f99385c5529fe1ffc8c810e1880210a0257bf86",
+          "ehmi/home.json": "14febe47c2acd967f2aaf48880a951976b06d1d77b43db069c2372e0f31ab8ea",
+          "ehmi/home.variables.json": "d4e129fe762a24bae869c48fae8dc9af8f0b7eba2eae5fb3e4989b7029228b23",
+          "ehmi/homeModule.js": "78c42fb8b5e2786ca04a9ee37c64cdfb76d00b03f9439a5a7f0482fd547f2ef9",
+          "ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "ehmi/languages-static.dictionary.json": "0cec6a4a8c349e64749e3b1d0062660d58cbc3d61d9283c2c94adf3d70b2e2ca",
+          "ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "ehmi/login.json": "494cf9a05aaf3dfb89671dee3c7bef4db4f0d315eae23462f38efd0edb021c37",
+          "ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "ehmi/loginModule.js": "0954664a054d222c2dbde96436cc7206dd9feefc0fed19a3aaf90cf3aaab5f37",
+          "ehmi/navigatedown.png": "123e312a2f45ad99982b8162af1010dfc2dd732fb2cb53776a222c9615f8e751",
+          "ehmi/navigateleft.png": "44beb1ea2b2d87b1e299e25cd3d43be70fda7cc5c7ec5216f10e304f2607bae4",
+          "ehmi/navigateright.png": "137b8dbdb5f09d1cc367c9c13b0cbfa4b941ff7791bbb8ec727204eb6329d89a",
+          "ehmi/navigateup.png": "c5cf08d17a29266f3fe86523f1a9e7f9a2eea43449ea307ce30dbde2cf5b548f",
+          "ehmi/navigationbar.json": "5369e1b5aa19fe5860a556ec3d2f0851d2d443a9c7f3e1e8e6971c266c206ace",
+          "ehmi/navigationbarModule.js": "57764d5425a967414c76a1d781158ec3b35a32f1a9ca8e718c4fe92bf19ef773",
+          "ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "ehmi/project.checksum-full.json": "1f7c5955b86f3f2ee44224ea379b3eda4ecb8873573f81624337dff03d86810a",
+          "ehmi/project.checksum.json": "756cd48ed610e27cafaad5108a4c84ee3e8617f11e86701d32b7533d8f68e3e0",
+          "ehmi/project.json": "ba4cecf70dd6d48612c3e89d3d3fbddd4a1c120998652a573e0dde3b910bfa3d",
+          "ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "ehmi/security_shield_16.bmp": "88039dc0c38c391f0804368c96e400b0aa125576be19804414692ac7946c827e",
+          "ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "ehmi/type.dictionary.json": "18e33d8b995a306654dd5b08a7f4465bc2af8bc3ad888a686c2c25e6611b1aaf",
+          "ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279"
+        },
+        "pcwe": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~14@binary/RES_674E5B9F14AB4449B792E620EFFE5981/Configuration/Projects/PCWE",
+        "pcwe_files": 63,
+        "pcwe_inventory": "f31f0248509cd435648e34158617a530a6e5114a828d0e8e41808ad23d3588a3",
+        "pcwe_file_hashes_verified": true,
+        "pcwe_overall": "unknown_order",
+        "pcwe_sha256": {
+          "Libraries.crc": "bc869f11a879316ed615aab98388676169dcb2c026bb3b2e60c6c4cdd76af8e2",
+          "PCWE.manifest.config": "55b237540f367e5ed9886828ea5ff439c50ba464b2d547ff592e17ffb30fdcda",
+          "PCWE.software-package-manifest.json": "fadc2fc4ba09fe4dae7f4c4d7c80cf170492c23ba9ea9e539602e4af6ea795b6",
+          "Io/Arp.Io.PnC/controller.tic": "a8da98a4ddaae6b9bbe52be008b0588ec809d3c6aafe62a294d5d9a6dcde54f9",
+          "Io/Arp.Io.PnC/links.xml": "5ca0d15a5665561d9d8f76f68d2db1195faaebad9ea6c43eab7c8562ed49d7e9",
+          "Io/Arp.Io.PnC/ProfinetDiagnosticDatabase.db": "dcad0d964038f310b42d66fec4af7f37ed142a53a8c62c549afc3777d6e9cee5",
+          "Io/Arp.Io.PnC/Tic.crc": "eceb165d45353946d87121cbbe1b0410a3ece9a42208e627de6b536580232abe",
+          "Plc/Domain/pcwe.plc.config": "09447029038d874b746cf598d3f597a0da4171d1b6a6cc979171a53629685721",
+          "Plc/Eclr/eCLR.img": "dd4f9779577ff9c466b73d3f7a75502002196aaf6946b6f1e6114cc72978791e",
+          "Plc/Esm/PCWE.esm.config": "fdca9813b652c163e0543009f0233c5581f674cf5977aaf8e78c2f1310f794f0",
+          "Plc/Gds/PCWE.gds.config": "405379d1071255f20f06b3147e0d54ae5682522804ed306873183076b8826e69",
+          "Plc/Plm/pcwe.plm.config": "6058767c5dd6ddbcbe80c274c41b6f35479483ffc4af2bca8aab0168bab66ecd",
+          "Plc/Eclr/SharedLibraries/IIoT_Library/libIIoT_Library.so": "12b5d548fe20ddef4ef709bfac998f076efde206a7e264da930e5a46f452b44d",
+          "Services/Ehmi/index.html": "37460a6793211d338b22e4ed5972b8b36d5cc679cd663e238668cb08d60168e0",
+          "Services/OpcUA/PCWE.opcua.config": "51862b636fc3e9eb61db976d9edc04102fe0ce1adb7be2858b1403cf981e54dc",
+          "Services/Ehmi/ehmi/application.json": "c2cec999fe829784f8cbc9769a5dfad6329e7cf5412eb837a3c0f23db0170cc7",
+          "Services/Ehmi/ehmi/application.variables.json": "774ad88a0bc28a70772367f339a92807c9433d39f95629b98b04639bec954424",
+          "Services/Ehmi/ehmi/applicationModule.js": "504e97a593549d3c0a0d3fb9f599a4cca3bf8654f210d74e5f745af66c6e1e23",
+          "Services/Ehmi/ehmi/codex-clipboard-2b444731-1e31-4460-972d-c7c6dbf70708.png": "72d2d7a61856df159cb34fd7d436b67e667874fb0be93f6627529355d0b82760",
+          "Services/Ehmi/ehmi/connectionError.png": "6be08ad87bdddfbefb1b41ecfee9e92a82319ef30173c6ff8b14faf3463a7c02",
+          "Services/Ehmi/ehmi/data.dictionary.json": "9e89799bcd89c3ce8918e7e24069030637aed356c3501e17bfc075964d2d5fc5",
+          "Services/Ehmi/ehmi/downarrow.svg": "45eb765a629f49a1acf92de495d9224592b9c6a9e71b48ca5f2ab2c056f56788",
+          "Services/Ehmi/ehmi/error.png": "ef113b522f89e29ef89cb7b4da50ef30a35e75d0d2055682ba0469eb66724188",
+          "Services/Ehmi/ehmi/favicon.png": "818aaf5fa2aa6bfc2556b33057633002f603cd5510ec4a7df05349c801a15bb7",
+          "Services/Ehmi/ehmi/gateway.json": "edca6ed8da70fe9cb24d0df72ea22bb44994ff3f0328b200655eaeac110d3083",
+          "Services/Ehmi/ehmi/gateway.variables.json": "3ce168e585d32d4262a258920f9ed3a2e756bde7600624a32ca55c68ee298ba8",
+          "Services/Ehmi/ehmi/gatewayModule.js": "6a23e4b287444cfa21e6204fc20eedb193a435352f1c04aad72d19bf23a87059",
+          "Services/Ehmi/ehmi/hmiapp.css": "ca023fa8078d051ce4241939bb7bbd937247cf961015854d145d3c1be2a17e74",
+          "Services/Ehmi/ehmi/hmiapp.html": "c82b5df9044d650ea1407bf2e5fc5416f800776f39c93039858feba6173d2f3d",
+          "Services/Ehmi/ehmi/hmiapp.legacy.min.js": "69e8788ef26a75fb7677fbf77299bcb3b56632477c6b2a9f62c44b733e21a090",
+          "Services/Ehmi/ehmi/hmiapp.min.js": "8c204235d1117f8a1932b77318e717a18fd7443b8f1bd3a4c4292a833150d6ff",
+          "Services/Ehmi/ehmi/hmi_homepage_16.png": "23df4a842fd024540c2a5c265f99385c5529fe1ffc8c810e1880210a0257bf86",
+          "Services/Ehmi/ehmi/home.json": "14febe47c2acd967f2aaf48880a951976b06d1d77b43db069c2372e0f31ab8ea",
+          "Services/Ehmi/ehmi/home.variables.json": "d4e129fe762a24bae869c48fae8dc9af8f0b7eba2eae5fb3e4989b7029228b23",
+          "Services/Ehmi/ehmi/homeModule.js": "78c42fb8b5e2786ca04a9ee37c64cdfb76d00b03f9439a5a7f0482fd547f2ef9",
+          "Services/Ehmi/ehmi/imagelist.json": "2d86d257fcaee731a9f9dd8381db331868a3c62f89161d2aba536fb2fa79db74",
+          "Services/Ehmi/ehmi/languages-dynamic.dictionary.json": "222e33732ed2cfb3949613412c60172ef499a032edda2ab090c38a637a6cd292",
+          "Services/Ehmi/ehmi/languages-static.dictionary.json": "0cec6a4a8c349e64749e3b1d0062660d58cbc3d61d9283c2c94adf3d70b2e2ca",
+          "Services/Ehmi/ehmi/leftarrow.svg": "663d941e5b02d7704ba40524583ea0089ce58a76177a064a4c74aeb420be138d",
+          "Services/Ehmi/ehmi/loading-sm.gif": "6d8cb730345225d311c108ee7c1153d0c23cc94f00147b402d51d3e12bc503c9",
+          "Services/Ehmi/ehmi/loading.gif": "25a8965c47b7cf9bd570189462161ca3413b25188973ed3387d48fc7c62180cd",
+          "Services/Ehmi/ehmi/loadingSpriteSheet.png": "e287f1ec0c943b5834420264a3e35076301fe67fdf312faf48ceae46d3b11dc3",
+          "Services/Ehmi/ehmi/login.json": "494cf9a05aaf3dfb89671dee3c7bef4db4f0d315eae23462f38efd0edb021c37",
+          "Services/Ehmi/ehmi/login.variables.json": "c14f1e32a8f18669717fb2130becaa13af61898198945073f99d2fe79a02dfad",
+          "Services/Ehmi/ehmi/loginModule.js": "0954664a054d222c2dbde96436cc7206dd9feefc0fed19a3aaf90cf3aaab5f37",
+          "Services/Ehmi/ehmi/navigatedown.png": "123e312a2f45ad99982b8162af1010dfc2dd732fb2cb53776a222c9615f8e751",
+          "Services/Ehmi/ehmi/navigateleft.png": "44beb1ea2b2d87b1e299e25cd3d43be70fda7cc5c7ec5216f10e304f2607bae4",
+          "Services/Ehmi/ehmi/navigateright.png": "137b8dbdb5f09d1cc367c9c13b0cbfa4b941ff7791bbb8ec727204eb6329d89a",
+          "Services/Ehmi/ehmi/navigateup.png": "c5cf08d17a29266f3fe86523f1a9e7f9a2eea43449ea307ce30dbde2cf5b548f",
+          "Services/Ehmi/ehmi/navigationbar.json": "5369e1b5aa19fe5860a556ec3d2f0851d2d443a9c7f3e1e8e6971c266c206ace",
+          "Services/Ehmi/ehmi/navigationbarModule.js": "57764d5425a967414c76a1d781158ec3b35a32f1a9ca8e718c4fe92bf19ef773",
+          "Services/Ehmi/ehmi/ng_gatewaypanel.json": "7dc1830697e8858aab4ae33cf85e3415121c46d9f599902129ce239d2933c2fa",
+          "Services/Ehmi/ehmi/ng_gatewaypanelModule.js": "a6fda72c2085e440fd1a817b74226c614fc8c069babd198614906f24ac6d2721",
+          "Services/Ehmi/ehmi/project.checksum-full.json": "1f7c5955b86f3f2ee44224ea379b3eda4ecb8873573f81624337dff03d86810a",
+          "Services/Ehmi/ehmi/project.checksum.json": "756cd48ed610e27cafaad5108a4c84ee3e8617f11e86701d32b7533d8f68e3e0",
+          "Services/Ehmi/ehmi/project.json": "ba4cecf70dd6d48612c3e89d3d3fbddd4a1c120998652a573e0dde3b910bfa3d",
+          "Services/Ehmi/ehmi/rightarrow.svg": "cb2eb69b27844da272b62426ba14de21cb91ca0c71f789550327ccd0c8b5641c",
+          "Services/Ehmi/ehmi/security_shield_16.bmp": "88039dc0c38c391f0804368c96e400b0aa125576be19804414692ac7946c827e",
+          "Services/Ehmi/ehmi/textlist.json": "08e1973decb3b3955230ddf7ee98a13a666ab795f339760541a79c57963ac765",
+          "Services/Ehmi/ehmi/type.dictionary.json": "18e33d8b995a306654dd5b08a7f4465bc2af8bc3ad888a686c2c25e6611b1aaf",
+          "Services/Ehmi/ehmi/uparrow.svg": "7a86c327df5ffa8629d5ff25592fcdb66196cf86a0cfbaf0ee16fef220f281ae",
+          "Services/Ehmi/ehmi/webserver.configuration.json": "c5e80dfc523a66da1350f92b7b4ef6662de47c96a15d2fdcd7ca4660e4570279",
+          "Services/OpcUA/Modules/Client/client.module.config": "fdd5fbdac9304ca0e6e57c794d8730cee2a070523e47f84e4cadfac48e33cd58"
+        }
+      },
+      "engineer": "PLCnext Engineer 2026.0 Rebuild MSG_GEN0024",
+      "errors": 0,
+      "warnings": 0,
+      "home": "home.json",
+      "authentication_protocol": 2,
+      "access_rights": 2,
+      "hmi_delta": [
+        "ehmi/languages-static.dictionary.json",
+        "ehmi/ng_gatewaypanel.json",
+        "ehmi/project.checksum-full.json",
+        "ehmi/project.checksum.json"
+      ],
+      "pcwe_delta": [
+        "Libraries.crc",
+        "PCWE.manifest.config",
+        "PCWE.software-package-manifest.json",
+        "Plc/Eclr/eCLR.img",
+        "Services/Ehmi/ehmi/languages-static.dictionary.json",
+        "Services/Ehmi/ehmi/ng_gatewaypanel.json",
+        "Services/Ehmi/ehmi/project.checksum-full.json",
+        "Services/Ehmi/ehmi/project.checksum.json"
+      ],
+      "core_release": "2.2.19",
+      "timing_ns": [
+        100000000,
+        100000000
+      ],
+      "panel": {
+        "home": "home.json",
+        "protocol": 2,
+        "port": 443,
+        "objects": 509,
+        "bindings": 80,
+        "writable": {
+          "GW_Nav": "INT",
+          "GW_RemoveDevice": "BOOL",
+          "GW_RemovePoint": "BOOL",
+          "GW_SaveDevice": "BOOL",
+          "GW_SavePoint": "BOOL",
+          "HMI": "NG_Hmi",
+          "MainInstance.DirectoryDraft": "STRING",
+          "MainInstance.DirectoryAction": "USINT"
+        },
+        "pages": {
+          "Home": 10,
+          "Gateway": 2
+        }
+      },
+      "old_source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/CustomerHost.pcwex",
+      "old_sha256": "7ff3492aecc059412d765eac57d88a0d9c32605350b9faca4a66ec887b3e6d54",
+      "new_image_sha256": "dd4f9779577ff9c466b73d3f7a75502002196aaf6946b6f1e6114cc72978791e"
+    }
+  ]
+}

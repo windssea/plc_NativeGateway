@@ -1,0 +1,1912 @@
+{
+  "sources": [
+    {
+      "model": "2152",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.19/ReviewedPanel.pcwex",
+      "source_sha256": "93590671cde5975f3a2bc9b381d8a0278b85d459d3a8852aa7e7d3db5005eae5",
+      "candidate": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/ReviewedPanel.pcwex",
+      "candidate_sha256": "fa18f720bb87f8bdecb90da710d7f77eff0fded1a860466de7d95f10dbe1175b",
+      "changed": [
+        "PROJECT/Logical%20Elements/NG_GatewayPanel.hmisymbol/Definition"
+      ],
+      "id": "NG4_44",
+      "text": "Pending batches"
+    },
+    {
+      "model": "2152",
+      "source": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/project.pcwex",
+      "source_sha256": "6b5d12f4fd07e125bd39fdd2cc70f0b9ba684081a958681dc33044316ad62cbd",
+      "candidate": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/StandaloneInput.pcwex",
+      "candidate_sha256": "f0ed33dfab1097508cc3ce8b85f2e77c4c037d8cc5b755383f1f342ac3272e92",
+      "changed": [
+        "PROJECT/Hardware/CFG_B6361CC005D54E9BB94A1EF86E276BF6/HMI_Server/Application/Gateway.hmi/Definition.hmipagedef"
+      ],
+      "id": "NG4_44",
+      "text": "Pending batches"
+    },
+    {
+      "model": "1252",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.19/ReviewedPanel.pcwex",
+      "source_sha256": "b4e0abc1544e07dae07e111105dc01d1d2d5a94391a83acfeb1913f8527e4304",
+      "candidate": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/ReviewedPanel.pcwex",
+      "candidate_sha256": "06a60516c98d500909c8db6a43ada2fa3983d63dde05aa7d1540145f10ba071a",
+      "changed": [
+        "PROJECT/Logical%20Elements/NG_GatewayPanel.hmisymbol/Definition"
+      ],
+      "id": "NG4_44",
+      "text": "Pending batches"
+    },
+    {
+      "model": "1252",
+      "source": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/project.pcwex",
+      "source_sha256": "7530b55f61b73f0840143925eff7e56b9fb505938369d64497f7bef05724b33e",
+      "candidate": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/StandaloneInput.pcwex",
+      "candidate_sha256": "e0c2074b89cfed06bf22a5cc2f76c26f55e270a32061e254ce0c05bf0fcf811d",
+      "changed": [
+        "PROJECT/Hardware/CFG_553DD05A05CA4C659C376F311AD18CB5/HMI_Server/Application/Gateway.hmi/Definition.hmipagedef",
+        "PROJECT/Hardware/CFG_553DD05A05CA4C659C376F311AD18CB5/HMI_Server/Application/Gateway.hmi/Definition.hmipagedef.locres"
+      ],
+      "id": "NG4_43",
+      "text": "Pending batches"
+    }
+  ],
+  "cases": [
+    {
+      "model": "2152",
+      "host": "AgentStarter",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/ReviewedPanel.pcwex",
+      "home": "home.json",
+      "page": "home",
+      "size": {
+        "Width": 1280,
+        "Height": 1068
+      },
+      "navigation": [],
+      "path": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~5@binary/RES_7881469E743D5D1F98D710C432CD7535/HMI/ehmi",
+      "title": "NG4_44",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_27",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_28",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_32",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_36",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_40",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_44",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_48",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "CustomerHost",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/ReviewedPanel.pcwex",
+      "home": "home.json",
+      "page": "gateway",
+      "size": {
+        "Width": 1280,
+        "Height": 1068
+      },
+      "navigation": [
+        [
+          "OpenGateway",
+          "gateway.json",
+          {
+            "X": 690,
+            "Y": 575
+          }
+        ],
+        [
+          "OpenHome",
+          "home.json",
+          {
+            "X": 1088,
+            "Y": 1012
+          }
+        ]
+      ],
+      "path": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~12@binary/RES_674E5B9F14AB4449B792E620EFFE5981/HMI/ehmi",
+      "title": "NG4_44",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_27",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_28",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_32",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_36",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_40",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_44",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_48",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "standalone",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/StandaloneInput.pcwex",
+      "home": "gateway.json",
+      "page": "gateway",
+      "size": {
+        "Width": 1280,
+        "Height": 1000
+      },
+      "navigation": [],
+      "path": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.17-dev.f32083166292ced3/PCWE/Services/Ehmi/ehmi",
+      "title": "NG4_44",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_27",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_28",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_32",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_36",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_40",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_44",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_48",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    },
+    {
+      "model": "2152",
+      "host": "NativeGateway",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF2152-2.2.20/ReviewedPanel.pcwex",
+      "home": "gateway.json",
+      "page": "agent",
+      "size": {
+        "Width": 1280,
+        "Height": 1068
+      },
+      "navigation": [
+        [
+          "OpenAgent",
+          "agent.json",
+          {
+            "X": 720,
+            "Y": 4
+          }
+        ],
+        [
+          "OpenHome",
+          "gateway.json",
+          {
+            "X": 1140,
+            "Y": 1012
+          }
+        ]
+      ],
+      "path": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF2152/native-0.8.11-dev.d5a632e443479893/PCWE/Services/Ehmi/ehmi",
+      "title": "NG4_44",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_27",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_28",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_32",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_36",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_40",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_44",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_48",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "AgentStarter",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/ReviewedPanel.pcwex",
+      "home": "home.json",
+      "page": "home",
+      "size": {
+        "Width": 1280,
+        "Height": 1068
+      },
+      "navigation": [],
+      "path": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/AgentStarter~6@binary/RES_08B266341F274C00A5C0D8AAD0A61CD2/HMI/ehmi",
+      "title": "NG4_44",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_27",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_28",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_32",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_36",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_40",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_44",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_48",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "CustomerHost",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/ReviewedPanel.pcwex",
+      "home": "home.json",
+      "page": "gateway",
+      "size": {
+        "Width": 1280,
+        "Height": 1068
+      },
+      "navigation": [
+        [
+          "OpenGateway",
+          "gateway.json",
+          {
+            "X": 690,
+            "Y": 575
+          }
+        ],
+        [
+          "OpenHome",
+          "home.json",
+          {
+            "X": 1088,
+            "Y": 1012
+          }
+        ]
+      ],
+      "path": "C:/Users/windssea/Documents/PLCnext Engineer/Binaries/CustomerHost~13@binary/RES_08B266341F274C00A5C0D8AAD0A61CD2/HMI/ehmi",
+      "title": "NG4_44",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_27",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_28",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_32",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_36",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_40",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_44",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_48",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    },
+    {
+      "model": "1252",
+      "host": "standalone",
+      "source": "D:/work/code/PLCnext-Engineer/projects/candidates/AXCF1252-2.2.20/StandaloneInput.pcwex",
+      "home": "gateway.json",
+      "page": "gateway",
+      "size": {
+        "Width": 1280,
+        "Height": 1000
+      },
+      "navigation": [],
+      "path": "D:/work/code/PLCnext-Engineer/projects/releases/AXCF1252/native-0.8.17-dev.d152ad409e728e89/PCWE/Services/Ehmi/ehmi",
+      "title": "NG4_43",
+      "before": "Awaiting storage / batches",
+      "after": "Pending batches",
+      "headings": [
+        {
+          "ID": "NG4_26",
+          "Text": "消息服务器",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_27",
+          "Text": "Broker",
+          "Location": {
+            "X": 38,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 242,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_30",
+          "Text": "现场配置版本",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_31",
+          "Text": "Local config version",
+          "Location": {
+            "X": 324,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 142,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_34",
+          "Text": "设备",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_35",
+          "Text": "Devices",
+          "Location": {
+            "X": 510,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_38",
+          "Text": "点位",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_39",
+          "Text": "Points",
+          "Location": {
+            "X": 656,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 102,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_42",
+          "Text": "待入库确认 / 批",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_43",
+          "Text": "Awaiting storage / batches",
+          "Location": {
+            "X": 802,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 172,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_46",
+          "Text": "本地修改状态",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        },
+        {
+          "ID": "NG4_47",
+          "Text": "Local changes",
+          "Location": {
+            "X": 1018,
+            "Y": 180
+          },
+          "Geometry": {
+            "Rect": {
+              "Bottom": 24,
+              "Left": 0,
+              "Right": 220,
+              "Top": 0
+            },
+            "Type": "Rectangle"
+          },
+          "FontFamily": "Microsoft YaHei",
+          "FontWeight": 400,
+          "FontSize": 15
+        }
+      ]
+    }
+  ]
+}
